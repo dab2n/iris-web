@@ -1,0 +1,2019 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Iris</title>
+<style>
+/* 폰트 — 모바일 앱과 같은 SF Pro +KR. 파일은 넣지 않고 설치된 것을 쓴다 */
+@font-face{font-family:SFKR;font-weight:400;src:local("SF Pro +KR Display Regular"),local("SFProKR-Regular")}
+@font-face{font-family:SFKR;font-weight:500;src:local("SF Pro +KR Display Medium"),local("SFProKR-Medium")}
+@font-face{font-family:SFKR;font-weight:600;src:local("SF Pro +KR Display Semibold"),local("SFProKR-Semibold")}
+@font-face{font-family:SFKR;font-weight:700;src:local("SF Pro +KR Display Bold"),local("SFProKR-Bold")}
+:root{
+  --bg:#fcfcfe; --card:#f2f5fa; --card2:#f5f6f8; --chip:#e4eaf2; --line:#dee0e6; --line2:#d7dff1;
+  --ink:#050a0a; --ink2:#3b3b3b; --navy:#2d3b48; --dim:#757575; --dim2:#a3a3a3; --dark:#222a2a;
+  --blue:#4b87e9; --red:#e0443e; --amber:#d9892b; --green:#2f9e5b; --violet:#8a6fd1; --grey:#8d9299;
+  --ease:cubic-bezier(.3,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* 피그마 383:12875 는 1152 폭에 그려졌다. 창이 더 넓으면 레이아웃 전체를 그 비율로 키워
+   어떤 창에서도 디자인과 같은 규격으로 보이게 한다 (--zoom 은 app.js 가 창 너비로 정한다) */
+:root{--vh:calc(100vh / var(--zoom,1));--vw:calc(100vw / var(--zoom,1))}
+body{zoom:var(--zoom,1)}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.5 SFKR,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,sans-serif;
+  -webkit-font-smoothing:antialiased;letter-spacing:-.01em;word-break:keep-all}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit}
+input{font:inherit;color:inherit;letter-spacing:inherit}
+[hidden]{display:none!important}
+svg{display:block;flex:none}
+.tap{transition:transform .15s,opacity .15s}.tap:active{transform:scale(.97);opacity:.8}
+
+/* ---------- 뼈대: 왼쪽 사이드바 + 본문 ---------- */
+.app{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px;padding:22px 14px 18px;border-right:1px solid #eef0f4;background:var(--bg)}
+.proj{position:relative}
+.proj>button{display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:10px;font-size:22px;font-weight:600;letter-spacing:-.48px;max-width:100%}
+.proj>button:hover{background:var(--card)}
+.proj>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pmenu{position:absolute;z-index:30;top:46px;left:4px;width:236px;padding:6px;border-radius:16px;background:#fff;
+  box-shadow:0 0 0 1px rgba(40,39,51,.06),0 18px 40px rgba(40,39,51,.14);animation:pop .22s var(--ease)}
+.pmenu button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:500;text-align:left}
+.pmenu button:hover{background:var(--card)}
+.pmenu button.on{background:var(--chip);color:var(--navy);font-weight:600}
+.pmenu i{font-style:normal;font-size:12px;color:var(--dim2)}
+@keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+.nav{display:grid;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:44px;color:var(--dim);font-weight:500;text-decoration:none}
+.nav a:hover{background:var(--card)}
+.nav a.on{background:var(--chip);color:var(--navy);font-weight:600}
+.slist{flex:1;min-height:0;overflow:auto;display:grid;align-content:start;gap:2px;scrollbar-width:none}
+.slist h6{font-size:12px;font-weight:500;color:var(--dim2);padding:0 12px 6px}
+.slist a{display:block;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--ink2)}
+.slist a:hover{background:var(--card)}
+.slist a.on{background:var(--card);color:var(--ink);font-weight:600}
+.slist a b{display:block;font-weight:inherit;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slist a time{font-size:11.5px;color:var(--dim2)}
+.new{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:14px;background:var(--dark);color:#fff;font-weight:600;text-decoration:none}
+.new:hover{background:var(--ink)}
+main{min-width:0;padding:34px 40px 140px}
+.wrap{max-width:1080px;margin:0 auto}
+
+/* ---------- 공통 조각 ---------- */
+.h1{font-size:24px;font-weight:700;letter-spacing:-.5px;line-height:1.3}
+.sub{margin-top:5px;color:var(--dim);font-size:12px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.sec{margin-top:32px}
+.sec>header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec>header h2{font-size:14px;font-weight:500;color:var(--dim);letter-spacing:-.14px}
+.sec>header h2 b{margin-left:6px;color:var(--ink2);font-weight:600}
+.pills{display:flex;gap:4px;flex-wrap:wrap}
+.pills:empty{display:none}          /* 칩이 하나도 없을 때 빈 줄이 자리를 먹지 않게 */
+.pills button{height:30px;padding:0 13px;border-radius:99px;color:var(--dim2);font-size:12.5px;font-weight:500}
+.pills button:hover{color:var(--ink2)}
+.pills button.on{background:var(--chip);color:var(--navy);font-weight:600}
+.kd{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;background:var(--dark);color:#fff;font-size:11.5px;font-weight:600}
+.kd+.kd{background:var(--chip);color:var(--navy)}
+.st{font-size:11.5px;font-weight:600;white-space:nowrap;font-style:normal}
+.st.decision{color:var(--blue)} .st.conditional{color:var(--amber)} .st.open{color:var(--grey)}
+.empty{padding:24px;border-radius:16px;background:var(--card2);color:var(--dim2);text-align:center;font-size:12.5px}
+
+/* 캘린더 — 회의 일정과 마감 기한을 한 달 판에 (모바일 하단바 calendar 탭) */
+.cal>header{margin-bottom:16px}
+.cnav{display:flex;align-items:center;gap:6px}
+.cnav b{min-width:104px;text-align:center;font-size:15px;font-weight:600;color:var(--ink)}
+.cnav button{width:32px;height:32px;border-radius:99px;background:var(--card);color:var(--navy);font-size:16px;line-height:1}
+.cnav button:hover{background:var(--chip)}
+.cnav .tdy{width:auto;padding:0 13px;font-size:13px;font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:112px;gap:6px;
+  padding:16px;border-radius:24px;background:var(--panel);box-shadow:0 0 0 1px #eef0f4}   /* 모든 날이 같은 규격 */
+.cgrid .ch{padding:2px 4px 6px;font-size:12px;font-weight:600;color:var(--dim2);text-align:center}
+.cgrid .ch.sun{color:#d9776b}
+.cd{height:100%;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:7px 7px 8px;overflow:hidden;
+  border-radius:14px;background:var(--card2,#fafbfd);text-align:left;transition:background .18s,box-shadow .18s}
+.cd:hover{background:var(--card)}
+.cd.out{background:transparent;pointer-events:none}
+.cd em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.cd.sun em{color:#d9776b}
+.cd.today em{display:inline-grid;place-items:center;width:22px;height:22px;margin:-2px 0 1px -2px;border-radius:50%;
+  background:var(--dark);color:#fff}
+.cd.on{background:#eaf1ff;box-shadow:inset 0 0 0 1.5px #b8d0f8}
+.cd .pill{flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 6px;border-radius:6px;
+  font-size:10.5px;font-weight:500;letter-spacing:-.2px}
+.cd .pill.pmeet{background:#e2ecff;color:#2b5aa8}
+.cd .pill.pdue{background:#fdeadf;color:#a8572b}
+.cd .more{font-size:10px;color:var(--dim2);padding-left:2px}
+.cday{margin-top:18px}
+.cday h3{margin-bottom:10px;font-size:14px;font-weight:600;color:var(--ink2)}
+.cday h3 i{margin-left:6px;font-style:normal;color:var(--dim2);font-weight:500}
+.crow{width:100%;display:flex;align-items:center;gap:10px;padding:13px 16px;margin-bottom:8px;text-decoration:none;color:inherit;
+  border-radius:16px;background:var(--panel);box-shadow:0 0 0 1px #eef0f4;text-align:left;transition:background .18s}
+.crow:hover{background:var(--card)}
+.crow i{flex:none;padding:3px 9px;border-radius:99px;font-style:normal;font-size:11.5px;font-weight:600}
+.crow.cmeet i{background:#e2ecff;color:#2b5aa8}
+.crow.cdue i{background:#fdeadf;color:#a8572b}
+.crow b{flex:1;min-width:0;font-size:14px;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow time,.crow .ow{flex:none;font-size:12.5px;color:var(--dim2)}
+.crow .ow{font-weight:600;color:var(--navy)} .crow .ow.none{font-weight:500;color:var(--dim2)}
+@media (max-width:760px){.cgrid{grid-auto-rows:78px}.cd .pill{display:none}}
+
+/* 할 일 카드 — 모바일 홈 '나의 할 일'의 방사형 그라데이션 */
+/* 가로 스크롤 상자라 넘치는 것을 자른다 — 카드가 떠오를 때 그림자가 잘리지 않게 안쪽 여백을
+   그림자만큼 주고, 같은 크기의 음수 바깥 여백으로 자리를 되돌린다 */
+.todos{display:grid;grid-auto-flow:column;grid-auto-columns:240px;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:20px 24px 26px;margin:-20px -24px -26px;scrollbar-width:none}
+/* 가로로 흐르는 줄은 오른쪽 끝에서 뚝 끊기지 않게 흐려지며 빠진다. 끝까지 밀면 흐림도 사라진다 */
+@property --fade{syntax:'<length>';inherits:false;initial-value:56px}
+.todos,.prog{--fade:56px;animation:fadeoff linear both;animation-timeline:scroll(self x);
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - var(--fade)),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - var(--fade)),transparent)}
+@keyframes fadeoff{to{--fade:0px}}
+.todo{scroll-snap-align:start;height:224px;display:flex;flex-direction:column;justify-content:space-between;padding:20px;border-radius:24px;
+  border:1.5px solid rgba(255,255,255,.2);text-align:left;transition:transform .25s var(--ease),box-shadow .25s}
+.todo:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(40,39,51,.1)}
+.todo .top{display:flex;justify-content:space-between;align-items:flex-start;min-height:28px;font-size:11.5px;font-weight:500;color:var(--ink2)}
+.todo .due{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.55);font-weight:600}
+.todo .top em{font-style:normal;color:rgba(5,10,10,.45)}
+.todo{cursor:pointer}
+.tool{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;border:.6px solid #fff;box-shadow:0 1px 4px rgba(40,39,51,.12);transition:transform .2s var(--ease)}
+.tool:hover{transform:scale(1.12)}
+.hh{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.mt{display:flex;gap:4px;margin-top:4px}
+.mt a{display:grid;place-items:center;width:40px;height:32px;border-radius:9px;transition:background .2s}
+.mt a:hover{background:var(--card)}
+.mt a.on{background:var(--dark)}
+.mt img{width:20px;height:20px}
+.meis{display:inline-flex;align-items:center;gap:5px}
+.avi{display:inline-grid;place-items:center;border-radius:50%;object-fit:cover;color:#fff;font-size:11px;font-weight:600;flex:none;box-shadow:0 0 0 1.5px #fff}
+.stk{display:inline-flex;margin-right:6px}.stk .avi+.avi{margin-left:-8px}
+.tg{margin:0 0 12px}
+.tg button{display:inline-flex;align-items:center;height:44px;padding:0 14px 0 8px;color:var(--dim2)}
+.tg button:not(.on) .stk{opacity:.5}
+.tg button.on{background:var(--card);color:var(--ink2);font-weight:500}
+.cs .c .by{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-bottom:4px}
+img.av{object-fit:cover}
+.todo h3{margin-top:14px;font-size:16px;font-weight:600;line-height:1.5;letter-spacing:-.2px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.todo .bt{display:flex;align-items:center;gap:6px;width:100%;padding:6px 8px;margin:0 -8px -4px;border-radius:10px;font-size:11.5px;font-weight:500;color:var(--ink2);text-align:left}
+.todo .bt:hover{background:rgba(255,255,255,.5)}
+.todo .bt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.todo .bt i{font-style:normal;white-space:nowrap}
+.todo .bt svg{margin-left:auto}
+.g0{background:radial-gradient(60% 60% at 50% 40%,#87d1ff 0%,#aedeff 49%,#d6ebff 98%)}
+.g1{background:radial-gradient(55% 55% at 50% 50%,#d8be49 0%,#e5d872 50%,#f1f29a 100%)}
+.g2{background:radial-gradient(85% 70% at 50% 45%,#43bde6 25%,#5ec9ea 39%,#79d5ee 52%,#afecf5 79%,#fefde7 97%)}
+.g3{background:radial-gradient(85% 70% at 50% 45%,#ff9e80 25%,#ffb696 45%,#ffd2ba 65%,#ffe8d6 82%,#fef8ec 97%)}
+.g4{background:radial-gradient(80% 70% at 50% 46%,#cad9df 62%,#ece4e4 87%,#fdf3e6 100%)}
+.g5{background:radial-gradient(80% 70% at 50% 46%,#d6d0e8 62%,#e8e2f0 87%,#f8f3fa 100%)}
+.own{font-style:normal;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;background:rgba(255,255,255,.55);font-weight:600}
+.own.none{background:transparent;border:1px dashed rgba(5,10,10,.2);color:rgba(5,10,10,.5);font-weight:500}
+
+/* 리스트 카드 — 회의·안건 */
+.rows{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px;border-radius:16px;background:var(--card);text-align:left;text-decoration:none;color:inherit;transition:background .2s}
+.row:hover{background:var(--chip)}
+.row .tx{flex:1;min-width:0}
+.row .meta{font-size:12px;color:var(--dim);display:flex;gap:6px;flex-wrap:wrap}
+.row .meta i{font-style:normal;color:var(--dim2)}
+.row h3{margin-top:3px;font-size:15px;font-weight:500;letter-spacing:-.2px}
+.row p{margin-top:2px;font-size:12.5px;color:var(--dim)}
+.row .nw{font-size:12px;font-weight:600;color:var(--blue)}
+.row .cm{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--dim)}
+/* 진행 상황 칩 — 모바일 홈과 같은 모습 */
+.prog{display:flex;gap:8px;overflow-x:auto;padding:2px;margin:-2px -2px 0;scrollbar-width:none}
+.pch{flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:99px;background:var(--card);
+  font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.pch:hover{background:var(--chip)}
+/* 팀 피드 카드 */
+.more{margin-top:10px;width:100%;height:42px;border-radius:14px;background:var(--card2);color:var(--dim);font-size:12.5px;font-weight:500}
+.more:hover{background:var(--chip);color:var(--navy)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+/* 미해결 안건 — 상태로 묶고, 묶음 안은 한 줄씩 쌓는다 */
+.opens .grp+.grp{margin-top:20px}
+.grp h4 .dot{margin-right:1px}
+.dot{flex:none;width:6px;height:6px;border-radius:99px;background:currentColor}
+.dot.open{color:var(--grey)} .dot.conditional{color:var(--amber)} .dot.decision{color:var(--blue)}
+.lst{background:var(--card);border-radius:16px;padding:4px}
+.lst.fold .lrow:nth-child(n+6){display:none}
+.lrow{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border-radius:12px;
+  text-align:left;color:inherit;transition:background .18s var(--ease),box-shadow .18s var(--ease)}
+.lrow+.lrow::before{content:'';position:absolute;left:14px;right:14px;top:0;height:1px;background:var(--line)}
+.lrow:hover{background:#fff;box-shadow:0 1px 3px rgba(40,39,51,.09)}
+.lrow:hover::before,.lrow:hover+.lrow::before{background:transparent}
+.lrow b{flex:1;min-width:0;font-size:14px;font-weight:500;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .cm{flex:none;display:flex;align-items:center;gap:3px;height:22px;padding:0 8px;border-radius:99px;
+  background:#fff;font-size:11.5px;font-weight:600;color:var(--dim)}
+.lrow:hover .cm{background:var(--card)}
+.lrow .mt{flex:none;display:flex;gap:6px;font-size:12px;color:var(--dim2);white-space:nowrap}
+.lrow .mt i{font-style:normal}
+.lrow .chev{flex:none;color:#ccd0d8;transition:color .18s var(--ease)}
+.lrow:hover .chev{color:var(--dim)}
+.grp>.more{margin-top:6px;height:40px;background:transparent;font-size:12.5px}
+.grp>.more:hover{background:var(--card)}
+.grp+.grp{margin-top:28px}
+.grp h4{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.grp h4 i{font-style:normal;font-weight:500;color:var(--dim2)}
+
+/* ---------- 회의 페이지 ---------- */
+.mhead{display:flex;align-items:flex-start;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:2px;margin:-6px 0 12px -8px;padding:6px 8px;border-radius:10px;color:var(--dim);font-size:12.5px;text-decoration:none}
+.back:hover{background:var(--card)}
+.player{display:flex;align-items:center;gap:8px;height:44px;padding:4px 16px 4px 4px;border-radius:99px;background:linear-gradient(90deg,#e4eaf2,#f5f8ff);min-width:260px}
+.player button{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(40,39,51,.1)}
+.player time{font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.player .bar{flex:1;height:3px;border-radius:2px;background:#d4dbe6;position:relative;cursor:pointer}
+.player .bar i{position:absolute;inset:0 auto 0 0;border-radius:2px;background:var(--dark)}
+.tabs{margin-top:22px;display:flex;align-items:center;gap:10px}
+.mgrid{margin-top:18px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
+.mgrid.wide{grid-template-columns:0 minmax(0,1fr);gap:0;transition:grid-template-columns .35s var(--ease),gap .35s;
+  --h:calc(var(--vh) - var(--top,240px));grid-auto-rows:var(--h);align-items:stretch}   /* 원문과 맵이 같은 높이로 화면에 꼭 맞는다 */
+.mgrid.wide .tr{position:static;height:var(--h)}
+.mgrid.wide .map{height:var(--h)}      /* 카드와 그 안의 맵을 딱 같은 높이로 — 아래가 희게 남지 않게 */
+body.mapview main{padding-bottom:24px;overflow:hidden}
+body.mapview{overflow:hidden}
+.mgrid.wide.open{grid-template-columns:clamp(260px,24vw,320px) minmax(0,1fr);gap:14px}   /* 맵이 좁아지지 않게 원문은 얇게 */
+.mgrid.wide:not(.open) .tr{width:0;min-width:0;padding:0;overflow:hidden;opacity:0;pointer-events:none;box-shadow:none}
+.mgrid.wide .tr{transition:opacity .3s}
+.mapwrap{position:relative}
+/* FigJam 으로 보내기 — 맵 오른쪽 위에 얹는다 */
+.figb{position:absolute;right:14px;top:14px;z-index:3;height:30px;padding:0 12px;border-radius:99px;
+  background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(40,39,51,.16);backdrop-filter:blur(6px);
+  font-size:12px;font-weight:600;letter-spacing:-.1px;color:var(--ink2);white-space:nowrap}
+.figb:hover{background:#fff;color:var(--ink)}
+.figb[disabled]{opacity:.6}
+.only-narrow{display:none}
+.mgrid.solo{grid-template-columns:minmax(0,1fr)}
+/* 요약 시트 — 모바일 요약 모달의 그라데이션 */
+.sheet{border-radius:24px;padding:28px 28px 30px;background:#fff;box-shadow:0 0 0 1px #eef0f4,0 8px 24px rgba(40,39,51,.05)}
+.sheet h5{font-size:16px;font-weight:600;letter-spacing:-.16px;margin-bottom:12px}
+.sheet hr{border:0;border-top:1px solid #eef0f4;margin:26px 0}
+.brief p{font-size:16px;line-height:1.65;color:var(--ink2)}
+.brief .kinds{display:flex;gap:4px;margin-bottom:10px}
+.focus{margin-top:14px;display:grid;gap:2px}
+.focus button{display:flex;align-items:baseline;gap:10px;padding:7px 10px;margin:0 -10px;border-radius:10px;text-align:left;font-size:13.5px}
+.focus button:hover{background:var(--card)}
+.focus b{font-size:11.5px;font-weight:600;color:var(--dim);white-space:nowrap}
+.focus span{flex:1}
+.brief .line{font-size:17px;font-weight:600;line-height:1.6;letter-spacing:-.2px}
+.brief .story{margin-top:12px;display:grid;gap:9px}
+.brief .story p{font-size:14.5px;line-height:1.75;color:var(--ink2)}
+.sheet h5 em{margin-left:6px;font-style:normal;font-size:12px;font-weight:500;color:var(--dim)}
+.groups{display:grid;gap:22px}
+.gp{padding:18px 18px 20px;border-radius:24px;background:color-mix(in srgb, var(--c, #c7d3e4) 26%, #fff)}
+.gp h6{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:21px;font-weight:700;letter-spacing:-.4px;color:var(--ink)}
+.gp h6 i{display:grid;place-items:center;min-width:32px;height:32px;padding:0 10px;border-radius:10px;background:var(--c,#c7d3e4);color:var(--ink);font-style:normal;font-size:13px;font-weight:700}
+.gp h6 b{margin-left:auto;font-weight:500;font-size:12.5px;color:var(--dim2)}
+.gp+.gp{border-top:0}
+.iss{position:relative;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.72);box-shadow:0 0 0 1px rgba(255,255,255,.6),0 2px 10px rgba(40,39,51,.04)}
+.iss+.iss{margin-top:10px}
+/* 쟁점 문장 — 이 카드에서 가장 크고 진하게, 왼쪽에 색 막대 */
+.peek{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 12px;border-radius:99px;
+  background:#fff;color:var(--navy);font-size:12px;font-weight:600;box-shadow:0 0 0 1px rgba(40,39,51,.06);opacity:.85}
+.peek:hover{opacity:1;box-shadow:0 0 0 1px rgba(40,39,51,.16)}
+.qq{cursor:pointer;padding-left:14px;padding-right:96px;border-left:3px solid var(--c,#c7d3e4)}
+.qq h4{font-size:18px;font-weight:700;line-height:1.5;letter-spacing:-.3px}
+.qq:hover h4{text-decoration:underline;text-decoration-color:rgba(5,10,10,.18);text-underline-offset:4px}
+.qm{margin-top:5px;display:flex;gap:10px;font-size:11.5px;color:var(--dim2)}
+.qm time{font-variant-numeric:tabular-nums}
+.flow{margin-top:12px;display:grid;gap:8px;padding-left:17px}
+.flow p{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.75;color:var(--ink2);cursor:pointer;padding:4px 8px;margin:-4px -8px;border-radius:10px}
+.flow p:hover{background:#fff}
+.flow p span{flex:1}
+.flow p time{font-size:11px;color:var(--dim2);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .15s}
+.flow p:hover time{opacity:1}
+.res{margin-top:14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb, var(--c, #c7d3e4) 34%, #fff);display:grid;gap:3px;cursor:pointer}
+.res:hover{box-shadow:0 0 0 1px rgba(40,39,51,.12)}
+.res em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.06em}
+.res b{font-size:15px;font-weight:600;line-height:1.55;letter-spacing:-.2px}
+.res.none{color:var(--dim)}
+.fx{margin-top:10px;display:flex;gap:6px;align-items:center}
+.cmb{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:99px;font-size:12px;color:var(--dim);background:rgba(255,255,255,.75)}
+.cmb:hover{background:#fff;color:var(--ink2)}
+.tlist{display:grid;gap:2px}
+.tlist button{display:flex;align-items:baseline;gap:10px;padding:9px 10px;margin:0 -10px;border-radius:10px;text-align:left}
+.tlist button:hover{background:var(--card)}
+.tlist span{flex:1;font-size:14.5px;font-weight:500}
+.tlist .own{background:#fff;font-size:11.5px}
+.tlist time{font-size:11.5px;color:var(--dim2);font-variant-numeric:tabular-nums}
+.carry{display:grid;gap:6px}
+.carry div{display:flex;gap:10px;font-size:14px} .carry i{font-style:normal;font-size:11.5px;color:var(--dim2);white-space:nowrap;margin-top:2px}
+
+/* 원문 */
+.tr{position:sticky;top:20px;height:var(--h,calc(100vh - 40px));display:flex;flex-direction:column;border-radius:24px;background:#fff;box-shadow:0 0 0 1px #eef0f4}
+.mgrid.solo .tr{position:static;height:auto;box-shadow:none;background:transparent}
+.trh{display:flex;align-items:center;gap:8px;padding:14px 16px 10px;border-bottom:1px solid #f0f2f6}
+.trh h5{font-size:14px;font-weight:600;flex:1}
+.srch{display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:99px;background:var(--card);flex:1;max-width:260px}
+.srch input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:13px}
+.srch i{font-style:normal;font-size:11.5px;color:var(--dim2);white-space:nowrap}
+.segs{flex:1;overflow:auto;padding:8px 16px 40px;scrollbar-width:thin}
+.mgrid.solo .segs{padding:8px 0 40px}
+.seg{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:10px 0;transition:opacity .3s}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;color:#fff}
+.seg .who{display:flex;align-items:baseline;gap:8px;font-size:14px;font-weight:600}
+.seg .who button{font-size:12.5px;font-weight:400;color:var(--dim2);font-variant-numeric:tabular-nums}
+.seg .who button:hover{color:var(--blue)}
+.seg p{font-size:14px;line-height:1.6;color:var(--ink2)}
+.seg.now .who button{color:var(--blue);font-weight:600}
+.segs.dim .seg:not(.src){opacity:.35}
+/* 쟁점을 누르면 그 구간이 왼쪽→오른쪽으로 칠해진다 — 모바일과 같은 그라데이션 */
+.seg.src p{background-image:linear-gradient(90deg,#2f6bd8 24%,#3f9bc4 64%,#6f7fdc),linear-gradient(#3b3b3b,#3b3b3b);background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep .8s var(--ease) both}
+@keyframes sweep{from{background-size:0% 100%,100% 100%}to{background-size:100% 100%,100% 100%}}
+/* 하이라이트는 연한 하늘 — 형광 노랑은 쓰지 않는다 */
+mark{background:#dcecff;color:inherit;border-radius:2px}
+mark.on{background:#bfdcff;box-shadow:0 0 0 1.5px #bfdcff}
+mark.ev{background:linear-gradient(transparent 55%,#bfdcff 55%);box-shadow:none}
+.map{height:var(--h,calc(100vh - 210px));min-height:360px;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px #eef0f4;background:#fff}
+.map iframe{width:100%;height:100%;border:0}
+
+/* 댓글 시트 — 웹에서는 오른쪽에서 */
+.dim-bg{position:fixed;inset:0;z-index:50;background:rgba(5,10,10,.18);animation:fade .25s both}
+@keyframes fade{from{opacity:0}}
+.cs{position:fixed;z-index:51;top:12px;right:12px;bottom:12px;width:min(420px,calc(var(--vw) - 24px));display:flex;flex-direction:column;border-radius:24px;
+  background:linear-gradient(180deg,#e4eaf2 0%,#e4eaf2 70%,#fdf8f8 100%);box-shadow:0 20px 50px rgba(40,39,51,.18);animation:slide .4s var(--ease) both}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.cs header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 6px;font-size:15px;font-weight:600}
+.cs .ctx{padding:6px 22px 16px}
+.cs .ctx small{font-size:12px;color:var(--dim)} .cs .ctx h3{margin-top:2px;font-size:18px;font-weight:600;letter-spacing:-.3px}
+.cs .ctx a{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--blue);text-decoration:none}
+.cs .list{flex:1;overflow:auto;padding:0 22px;display:grid;align-content:start;gap:8px}
+.cs .c{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.7);font-size:14px;position:relative}
+.cs .c time{display:block;margin-top:2px;font-size:11.5px;color:var(--dim2)}
+.cs .c button{position:absolute;top:8px;right:10px;color:var(--dim2);font-size:12px}
+.cs form{display:flex;gap:8px;padding:14px 16px 16px}
+.cs form input{flex:1;height:44px;padding:0 16px;border-radius:99px;border:0;background:#fff;outline:none;font-size:14px}
+.cs form button{height:44px;padding:0 18px;border-radius:99px;background:var(--dark);color:#fff;font-weight:600}
+
+/* ---------- AI 물어보기 — 전원 버튼 대신 떠 있는 입력줄 + ⌘K ---------- */
+.spark{background:linear-gradient(135deg,#4b87e9,#9de3ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.ask{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.92));
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);animation:grow .75s var(--ease) both;overflow:auto}
+.ask.out{animation:grow .4s var(--ease) reverse both}
+@keyframes grow{from{clip-path:circle(0 at var(--px) var(--py));opacity:.6}to{clip-path:circle(150vmax at var(--px) var(--py));opacity:1}}
+.ask .in{max-width:720px;margin:0 auto;padding:12vh 24px 80px;animation:rise .45s .25s var(--ease) both}
+.ask .scope{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
+.ask .scope b{color:var(--navy);font-weight:600}
+.ask .x{position:fixed;top:20px;right:22px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.8);box-shadow:0 1px 6px rgba(40,39,51,.1)}
+.ask form{margin-top:14px;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 22px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px rgba(75,135,233,.18),0 10px 30px rgba(75,135,233,.12)}
+.ask form input{flex:1;min-width:0;height:44px;border:0;outline:none;font-size:18px;font-weight:500;background:none}
+.ask form input::placeholder{color:var(--dim2)}
+.ask .mic,.ask .go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.ask .mic{color:var(--dim)} .ask .mic:hover{background:var(--card)}
+.ask .mic.on{color:#fff;background:var(--blue);box-shadow:0 0 0 0 rgba(75,135,233,.45);animation:pulse 1.2s ease-out infinite}
+@keyframes pulse{to{box-shadow:0 0 0 12px rgba(75,135,233,0)}}
+.ask .go{background:var(--dark);color:#fff}
+.ask .ans{margin-top:34px}
+.ask .qq{font-size:13px;color:var(--dim2)}
+.ask .aa{margin-top:8px;font-size:19px;font-weight:500;line-height:1.7;letter-spacing:-.3px;white-space:pre-wrap}
+.caret{display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--blue);animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.think{display:flex;gap:5px;margin-top:14px}.think i{width:7px;height:7px;border-radius:50%;background:#9fb4d6;animation:bob 1.2s ease-in-out infinite}
+.think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
+@keyframes bob{30%{transform:translateY(-4px);opacity:1}0%,60%,100%{opacity:.4}}
+.cites{margin-top:22px;display:grid;gap:8px}
+.cites h6{font-size:12px;font-weight:500;color:var(--dim2)}
+.cite{display:grid;gap:4px;padding:14px 16px;border-radius:16px;background:rgba(242,245,250,.9);text-align:left;animation:rise .4s var(--ease) both}
+.cite:hover{background:var(--chip)}
+.cite small{font-size:12px;color:var(--dim)} .cite small b{color:var(--ink2);font-weight:600}
+.cite p{font-size:14px;color:var(--ink2)}
+.warn{margin-top:20px;padding:14px 16px;border-radius:14px;background:#fff6e6;color:#8a5a12;font-size:13.5px}
+
+
+/* 사용성 테스트(UT) 화면 스타일은 ut/ut.css 로 옮겼다 — ?ut 로 열 때만 받는다 */
+/* ---------- 좁은 화면: 모바일처럼 좌상단 프로젝트 · 하단 떠 있는 내비 ---------- */
+.bnav{display:none}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;border:0;padding:14px 12px 0;gap:0}
+  .side .nav,.side .slist,.side .new{display:none}
+  main{padding:14px 16px 150px}
+  .mgrid{grid-template-columns:1fr}
+  .mgrid:not(.solo) .tr{display:none}
+  .only-narrow{display:inline-flex}
+  .sheet{padding:22px 18px;border-radius:20px}
+  .bnav{display:flex;position:fixed;z-index:40;left:16px;right:16px;bottom:18px;align-items:center;justify-content:space-between}
+  .bnav nav{display:flex;padding:4px;border-radius:99px;background:rgba(250,250,250,.6);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:0 0 12px rgba(0,0,0,.12)}
+  .bnav nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 18px;border-radius:44px;color:#2d3b48;text-decoration:none;font-size:10px;font-weight:600;text-transform:uppercase;opacity:.45}
+  .bnav nav a.on{background:var(--chip);opacity:1}
+  .bnav .fab{width:52px;height:52px;border-radius:26px;background:var(--dark);color:#fff;display:grid;place-items:center;font-size:20px}
+  .h1{font-size:24px}
+  .todos{grid-auto-columns:220px}
+  .map{height:calc(100vh - 230px)}
+}
+
+/* ===================================================================
+   2026 레이아웃 — 피그마 218:5340 (상단바 · 아이콘 레일 · 회의 화면)
+   =================================================================== */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
+  height:46px;padding:14px 20px 10px;background:#fff;border-bottom:.6px solid #bfbfbf}
+.topbar .tl{display:flex;align-items:baseline;gap:10px;min-width:0}
+.topbar .brand{font-size:18px;font-weight:400;letter-spacing:-.72px;line-height:1.4;color:#000}
+.topbar .proj{position:relative}
+.topbar .proj>button{display:flex;align-items:center;gap:2px;padding:2px 6px;border-radius:8px;
+  font-size:12px;font-weight:500;letter-spacing:-.12px;color:#757575;max-width:220px}
+.topbar .proj>button:hover{background:var(--card)}
+.topbar .proj>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .pmenu{top:30px;left:0}
+.topbar .tacts{display:flex;align-items:center;gap:12px}
+.topbar .noti{display:grid;place-items:center;width:24px;height:24px;border-radius:99px;background:#f3f6fe}
+.topbar .me .avi{width:28px;height:28px;box-shadow:none}
+
+.app{grid-template-columns:65px minmax(0,1fr);min-height:calc(100vh - 46px)}
+.side{width:65px;height:calc(100vh - 46px);top:46px;gap:17.6px;padding:16px 16px 40px;
+  background:#f5f8ff;border-right:.8px solid #eef0f4}
+.nav{gap:1.6px}
+.nav a{width:32px;height:32px;padding:0;gap:0;border-radius:88px;justify-content:center;color:#757575}
+.nav a span{display:none}
+.nav a:hover{background:#e9effa}
+.nav a.on{background:transparent;color:#2d3b48}
+.nav a.on svg path,.nav a.on svg circle{stroke:currentColor}
+.slist{display:none}
+.new{width:32px;height:32px;min-height:32px;padding:0;border-radius:88px;font-size:0;
+  background:radial-gradient(165% 165% at 50% 50%,#222a2a 74.8%,#3b464b 87.4%,#54626c 100%);
+  box-shadow:0 3px 12px rgba(0,0,0,.43)}
+.new:hover{background:radial-gradient(165% 165% at 50% 50%,#2c3636 74.8%,#45525a 87.4%,#5d6c78 100%)}
+.new span{display:none}
+.new:before{content:"";flex:none;width:8px;height:8px;
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path d='M.7 4.7a.7.7 0 0 1 0-1.4h6.6a.7.7 0 0 1 0 1.4H.7zM4 8a.7.7 0 0 1-.7-.7V.7a.7.7 0 0 1 1.4 0v6.6A.7.7 0 0 1 4 8z'/></svg>") center/contain no-repeat;
+  mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path d='M.7 4.7a.7.7 0 0 1 0-1.4h6.6a.7.7 0 0 1 0 1.4H.7zM4 8a.7.7 0 0 1-.7-.7V.7a.7.7 0 0 1 1.4 0v6.6A.7.7 0 0 1 4 8z'/></svg>") center/contain no-repeat;
+  background:#fff}
+
+main{padding:0;background:#fff}
+.wrap{max-width:none;margin:0;padding:24px 20px 120px}
+/* 회의 상세를 뺀 화면은 가운데로 모은다 — 창이 넓어도 글이 양 끝까지 퍼지지 않게 */
+body:not(.meeting) .wrap{max-width:1120px;margin:0 auto;padding:28px clamp(16px,3.5vw,44px) 120px}
+body.meeting .wrap{padding:0}
+
+/* ---------- 회의 머리말 ---------- */
+.mtop{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  padding:24px 20px 16px;border-bottom:1px solid var(--line)}
+.mt-title{display:flex;align-items:center;gap:8px}
+.mt-title h1{font-size:20px;font-weight:700;letter-spacing:-.48px;line-height:1.3;color:var(--ink)}
+.mback{display:grid;place-items:center;width:16px;height:16px;color:#222a2a}
+.mt-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0 0 20px;
+  font-size:10.4px;letter-spacing:-.112px;color:var(--dim)}
+.mt-act{position:relative;display:flex;align-items:center;gap:12px;color:#222a2a}
+/* 공유 — 만든 맵을 다른 도구로 내보내는 길 */
+.shmenu{position:absolute;right:0;top:30px;z-index:60;min-width:220px;padding:6px;
+  border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 28px rgba(16,24,40,.14)}
+.shmenu button,.shmenu a{display:block;width:100%;padding:9px 12px;border-radius:8px;
+  font-size:13px;color:#2d3b48;text-align:left;text-decoration:none}
+.shmenu button:hover,.shmenu a:hover{background:#f4f6fa}
+.shmenu p{padding:9px 12px;font-size:13px;color:#8a8a8a}
+.shmenu p.err{color:#d2355c}
+.mt-act button{display:grid;place-items:center;width:20px;height:20px;opacity:.9}
+.mt-act button:hover{opacity:1}
+
+/* 공개 주소에서는 공유(노션·디스코드·피그잼)와 새 회의 정리를 감춘다 */
+.ro #mshare,.ro .new{display:none}
+
+/* ---------- 원문 + 오른쪽 패널 ---------- */
+body.meeting #view{display:flex;flex-direction:column;height:calc(var(--vh) - 60px - 57px);overflow:hidden}  /* 57px = 하단 재생바 */
+.mcontent{display:grid;grid-template-columns:275px minmax(0,1fr);flex:1;min-height:0}
+.mcontent .tr{position:relative;top:0;display:flex;flex-direction:column;min-height:0;height:auto;
+  padding:12px 0 0 12px;border-radius:0;background:#fff;box-shadow:none}
+.mcontent .trh{padding:4px 12.8px 12px;border:0}
+.mcontent .trh h5{font-size:14px;font-weight:500;letter-spacing:-.42px;line-height:1.3}
+.mcontent .srch{height:28px;max-width:150px;display:none}
+.mcontent .tr.find .srch{display:flex}
+.mcontent .segs{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;
+  padding:0 4px 24px 4px;scrollbar-width:thin}
+.mcontent .segs::-webkit-scrollbar{width:4px}
+.mcontent .segs::-webkit-scrollbar-thumb{background:var(--dim2);border-radius:2.5px}
+.mcontent .seg{gap:8px;padding:8px;border-radius:12px;grid-template-columns:20px minmax(0,1fr)}
+.mcontent .seg .av{width:20px;height:20px;font-size:9.5px}
+.mcontent .seg-h b,.mcontent .who{font-size:14px;font-weight:500;letter-spacing:-.112px;color:var(--ink)}
+.mcontent .who button,.mcontent .seg-h time{font-size:10px;letter-spacing:-.096px;color:var(--dim2)}
+.mcontent .seg p{font-size:10px;line-height:1.7;letter-spacing:-.2px;color:var(--ink2)}
+/* 재생바 — 사이드바 오른쪽부터 화면 끝까지. 피그마 94:1748 */
+.playdock{position:fixed;left:var(--lnb,68px);right:0;bottom:0;z-index:40}
+.playdock .track{position:relative;height:4px;background:#f2f5fa;cursor:pointer}
+.playdock .track i{position:absolute;inset:0 auto 0 0;width:10%;background:#c5d1e8}
+.playdock .track i:after{content:'';position:absolute;right:-4px;top:-2px;width:8px;height:8px;
+  border-radius:50%;background:#c0ceed;box-shadow:0 0 0 1px #ecf0f6}
+.playdock .prow{display:flex;align-items:center;height:53px;padding:0 40px 0 22px;background:#fff}
+.playdock .tms{display:flex;align-items:center;gap:4px}
+.playdock time,.playdock .tms span{font-size:12px;color:#a3a3a3;font-variant-numeric:tabular-nums}
+.playdock .pctr{position:absolute;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:72px}
+.playdock .prt{display:flex;align-items:center;gap:29px;margin-left:auto}
+.playdock button{display:flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;background:none}
+.playdock .pctr button:first-child,.playdock .pctr button:last-child{width:16px;height:16px}
+.playdock .pctr svg{width:100%;height:100%}
+.playdock #prate{width:auto;font-size:13.5px;font-weight:500;color:#949494;letter-spacing:-.16px}
+.playdock #pset{color:#949494}
+
+.mcontent .pane{display:flex;flex-direction:column;min-width:0;min-height:0;border-left:.8px solid var(--line)}
+.mtabs2{display:flex;align-items:center;gap:12px;margin:12px 16px 0;padding:0 12px;
+  border-bottom:.8px solid var(--line)}
+.mtabs2 button{padding:4px 4px 12px;font-size:14px;font-weight:400;letter-spacing:-.42px;line-height:1.3;color:var(--dim2)}
+.mtabs2 button:hover{color:var(--ink2)}
+.mtabs2 button.on{font-weight:600;color:var(--ink);box-shadow:inset 0 -1.2px 0 var(--ink)}
+.mcontent #mbody{flex:1;min-height:0;overflow:auto;padding:16px 16px 20px}
+body.mapview .mcontent #mbody{overflow:hidden;display:flex}
+.mcontent .map{height:100%;flex:1;border-radius:20px;border:1px solid #f0f0f0;overflow:hidden;box-shadow:none}
+.mcontent .sheet{box-shadow:none;border-radius:0;padding:0 4px 40px}
+
+/* ---------- 안건 카드 — 플로우 맵의 검정 쟁점 카드와 같은 꼴 (map.html .node.issue) ---------- */
+.aiss{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px 20px 20px;
+  border-radius:20px;background:#161919;color:#fff;text-decoration:none}
+.aiss .k{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;letter-spacing:-.13px}
+.aiss .k:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.aiss h3{font-size:15.5px;font-weight:500;line-height:1.5;letter-spacing:-.16px;color:#fff}
+.aiss .foot{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11.5px;color:#a7adad}
+a.aiss:hover{background:#232828}
+
+/* ---------- 안건의 변화 — 주차마다 무엇이 어떻게 바뀌었고, 무엇이 흐름을 돌렸나 ---------- */
+.achg{flex:none;display:flex;align-items:flex-start;gap:16px;min-height:0;padding:2px 2px 12px;
+  border-bottom:1px solid var(--line)}
+.achg .k{flex:none;margin-top:14px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--dim)}
+.achg .k:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--dim2)}
+/* 회의(주차)가 마일스톤 하나 — 선 위의 점을 따라 왼쪽에서 오른쪽으로 읽는다 */
+.atl{flex:1;min-width:0;display:flex;gap:0;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:thin}
+.atl::-webkit-scrollbar{height:4px}
+.atl::-webkit-scrollbar-thumb{background:var(--dim2);border-radius:2.5px}
+.atl>li{flex:1 1 0;min-width:196px}
+.ast{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  padding:10px 18px 8px 0;text-align:left;border-radius:10px;background:transparent}
+.ast:hover{background:var(--chip)}
+.ast .rail{display:block;position:relative;width:100%;height:11px;margin-bottom:3px}
+.ast .rail:before{content:"";position:absolute;left:5px;right:-18px;top:5px;height:1px;background:var(--line)}
+.atl>li:last-child .ast .rail:before{right:auto;width:22px}
+.ast .rail i{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;
+  background:var(--bg);box-shadow:0 0 0 2px var(--dim2)}
+.ast:hover .rail i{box-shadow:0 0 0 2px var(--ink)}
+.ast .hd{display:flex;align-items:baseline;gap:6px;font-size:11.5px;color:var(--dim2)}
+.ast .hd b{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.ast .tx{max-width:100%;font-size:13px;line-height:1.45;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  word-break:keep-all;overflow-wrap:anywhere}
+
+/* ---------- 안건별 — 전체 과정 플로우 맵. 원문은 카드를 누를 때까지 열리지 않는다 ---------- */
+.mcontent.agenda{grid-template-columns:0 minmax(0,1fr);transition:grid-template-columns .35s var(--ease)}
+.mcontent.agenda>.tr{width:0;min-width:0;padding:0;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .3s}
+.mcontent.agenda.srcon{grid-template-columns:275px minmax(0,1fr)}
+.mcontent.agenda.srcon>.tr{width:auto;padding:12px 0 0 20px;opacity:1;pointer-events:auto}
+.srcx{width:20px;height:20px;border-radius:50%;color:var(--dim);font-size:15px;line-height:1}
+.srcx:hover{background:var(--card);color:var(--ink)}
+
+/* 좁은 화면 — 원문은 따로 한 탭 */
+@media (max-width:900px){
+  .mcontent{grid-template-columns:minmax(0,1fr)}
+  .mcontent .tr{display:none}
+  body.tab-src .mcontent .tr{display:flex;padding:12px 12px 0}
+  body.tab-src .mcontent .pane{display:none}
+  .mcontent.agenda.srcon{grid-template-columns:minmax(0,1fr)}
+  .mcontent.agenda.srcon>.tr{display:flex;padding:12px 12px 0}
+  .mcontent.agenda.srcon>.pane{display:none}
+}
+@media (min-width:901px){ .only-narrow{display:none} }
+
+.mguide{flex:none;margin:0;padding-left:15px;list-style:disc;
+  font-size:10px;font-weight:500;line-height:1.4;color:#a4a4a4}
+.mguide li::marker{font-size:9px}
+body.mapview .mcontent #mbody{display:flex;flex-direction:column;gap:16px}
+
+/* ===================================================================
+   셸 — 피그마 219:13297 (레일 68 · 상단바 60 · 회의 화면)
+   =================================================================== */
+/* 레일이 열리고 닫힐 때 — 폭·칸·글자가 한 박자(.3초)로 같이 늘었다 줄어든다 */
+/* 레일 폭 자체를 애니메이션한다 — 칸(grid)과 레일이 같은 값을 보고 한 몸으로 늘어난다 */
+/* @property 를 모르는 브라우저(구형 사파리 등)에서는 --lnb 가 아예 없어 레일과 본문 그리드가 통째로 무너진다 */
+:root{--lnb:68px}
+@property --lnb{syntax:"<length>";inherits:true;initial-value:68px}
+:root{--lnbt:.3s;--lnbe:cubic-bezier(.32,.72,0,1)}
+body{transition:--lnb var(--lnbt) var(--lnbe)}
+body.lnb{--lnb:185px}
+.app{display:grid;grid-template-columns:var(--lnb,68px) minmax(0,1fr);grid-template-rows:60px minmax(0,1fr);
+  height:var(--vh);min-height:0}   /* 폭은 제한하지 않는다 — 본문 폭은 .wrap 이 잡는다 */
+.side{grid-row:1/3;position:static;width:var(--lnb,68px);height:var(--vh);
+  display:flex;flex-direction:column;align-items:flex-start;gap:17.6px;overflow:hidden;
+  padding:24px 16px 40px 18px;background:#f5f8ff;border-right:.8px solid #eef0f4}
+.side .top{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:24px;
+  transition:width var(--lnbt) var(--lnbe)}
+.side .brand{flex:none;display:flex;align-items:center;justify-content:center;height:18px;padding:0;line-height:0;background:none;border:0;cursor:pointer}
+.side .brand img{display:block;height:15.714px;width:auto}
+.side .brand img{height:15.714px}                      /* 피그마 94:1527 — 24×15.7 */
+.side .brand .sym{display:none}                        /* 접든 펼치든 Iris 워드마크 */
+.side .fold{flex:none;width:0;height:18px;padding:0;background:none;border:0;cursor:pointer;overflow:hidden;
+  opacity:0;transform:scale(.8);pointer-events:none;
+  transition:width var(--lnbt) var(--lnbe),opacity .18s,transform var(--lnbt) var(--lnbe)}
+.side .fold:hover{opacity:1}
+.side .fold img{display:block;width:18px;height:18px}
+.nav a,.new{transition:width var(--lnbt) var(--lnbe),background .18s,border-radius var(--lnbt) var(--lnbe)}
+/* 접혔을 때는 숨은 글자와의 간격(8px)이 아이콘을 왼쪽으로 밀어낸다 — 간격을 없애야 정가운데 */
+body:not(.lnb) .nav a,body:not(.lnb) .new{gap:0}
+.nav a span,.new span{display:block;overflow:hidden;white-space:nowrap;
+  max-width:0;opacity:0;font-size:11.2px;font-weight:400;letter-spacing:-.112px;line-height:1.5;color:#757575;
+  transition:max-width var(--lnbt) var(--lnbe),opacity .2s}
+body.lnb .side .top{width:151px;justify-content:space-between}
+body.lnb .side .fold{width:18px;opacity:.75;transform:none;pointer-events:auto}
+body.lnb .nav{width:151px}
+body.lnb .nav a{width:151px;height:32px;justify-content:flex-start;border-radius:12px}
+body.lnb .nav a span{max-width:110px;opacity:1}
+body.lnb .nav a.on{background:#e4eaf2;color:#3b3b3b}
+body.lnb .nav a.on span{font-weight:500;color:#3b3b3b}
+body.lnb .new{width:151px;height:34px;border-radius:12px;gap:8px;font-size:11.2px;
+  background:radial-gradient(115.1% 98.4% at 50% 37.9%,#222a2a 48.3%,#3b464b 74.1%,#54626c 100%)}
+body.lnb .new:hover{background:radial-gradient(115.1% 98.4% at 50% 37.9%,#2c3636 48.3%,#45525a 74.1%,#5d6c78 100%)}
+body.lnb .new span{max-width:110px;opacity:1;font-weight:600;letter-spacing:-.112px;line-height:1.5;color:#fcfcfe}
+.nav{display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.nav a{width:34px;height:34px;padding:0 8px;gap:8px;border-radius:50%;justify-content:center;color:#878ea3}
+.nav a svg{width:18px;height:18px}
+.nav a:hover{background:#e9effa;color:#2d3b48}
+.nav a.on{background:transparent;color:#222a2a}
+.slist{display:none}
+.new{flex:none;margin-top:auto;width:34px;height:34px;min-height:34px;padding:0;border-radius:88px;font-size:0;
+  background:radial-gradient(51.6% 51.6% at 50% 50%,#222a2a 74.8%,#3b464b 87.4%,#54626c 100%);
+  box-shadow:0 3px 12px rgba(0,0,0,.43)}
+.new:hover{background:radial-gradient(51.6% 51.6% at 50% 50%,#2c3636 74.8%,#45525a 87.4%,#5d6c78 100%)}
+
+.topbar{grid-column:2;position:static;display:flex;align-items:center;justify-content:center;
+  height:auto;padding:16px 0;background:#fcfcfe;border-bottom:1px solid #dee0e6}
+/* 알림·프로필을 본문 오른쪽 끝과 같은 세로선에 세운다 — 본문과 같은 폭, 같은 좌우 여백 */
+.topbar .tacts{display:flex;align-items:center;justify-content:flex-end;gap:12px;
+  width:100%;max-width:1120px;padding:0 clamp(16px,3.5vw,44px)}
+body.meeting .topbar .tacts{max-width:none;padding:0 20px}
+.topbar .noti{display:grid;place-items:center;width:24px;height:24px;border-radius:84.857px;background:#f3f6fe}
+.topbar .me .avi{width:30px;height:30px;box-shadow:none}
+
+main{grid-column:2;min-width:0;min-height:0;overflow:auto;padding:0;background:#fff}
+body.meeting main{overflow:hidden}
+/* 아무리 줄여도 안 담기는 창 — 높이를 창에 묶지 않고 아래로 흐르게 둔다 */
+body.tight .app{height:auto;min-height:var(--vh)}
+body.tight .side{position:sticky;top:0;height:var(--vh)}
+body.tight main,body.tight.meeting main{overflow:visible}
+body.tight.meeting #view{height:auto;min-height:calc(var(--vh) - 60px);overflow:visible}
+body.tight .mgrid.wide{grid-auto-rows:auto}
+body.tight .mgrid.wide .tr,body.tight .mgrid.wide .map{height:420px}
+body.meeting #view{display:flex;flex-direction:column;height:100%;overflow:hidden}
+.mcontent{height:auto;flex:1;min-height:0}
+
+/* 홈 제목이 곧 프로젝트 전환 */
+.hproj{position:relative}
+.hproj>.h1{display:flex;align-items:center;gap:4px;border-radius:10px;
+  padding:6px 8px;margin-left:-8px}   /* 누를 자리는 두되 글자는 다른 줄과 같은 선(88)에 */
+.hproj>.h1 svg{color:var(--dim2)}
+.hproj .pmenu{top:calc(100% + 6px);left:0}
+
+/* 회의 머리말 — 10px 메타, 점 구분 */
+.mt-meta{padding:8px 0 0 20px;gap:8px;font-size:10px;letter-spacing:-.112px;line-height:1.3;color:#757575}
+.mt-meta span+span:before{content:"";display:inline-block;width:2px;height:2px;margin-right:8px;
+  border-radius:50%;background:currentColor;vertical-align:middle}
+.mtop{border-bottom:1px solid #dee0e6}
+.mt-act button[disabled]{opacity:.35}
+.playdock button[disabled]{opacity:.4;cursor:default}
+
+/* ===================================================================
+   원문 따라 읽기 — 카드를 누르면 그 발언으로 흘러가 재생되고,
+   지금 말하는 어절에 상자가 따라붙는다 (발표 장표 30번)
+   =================================================================== */
+.segs{position:relative;z-index:0}   /* 발언·하이라이트의 z-index 를 이 안에 가둔다 — 재생 도크를 덮지 않게 */
+.seg{position:relative;z-index:2}
+.hl-row,.hl-word{position:absolute;pointer-events:none;opacity:0;
+  transition:opacity .35s cubic-bezier(.22,1,.36,1)}
+.hl-row{left:0;right:0;z-index:0;background:#f6f7fa;border-radius:14px;
+  transition:top .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),opacity .35s cubic-bezier(.22,1,.36,1)}
+.hl-word{z-index:1;background:#e4eaf2;border-radius:4px;
+  transition:left .26s cubic-bezier(.22,1,.36,1),top .26s cubic-bezier(.22,1,.36,1),
+             width .26s cubic-bezier(.22,1,.36,1),height .26s cubic-bezier(.22,1,.36,1),
+             opacity .35s cubic-bezier(.22,1,.36,1)}
+.hl-row.on,.hl-word.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.hl-row,.hl-word{transition:opacity .01s}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="top"><button class="brand" id="lnbt" aria-label="메뉴 펼치기"><img class="sym" src="assets/iris-icon.svg" alt="Iris"><img class="mark" src="assets/iris-logo.svg" alt="Iris"></button>
+      <button class="fold" id="lnbf" aria-label="메뉴 접기"><img src="assets/panel-icon.svg" alt=""></button></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="slist" id="slist"></div>
+    <a class="new tap" href="map.html" title="전사 파일을 넣어 새 회의를 정리합니다"><span>새 회의 시작</span></a>
+  </aside>
+  <header class="topbar">
+    <div class="tacts"><button class="noti tap" aria-label="알림"></button><span class="me"></span></div>
+  </header>
+  <main><div class="wrap" id="view"></div></main>
+</div>
+<div class="bnav" id="bnav"></div>
+
+<script>
+/* 사용성 테스트 도구는 ?ut 로 열었을 때만 받는다 — 전시용 화면에는 아예 내려오지 않는다.
+   ponytail: document.write 는 지금 자리에서 바로 끼워 넣어 아래 코드보다 먼저 돌게 하는 가장 짧은 길이다. */
+if (new URLSearchParams(location.search).has('ut'))
+  document.write('<link rel="stylesheet" href="ut/ut.css">'
+    + '<scr' + 'ipt src="ut/gaze.js"></scr' + 'ipt><scr' + 'ipt src="ut/ut.js"></scr' + 'ipt>');
+</script>
+<script>
+/* ================= 0. 조각 ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const secs = v => { if (typeof v === 'number') return v; const p = String(v || '0').split(':').map(Number); return p.reduce((a, b) => a * 60 + b, 0); };
+const mmss = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+const dur = d => { const s = secs(d), h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return h ? `${h}h ${m}m` : `${m}m`; };
+const dkey = d => { const [y, m, dd] = String(d || '').split('.').map(Number); return (y || 0) * 1e4 + (m || 0) * 100 + (dd || 0); };
+const fdate = d => { const [y, m, dd] = String(d || '').split('.').map(Number); if (!y) return d || '';
+  const w = '일월화수목금토'[new Date(y, m - 1, dd).getDay()]; return `${y}.${String(m).padStart(2, '0')}.${String(dd).padStart(2, '0')} (${w})`; };
+const enc = u => u.split('/').map(encodeURIComponent).join('/');
+const NOCACHE = { cache: 'no-store' };
+const LOCALSRV = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+/* 이 맥 밖(전시용 공개 주소)에서는 바깥으로 내보내는 길을 감춘다 — 보낼 서버가 없다 */
+if (!LOCALSRV) document.documentElement.classList.add('ro');
+const KO = { issue: '쟁점', position: '주장', pro: '근거', con: '반론', concern: '우려', condition: '조건', open: '미결', decision: '확정', conditional: '조건부' };
+const TAGC = ['#c7d3e4', '#d5e3d0', '#f1e1b8', '#b8d4f1', '#e7d3e6', '#dcd6ef'];
+const AVC = ['#f18fd8', '#6fa8f5', '#7cc49a', '#e8b04b', '#9a8ce6', '#ef8a74', '#5cc3d9', '#a3a9b0'];
+const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+                set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const I = {
+  rew: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M9.17 5.75v8.5c0 .5-.57.78-.96.47L2.74 10.5a.6.6 0 0 1 0-.95l5.47-4.26c.39-.3.96-.03.96.46zM17.9 5.75v8.5c0 .5-.57.78-.96.47l-5.47-4.22a.6.6 0 0 1 0-.95l5.47-4.26c.39-.3.96-.03.96.46z" fill="#a1a0a6"/></svg>',
+  fwd: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10.83 5.75v8.5c0 .5.57.78.96.47l5.47-4.22a.6.6 0 0 0 0-.95l-5.47-4.26c-.39-.3-.96-.03-.96.46zM2.1 5.75v8.5c0 .5.57.78.96.47l5.47-4.22a.6.6 0 0 0 0-.95L3.06 5.29c-.39-.3-.96-.03-.96.46z" fill="#a1a0a6"/></svg>',
+  gear: '<svg width="17" height="17.71" viewBox="0 0 20.6007 21.461" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.9794 0C12.5521 0 13.0982 0.336518 13.4011 0.880134L13.4776 1.03343L13.5348 1.2055L14.0716 3.29684L14.1207 3.33731C14.2305 3.43765 14.4953 3.69213 14.6055 3.76254C14.5934 3.75466 14.605 3.75248 14.6266 3.75248L14.7423 3.75308L14.825 3.73745L16.8973 3.15978C17.4501 3.0054 18.0678 3.18329 18.5051 3.62851L18.6198 3.75648L18.7189 3.90492L20.401 6.82913C20.6781 7.31276 20.667 7.93357 20.3667 8.46652L20.2679 8.62345L20.1349 8.7765L18.5982 10.2914C18.5542 10.3346 18.5043 10.4236 18.4867 10.4374L18.4803 10.4317L18.4771 10.5118L18.4748 11.0118C18.476 10.9948 18.4834 11.0014 18.4932 11.0175L18.5429 11.1064L18.5983 11.1709L20.1378 12.6872C20.5351 13.0827 20.6903 13.69 20.5367 14.2884L20.4872 14.4511L20.4003 14.6329L18.7188 17.5563C18.4329 18.053 17.8677 18.3586 17.2445 18.3483L17.0733 18.3376L16.8977 18.3013L14.8246 17.7234C14.8464 17.7296 14.3113 17.8761 14.1687 17.9505C14.1904 17.939 14.1466 17.9992 14.1185 18.0468L14.1018 18.0788L14.0732 18.1625L13.5342 20.2575C13.3905 20.8114 12.9283 21.2562 12.326 21.4132L12.1584 21.4488L11.9794 21.461H8.62127C8.04809 21.461 7.50132 21.1238 7.19922 20.5788L7.12312 20.4251L7.06738 20.2563L6.52776 18.1634C6.53273 18.1829 6.13659 17.7891 5.99687 17.6991C6.0085 17.7065 5.99626 17.7084 5.97445 17.7082L5.85933 17.7071L5.77462 17.7235L3.7034 18.3012C3.15082 18.4554 2.53365 18.2771 2.09631 17.8329L1.98167 17.7053L1.8817 17.5559L0.202983 14.6356C-0.077308 14.1521 -0.0674925 13.5297 0.23352 12.9953L0.332525 12.8377L0.465823 12.6845L2.0013 11.1708C2.04529 11.1275 2.0957 11.0377 2.11339 11.022L2.12357 10.9491L2.12563 10.4533C2.12333 10.4856 2.09607 10.4241 2.0728 10.3813L2.05656 10.3545L2.0013 10.29L0.4634 8.77529C0.0643521 8.38036 -0.0899108 7.77252 0.063625 7.17377L0.113067 7.0109L0.200438 6.82804L1.88109 3.90601C2.16696 3.40748 2.73251 3.10186 3.35634 3.11252L3.52781 3.12343L3.70316 3.15978L5.77196 3.73672C5.75148 3.73103 6.28782 3.58392 6.4359 3.50672C6.42367 3.51302 6.42827 3.50139 6.43942 3.48212L6.49952 3.379L6.52752 3.29841L7.0658 1.20635C7.20782 0.650739 7.67122 0.205159 8.27434 0.047745L8.44217 0.012118L8.62127 0H11.9794ZM8.71434 1.72282L8.18418 3.78059L8.1248 3.95861C7.95006 4.40879 7.62214 4.83486 7.23436 5.03723C6.77679 5.27596 6.01262 5.49687 5.47943 5.43265L5.31086 5.40029L3.33174 4.84395L1.73786 7.60711L3.25019 9.09969L3.37549 9.24184C3.64051 9.5752 3.8264 10.0039 3.84991 10.3628L3.84918 10.9817L3.83888 11.1674C3.79065 11.5461 3.59628 11.9612 3.33077 12.2734L3.21287 12.4005L1.73907 13.8458L3.32714 16.6136L5.36249 16.0479L5.54717 16.01C6.02365 15.9363 6.55721 16.009 6.92826 16.2457C7.36803 16.5288 7.94581 17.0891 8.14976 17.5854L8.1992 17.732L8.71204 19.7335L11.8849 19.737L12.4157 17.683L12.4748 17.5038C12.6477 17.0553 12.9758 16.629 13.3651 16.4226C13.8242 16.1832 14.5886 15.9625 15.1206 16.0279L15.2885 16.0607L17.2685 16.6159L18.8613 13.8528L17.3493 12.3613L17.2241 12.2191C16.9583 11.8847 16.7722 11.4547 16.7501 11.0974L16.7513 10.4826L16.7611 10.2962C16.8082 9.91681 17.0026 9.50153 17.2685 9.18888L17.3866 9.06164L18.8613 7.6128L17.272 4.84625L15.2348 5.41338L15.0509 5.45082C14.5729 5.52389 14.0397 5.45119 13.6743 5.21598C13.2373 4.93726 12.6551 4.3728 12.4499 3.87511L12.4002 3.72812L11.8883 1.72622L8.71434 1.72282ZM10.2997 6.72092C12.5142 6.72092 14.3094 8.51596 14.3094 10.7305C14.3094 12.9441 12.5138 14.74 10.2997 14.74C8.08663 14.74 6.29134 12.9439 6.29134 10.7305C6.29134 8.51621 8.08626 6.72092 10.2997 6.72092ZM10.2997 8.44725C9.03971 8.44725 8.01767 9.46953 8.01767 10.7305C8.01767 11.9907 9.0402 13.0137 10.2997 13.0137C11.5604 13.0137 12.583 11.9908 12.583 10.7305C12.583 9.46941 11.5609 8.44725 10.2997 8.44725Z" fill="currentColor"/></svg>',
+  home: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.667 7 8 2.667 13.333 7v5.667a.667.667 0 0 1-.666.666H9.667V9.667H6.333v3.666H3.333a.667.667 0 0 1-.666-.666V7z" stroke="currentColor" stroke-width="1.133" stroke-linejoin="round"/></svg>',
+  /* 회의록 — 피그마 205:4551 edge_panels (22 자로 그린 것을 18 로 줄여 쓴다) */
+  folder: '<svg width="18" height="18" viewBox="0 0 22 22" fill="none"><path d="M14.2 15.047V6.766M7.044 18.404h7.725a2.272 2.272 0 0 0 2.272-2.272V5.68a2.272 2.272 0 0 0-2.272-2.272H7.044A2.272 2.272 0 0 0 4.771 5.68v10.452a2.272 2.272 0 0 0 2.273 2.272z" stroke="currentColor" stroke-width="1.363" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cmt: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 3.5c3.9 0 7 2.6 7 5.8s-3.1 5.8-7 5.8c-.8 0-1.6-.1-2.3-.3L4 16.5l.9-3.1C3.7 12.3 3 10.9 3 9.3 3 6.1 6.1 3.5 10 3.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+  chev: '<svg class="chev" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  arrow: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  back: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M12 5l-5 5 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  search: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  x: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  play: '<svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+  pause: '<svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zm5 0h3v11H9z" fill="currentColor"/></svg>',
+  mic: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="7" y="2.5" width="6" height="10" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  cal: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M11.333 3.667H4.667A2.333 2.333 0 0 0 2.333 6v4.667A2.333 2.333 0 0 0 4.667 13h6.666a2.333 2.333 0 0 0 2.334-2.333V6a2.333 2.333 0 0 0-2.334-2.333z" stroke="currentColor" stroke-width="1.133"/><path d="M2.333 6.667h11.334M5.333 2.4v2M10.667 2.4v2" stroke="currentColor" stroke-width="1.133" stroke-linecap="round"/><circle cx="6" cy="9.667" r=".733" fill="currentColor"/><circle cx="10" cy="9.667" r=".733" fill="currentColor"/></svg>',
+  search20: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="9.167" cy="9.167" r="5.417" stroke="currentColor" stroke-width="1.25"/><path d="m13.333 13.333 3.334 3.334" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>',
+  dl: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M15.128 16.449a.625.625 0 0 1 0 1.25H4.872a.625.625 0 0 1 0-1.25h10.256zM10.008 2.301c.345 0 .625.28.625.625v10.051l3.215-3.353a.625.625 0 1 1 .902.866l-3.782 3.946a1.25 1.25 0 0 1-1.804 0L5.382 10.49a.625.625 0 1 1 .902-.866l3.099 3.233V2.926c0-.345.28-.625.625-.625z" fill="currentColor"/></svg>',
+  share: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="13.6" cy="5.147" r="1.917" stroke="currentColor" stroke-width="1.25"/><circle cx="13.6" cy="14.854" r="1.917" stroke="currentColor" stroke-width="1.25"/><circle cx="6.398" cy="10" r="1.917" stroke="currentColor" stroke-width="1.25"/><path d="m8.03 8.98 3.84-2.27M8.03 11.02l3.84 2.27" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>',
+  more: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="5" r="1.25" fill="currentColor"/><circle cx="10" cy="10" r="1.25" fill="currentColor"/><circle cx="10" cy="15" r="1.25" fill="currentColor"/></svg>',
+  bell: '<svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M6 1.2a3.9 3.9 0 0 0-3.9 3.9c0 2.2-.5 3.3-1 3.9-.3.4 0 1 .5 1h8.8c.5 0 .8-.6.5-1-.5-.6-1-1.7-1-3.9A3.9 3.9 0 0 0 6 1.2z" stroke="#2d3b48" stroke-width="1.1" stroke-linejoin="round"/><path d="M4.6 12.06c.36.26.85.43 1.4.43s1.03-.17 1.39-.43" stroke="#2d3b48" stroke-width="1.1" stroke-linecap="round"/></svg>',
+  pause32: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="6.2" y="5.6" width="3.6" height="12.8" rx="1" fill="#3b3b3b"/><rect x="14.2" y="5.6" width="3.6" height="12.8" rx="1" fill="#3b3b3b"/></svg>',
+  play32: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7.1 6.2 16.6 12 7.1 17.8Z" fill="#3b3b3b" stroke="#3b3b3b" stroke-width="2.1" stroke-linejoin="round"/></svg>',
+  plus: '<svg width="8" height="9" viewBox="0 0 8 8.03" fill="none"><path d="M.735 4.75A.735.735 0 0 1 .735 3.28h6.53a.735.735 0 0 1 0 1.47H.735zM4 8.03a.735.735 0 0 1-.735-.735V.735a.735.735 0 0 1 1.47 0v6.56A.735.735 0 0 1 4 8.03z" fill="#fff"/></svg>',
+  arrowL: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10.692 2.412 5.507 7.525a.667.667 0 0 0 0 .95l5.185 5.113" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  up: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 16V4m-5 5l5-5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+
+/* ================= 1. 데이터 ================= */
+const D = { index: [], projects: [], maps: {}, trans: {}, alias: null };
+/* 이름을 바꾸면 조사도 새 이름에 맞춰 고친다 (Lina는 → 하린은) */
+const reEsc = escRe;
+const JOSA = [['으로', '로'], ['이랑', '랑'], ['이라', '라'], ['이에요', '예요'], ['이었', '였'], ['은', '는'], ['이', '가'], ['을', '를'], ['과', '와'], ['아', '야']];
+/* 받침이 있으면 은·이·을·으로. 영문으로 끝나면 읽을 때 모음으로 끝나는 쪽이 자연스럽다(Project → 프로젝트) */
+const hasJong = s => { const c = s.charCodeAt(s.length - 1);
+  return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 !== 0 : false; };
+function aliasRules(cfg) {
+  const keep = (cfg.keep || []).slice().sort((a, b) => b.length - a.length);
+  const pairs = Object.entries(cfg.aliases || {}).sort((a, b) => b[0].length - a[0].length);
+  const tail = JOSA.flat().sort((a, b) => b.length - a.length).map(reEsc).join('|');
+  return { keep, subs: pairs.map(([from, to]) => [new RegExp(reEsc(from) + '(' + tail + ')?', 'g'), to]) };
+}
+function applyAlias(text, R) {
+  if (!R || !R.subs.length) return text;
+  const box = [];
+  R.keep.forEach(k => { text = text.split(k).join('\u0000' + (box.push(k) - 1) + '\u0000'); });
+  R.subs.forEach(([re, to]) => {
+    text = text.replace(re, (m, j) => {
+      if (!j) return to;
+      const pair = JOSA.find(p => p.includes(j));
+      return to + (pair ? pair[hasJong(to) ? 0 : 1] : j);
+    });
+  });
+  return text.replace(/\u0000(\d+)\u0000/g, (m, i) => box[+i]);
+}
+/* 전사문에 나온 실제 이름·브랜드는 화면에 쓰지 않는다 — 불러올 때 바꿔 둔다 (data/people.json) */
+const alias = o => (D.alias ? JSON.parse(applyAlias(JSON.stringify(o), D.alias)) : o);
+async function getMap(m) {
+  if (!D.maps[m.id]) D.maps[m.id] = fetch(enc(m.map), NOCACHE).then(r => r.json()).then(alias);
+  return D.maps[m.id];
+}
+async function getTrans(m) {
+  if (!D.trans[m.id]) D.trans[m.id] = getMap(m).then(async map => map.segments
+    || alias((await (await fetch(enc(map.meeting.transcript), NOCACHE)).json()).segments));
+  return D.trans[m.id];
+}
+const nfc = x => String(x).normalize('NFC');           /* 맥 파일명은 NFD 로 온다 */
+const meetingOf = id => D.index.find(m => nfc(m.id) === nfc(id));
+/* 회의 이름 — 프로젝트에 별칭이 있으면 그 이름으로 보여준다 (모바일 디자인과 같게) */
+const titleOf = (m, p) => { const t = ((p || CUR.p || {}).titles) || {}; return t[nfc(m.id)] || t[m.id] || m.title; };
+const projOf = id => D.projects.find(p => p.meetings.some(x => nfc(x) === nfc(id))) || D.projects[0];
+const inProj = p => p.meetings.map(meetingOf).filter(Boolean).sort((a, b) => dkey(b.date) - dkey(a.date));
+/* 왼쪽 카드·스레드와 같은 메모 저장소를 쓴다 (map.html 과 공유) */
+const notes = id => store.get('mn.local.' + id) || { edits: {}, notes: {} };
+const cmts = (id, key) => ((notes(id).notes[key] || {}).cs || []);
+function putCmts(id, key, cs) {
+  const L = notes(id); L.notes[key] = Object.assign({ rx: {}, cs: [] }, L.notes[key], { cs });
+  if (!cs.length && !Object.keys(L.notes[key].rx).length) delete L.notes[key];
+  store.set('mn.local.' + id, L);
+}
+
+async function boot() {
+  try { D.alias = aliasRules(await (await fetch('data/people.json', NOCACHE)).json()); } catch {}
+  try { D.index = (await (await fetch('data/index.json', NOCACHE)).json()).meetings || []; } catch {}
+  try { D.projects = (await (await fetch('data/projects.json', NOCACHE)).json()).projects || []; } catch {}
+  D.projects = D.projects.map(p => ({ ...p, meetings: p.meetings.map(meetingOf).filter(Boolean).map(m => m.id) }));
+  const known = new Set(D.projects.flatMap(p => p.meetings));
+  const rest = D.index.filter(m => !known.has(m.id)).map(m => m.id);
+  if (rest.length) D.projects.push({ id: 'etc', name: '기타 회의', meetings: rest });
+  D.projects = D.projects.filter(p => p.meetings.length);
+  addEventListener('hashchange', route);
+  route();
+}
+
+/* ================= 2. 길찾기 ================= */
+/* 사용성 테스트 기록용 화면 이름 (ut.js) */
+const screenName = () => ASK ? 'ask'
+  : CUR.kind === 'home' ? (CUR.mode === 'team' ? 'home_team' : 'home_my')
+  : CUR.kind === 'cal' ? 'calendar'
+  : CUR.kind === 'list' ? (CUR.by === 'agenda' ? 'list_agenda' : 'list_new')
+  : CUR.kind === 'agenda' ? 'agenda'
+  : CUR.kind === 'meeting' ? 'meeting_' + (['src', 'map'].includes(CUR.tab) ? CUR.tab : 'sum') : 'home_my';
+const utNav = () => window.UT && UT.nav(screenName(), CUR.kind === 'meeting' ? CUR.id : '');
+const utAct = (t, l) => window.UT && UT.act(t, l);
+/* #/p/<프로젝트>  ·  #/p/<프로젝트>/list  ·  #/p/<프로젝트>/agenda/<안건>  ·  #/m/<회의>/<요약|원문|맵> */
+let CUR = {};
+function route() {
+  const [, kind, a, b, c] = decodeURIComponent(location.hash).split('/');
+  let p, page;
+  if (kind === 'm' && meetingOf(a)) { p = projOf(a); page = { kind: 'meeting', id: meetingOf(a).id, tab: b || 'sum' }; }
+  else {
+    p = D.projects.find(x => x.id === a) || D.projects.find(x => x.id === store.get('mn.project')) || D.projects[0];
+    page = { kind: b === 'list' ? 'list' : b === 'cal' ? 'cal' : b === 'agenda' ? 'agenda' : 'home',
+      mode: b === 'team' ? 'team' : 'my', tid: c };
+  }
+  if (!p) { $('#view').innerHTML = '<div class="empty">아직 정리된 회의가 없어요. 왼쪽 아래 ＋ 새 회의 정리로 시작하세요.</div>'; return; }
+  store.set('mn.project', p.id);
+  const same = CUR.p === p && CUR.kind === page.kind && CUR.id === page.id && CUR.mode === page.mode;
+  CUR = { p, ...page };
+  const full = page.kind === 'meeting' || page.kind === 'agenda';   /* 머리말 + 원문/판 한 화면 */
+  document.body.classList.toggle('meeting', full);
+  if (!full) document.body.classList.remove('mapview', 'tab-src');
+  side();
+  if (same && page.kind === 'meeting') return meetingTab(page.tab);
+  scrollTo(0, 0);
+  ({ home, list, cal: calendar, meeting: meetingPage, agenda: agendaPage })[page.kind](p, page);
+  if (page.kind === 'agenda') lnbAuto(true);                  /* 판이 넓게 서야 한다 — 맵 탭과 같게 */
+  else if (page.kind !== 'meeting') { utNav(); lnbAuto(false); }   /* 회의는 탭이 정해진 뒤 meetingTab 에서 */
+}
+const go = h => { location.hash = h; };
+
+/* 프로젝트 전환은 홈 제목에 달려 있다 (피그마 상단바에는 프로젝트가 없다) */
+function projMenu() {
+  const { p } = CUR, menu = $('#pmenu'), btn = $('#pbtn');
+  if (!menu || !btn) return;
+  menu.innerHTML = D.projects.map(x => `<button class="${x === p ? 'on' : ''}" data-p="${esc(x.id)}">${esc(x.name)}<i>회의 ${x.meetings.length}</i></button>`).join('');
+  menu.onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; menu.hidden = true; go('#/p/' + b.dataset.p); };
+  btn.onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden; };
+}
+function side() {
+  const { p } = CUR;
+  const nav = [['home', '홈', `#/p/${p.id}`, I.home], ['list', '회의록', `#/p/${p.id}/list`, I.folder],
+    ['cal', '캘린더', `#/p/${p.id}/cal`, I.cal]];
+  const on = k => CUR.kind === k || (k === 'list' && (CUR.kind === 'meeting' || CUR.kind === 'agenda'));
+  $('#nav').innerHTML = nav.map(([k, t, h, ic]) => `<a href="${esc(h)}" class="tap ${on(k) ? 'on' : ''}" title="${t}">${ic}<span>${t}</span></a>`).join('');
+  const noti = $('.topbar .noti'); if (noti) noti.innerHTML = I.bell;
+  const me = $('.topbar .me'); if (me) me.innerHTML = av(p, p.me || '나', 28);
+  $('#bnav').innerHTML = `<nav>${nav.map(([k, t, h, ic]) => `<a href="${esc(h)}" class="${on(k) ? 'on' : ''}">${ic}${t}</a>`).join('')}</nav>
+    <button class="fab tap" id="fab" aria-label="물어보기">✦</button>`;
+  $('#fab').onclick = e => openAsk(e.currentTarget);
+  $('#slist').innerHTML = `<h6>회의</h6>` + inProj(p).map(m =>
+    `<a href="#/m/${esc(m.id)}" class="${CUR.id === m.id ? 'on' : ''}"><b>${esc(titleOf(m, p))}</b><time>${esc(fdate(m.date))}</time></a>`).join('');
+}
+addEventListener('click', e => { const m = $('#pmenu'); if (m && !e.target.closest('.proj')) m.hidden = true; });
+
+/* ================= 3. 홈 — 다음 해야 할 일 · 미해결 안건 · 최근 회의 ================= */
+/* 나 · 팀 — 모바일 홈처럼 나뉜다. projects.json 의 me · teams 가 있을 때만 */
+const avatarOf = (p, name) => (p && p.avatars || {})[name];
+/* '발화자 3' 처럼 번호로 불리는 사람은 번호를, 이름이 있으면 머리글자를 — 서로 구분이 되게 */
+const inic = n => (/\d$/.test(n) ? String(n).slice(-1) : [...String(n || '?')][0]);
+function av(p, name, size = 28) {
+  const src = avatarOf(p, name);
+  return src ? `<img class="avi" src="${esc(src)}" alt="${esc(name)}" style="width:${size}px;height:${size}px">`
+    : `<span class="avi" style="width:${size}px;height:${size}px;background:${AVC[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AVC.length]}">${esc(inic(name))}</span>`;
+}
+/* 할 일이 어느 팀 것인가 — 사람 이름, 파트 이름(ID·UX), 전원 */
+const teamsOf = (p, owner) => (p.teams || []).filter(t => owner === '전원' || owner === t.part || owner === t.name || t.members.includes(owner));
+/* 나의 할 일 = 내 이름 · 전원 · 우리 팀 단위(UX 처럼 파트로 맡긴 것). 같은 팀 다른 사람 이름으로 맡은 건 빼고 */
+const isMine = (p, d) => { const t = (p.teams || []).find(x => x.members.includes(p.me));
+  return d.owner === p.me || d.owner === '전원' || !!t && (d.owner === t.part || d.owner === t.name); };
+
+/* 업무 도구 — 할 일이 특정 도구를 떠올리게 하면 카드 오른쪽 위에 그 로고를 둥글게 단다. 누르면 그 도구가 열린다 */
+const TOOLS = [
+  { re: /메일|튜터님께|요청 보내|연락/, name: 'Gmail', url: 'https://mail.google.com/', logo: '<img src="assets/gmail.png" alt="" style="width:16px;height:13px;object-fit:contain">' },
+  { re: /장표|슬라이드|발표 자료/, name: 'Google Slides', url: 'https://docs.google.com/presentation/',
+    logo: '<svg width="11" height="14" viewBox="0 0 16 20"><path d="M2 0h8l6 6v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" fill="#f4b400"/><path d="M10 0l6 6h-4a2 2 0 0 1-2-2z" fill="#f8d56b"/><rect x="3.5" y="9" width="9" height="6" rx=".8" fill="none" stroke="#fff" stroke-width="1.5"/></svg>' },
+  { re: /피그마|figma|레퍼런스|와이어프레임|로고/i, name: 'Figma', url: 'https://www.figma.com/files/',
+    logo: '<svg width="10" height="15" viewBox="0 0 38 57"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>' },
+  { re: /온라인으로 모여|화상|온라인 회의/, name: 'Google Meet', url: 'https://meet.google.com/',
+    logo: '<svg width="15" height="12" viewBox="0 0 20 16"><rect y="2" width="13" height="12" rx="2.5" fill="#00ac47"/><path d="M13 6.5l6-4v11l-6-4z" fill="#00832d"/></svg>' },
+  { re: /일정 (잡|정하)|날짜 정하/, name: 'Google Calendar', url: 'https://calendar.google.com/',
+    logo: '<svg width="14" height="14" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#fff" stroke="#4285f4" stroke-width="1.6"/><path d="M1 5h14" stroke="#4285f4" stroke-width="1.6"/><text x="8" y="13" font-size="7" font-weight="700" text-anchor="middle" fill="#4285f4" font-family="Arial">31</text></svg>' },
+];
+const toolOf = d => TOOLS.find(t => t.re.test(d.text));
+
+/* 진행 상황 — 팀원마다 지금 하고 있는 일 한 마디.
+   projects.json 의 status 를 쓰고, 없으면 그 사람이 맡은 할 일에서 뒤쪽 핵심만 뽑는다. */
+function progress(p, ms, maps) {
+  const who = (p.teams || []).flatMap(t => t.members), st = p.status || {}, said = {};
+  ms.forEach((m, i) => (maps[i].todos || []).forEach(d => {
+    const owner = who.includes(d.owner) ? d.owner : who.includes(d.who) ? d.who : null;
+    if (!owner || said[owner]) return;
+    const w = d.text.split(/\s+/);
+    said[owner] = w.slice(-2).join(' ');
+  }));
+  return who.map(n => ({ who: n, what: st[n] || said[n] })).filter(x => x.what);
+}
+
+/* 급한 것부터 왼쪽으로 — 회의에서 말한 기한을 종류와 날짜로 줄 세운다 */
+function dueDays(d) {
+  const due = d.due || '';
+  let m;
+  if (/오늘|당장|바로/.test(due)) return 0;
+  if (/내일/.test(due)) return 1;
+  if (/모레/.test(due)) return 2;
+  if (due.match(/([일월화수목금토])요일/)) return 2.5;
+  if ((m = due.match(/(\d+)월\s*(\d+)일/))) return 3 + (+m[1] * 31 + +m[2]) / 400;
+  if (/이번 ?주/.test(due)) return 5;
+  if (/다음 ?주/.test(due)) return 9;
+  if (/다음 회의|다음 시연/.test(due)) return 14;
+  return 30;
+}
+const HURRY = /바로|빠르게|서둘|먼저|급히|당장|우선/;
+const rank = d => dueDays(d) - (HURRY.test(d.text + ' ' + (d.ev || '')) ? 3 : 0);
+const byUrgent = (a, b) => rank(a) - rank(b) || secs(a.t) - secs(b.t);
+
+/* 홈·회의록이 같은 머리말을 쓴다 — 프로젝트 이름(누르면 전환) + 한 줄 요약 */
+const projHead = (p, sub, right) => `<div class="hh"><div><div class="proj hproj">
+    <button class="h1 tap" id="pbtn">${esc(p.name)}<svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 8l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="pmenu" id="pmenu" hidden></div></div>
+    <div class="sub">${sub}</div></div>${right || ''}</div>`;
+
+async function home(p, page) {
+  const ms = inProj(p), maps = await Promise.all(ms.map(getMap));
+  if (CUR.p !== p || CUR.kind !== 'home') return;
+  const mode = p.me ? page.mode : 'all';
+  /* 같은 회의를 두 번 정리한 경우가 있어 같은 할 일은 최근 회의 것 하나만 */
+  const seen = new Set();
+  const todos = ms.flatMap((m, i) => (maps[i].todos || []).map(d => ({ ...d, m, i })))
+    .filter(d => { const k = d.text + '|' + d.owner; if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort(byUrgent);                          /* 급한 것부터 왼쪽으로 */
+  const all = ms.flatMap((m, i) => maps[i].sections.filter(s => s.resolution).map(s => ({ s, m })));
+  const opens = all.filter(x => x.s.resolution.kind !== 'decision');   /* 확정된 것은 빼고 — 아직 답이 없는 것만 */
+  const v = $('#view');
+  const toggle = p.me ? `<div class="mt">
+      <a href="#/p/${esc(p.id)}" class="${mode === 'my' ? 'on' : ''}" aria-label="나"><img src="assets/me-${mode === 'my' ? 'on' : 'off'}.svg" alt=""></a>
+      <a href="#/p/${esc(p.id)}/team" class="${mode === 'team' ? 'on' : ''}" aria-label="팀"><img src="assets/team-${mode === 'team' ? 'on' : 'off'}.svg" alt=""></a></div>` : '';
+  const title = { my: '나의 할 일', team: '할 일', all: '다음 해야 할 일' }[mode];
+  v.innerHTML = `
+    ${projHead(p, `<span>회의 ${ms.length}개</span><span>최근 ${esc(fdate(ms[0].date))}</span>${p.me ? `<span class="meis">${mode === 'my' ? `${av(p, p.me, 18)}${esc(p.me)} (나)` : `<span class="stk">${p.teams.flatMap(t => t.members).map(n => av(p, n, 18)).join('')}</span>팀 전체`}</span>` : ''}`, toggle)}
+    <section class="sec"><header><h2>${title}<b id="tn"></b></h2></header>
+      <div class="pills tg" id="ow"></div><div class="todos" id="todos"></div></section>
+    ${mode === 'team' ? `<section class="sec"><header><h2>진행 상황</h2></header>
+      <div class="prog">${progress(p, ms, maps).map(x => `<span class="pch">${av(p, x.who, 28)}${esc(x.what)}</span>`).join('')}</div></section>` : ''}
+    ${mode === 'my' ? '' : `<section class="sec"><header><h2>미해결 안건<b>${opens.length}</b></h2></header>
+      <div class="opens" id="opens">${openList(opens)}</div></section>`}
+    ${mode === 'team' ? '' : `<section class="sec"><header><h2>최근 회의</h2><a class="back" style="margin:0" href="#/p/${esc(p.id)}/list">전체 보기</a></header>
+      <div class="rows">${ms.slice(0, 3).map((m, i) => meetRow(m, maps[i], i === 0)).join('')}</div></section>`}`;
+
+  /* 할 일 묶음 — 나: 내 것만 / 팀: 팀 칩으로 고른다 / 설정 없는 프로젝트: 담당자 칩 */
+  let groups;
+  if (mode === 'my') groups = [{ key: 'me', list: todos.filter(d => isMine(p, d)) }];
+  else if (mode === 'team') {
+    groups = p.teams.map(t => ({ key: t.name, chip: `<span class="stk">${t.members.map(n => av(p, n)).join('')}</span>${esc(t.name)}`, list: todos.filter(d => teamsOf(p, d.owner).includes(t)) }));
+    const rest = todos.filter(d => !teamsOf(p, d.owner).length);
+    if (rest.length) groups.push({ key: 'rest', chip: '담당 미정', list: rest });
+  } else {
+    const owners = [...new Set(todos.map(d => d.owner).filter(Boolean))];
+    groups = [{ key: '', chip: '전체', list: todos }, ...owners.map(o => ({ key: o, chip: esc(o), list: todos.filter(d => d.owner === o) }))];
+  }
+  projMenu();
+  const myTeam = (p.teams || []).find(t => t.members.includes(p.me));
+  let cur = store.get('mn.group.' + p.id + mode);
+  if (!groups.some(g => g.key === cur)) cur = mode === 'team' && myTeam ? myTeam.name : groups[0].key;
+  const draw = () => {
+    const g = groups.find(x => x.key === cur), list = g.list;
+    $('#tn').textContent = list.length;
+    $('#ow').innerHTML = groups.length > 1 ? groups.map(x => `<button class="${x.key === cur ? 'on' : ''}" data-w="${esc(x.key)}">${x.chip}</button>`).join('') : '';
+    $('#todos').innerHTML = list.map((d, k) => todoCard(d, k)).join('') || '<div class="empty">정리된 할 일이 없어요</div>';
+    $('#todos').onclick = e => {
+      if (e.target.closest('.tool')) return;                 /* 로고는 도구를 연다 */
+      const c = e.target.closest('[data-k]'); if (!c) return;
+      const d = list[+c.dataset.k]; openEvidence(d.m.id, d.ev, d.who, d.t);   /* 이 할 일이 나온 자리로 */
+    };
+  };
+  $('#ow').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; cur = b.dataset.w; store.set('mn.group.' + p.id + mode, cur); draw();
+    utAct(cur === 'Team UX' ? 'team-ux' : 'group', cur + ' 할 일'); };
+  draw();
+  /* 모바일처럼 — 나의 홈에서는 안건을 누르면 그 회의로, 팀 홈에서는 의견을 남긴다 */
+  function bindOpens() {
+    v.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+      const { s, m } = opens[+b.dataset.o];
+      mode === 'my' ? go(`#/m/${m.id}/sum/${s.no}`) : commentSheet(m, s, () => home(p, page));
+    });
+  }
+  bindOpens();
+  /* 묶음마다 '더 보기' — 누르면 그 묶음만 끝까지 편다 */
+  const oc = $('#opens');
+  if (oc) oc.addEventListener('click', e => { const b = e.target.closest('[data-more]'); if (!b) return;
+    b.previousElementSibling.classList.remove('fold'); b.remove(); });
+}
+/* 좌상단 마감 기한 · 우상단 업무 도구 · 좌하단은 이 할 일이 나온 자리(눌러서 원문으로) */
+const todoCard = (d, k) => { const t = toolOf(d);
+  return `<div class="todo tap g${k % 6}" data-k="${k}">
+  <div><div class="top"><span class="due">${esc(d.due || '다음 회의까지')}</span>
+    ${t ? `<a class="tool" href="${t.url}" target="_blank" rel="noopener" title="${esc(t.name)} 열기">${t.logo}</a>` : ''}</div>
+  <h3>${esc(d.text)}</h3></div>
+  <button class="bt" data-src="${k}" title="이 말이 나온 자리로"><span>${esc(titleOf(d.m))}</span><i>· ${esc(d.t)}</i>${I.arrow}</button></div>`; };
+/* 미해결 안건 — 아직 답이 없는 것(미결)을 먼저, 조건이 붙은 것(조건부)을 뒤에.
+   한 줄에 하나씩, 오른쪽에 어느 회의에서 나온 말인지 적는다. 묶음마다 다섯 줄까지 펴 둔다 */
+const OPEN_SHOW = 5;
+const mdy = d => { const [, m, dd] = String(d || '').split('.').map(Number);
+  return m ? `${String(m).padStart(2, '0')}.${String(dd).padStart(2, '0')}` : ''; };
+function openRow(x, k) {
+  const n = cmts(x.m.id, x.s.no + '-res').length;
+  return `<button class="lrow tap" data-o="${k}" title="${esc(x.s.resolution.title)}">
+    <span class="dot ${x.s.resolution.kind}"></span><b>${esc(x.s.resolution.title)}</b>
+    ${n ? `<span class="cm">${I.cmt}${n}</span>` : ''}
+    <span class="mt">${esc(titleOf(x.m))}<i>${esc(mdy(x.m.date))}</i></span>${I.chev}</button>`;
+}
+const openList = opens => ['open', 'conditional'].map(kind => {
+  const g = opens.map((x, k) => ({ ...x, k })).filter(x => x.s.resolution.kind === kind);
+  if (!g.length) return '';
+  const over = g.length - OPEN_SHOW;
+  return `<div class="grp"><h4><span class="dot ${kind}"></span>${KO[kind]}<i>${g.length}</i></h4>
+    <div class="lst${over > 0 ? ' fold' : ''}">${g.map(x => openRow(x, x.k)).join('')}</div>
+    ${over > 0 ? `<button class="more tap" data-more>${over}개 더 보기</button>` : ''}</div>`;
+}).join('') || '<div class="empty">모두 결론이 났어요</div>';
+const meetRow = (m, map, isNew) => `<a class="row tap" href="#/m/${esc(m.id)}"><div class="tx">
+  <div class="meta">${esc(fdate(m.date))}<i>•</i>${esc(dur(m.duration))}${(map && map.brief && map.brief.kind || []).map(k => `<i>· ${esc(k)}</i>`).join('')}</div>
+  <h3>${esc(titleOf(m))}</h3>${map && map.brief && map.brief.line ? `<p>${esc(map.brief.line)}</p>` : ''}</div>${isNew ? '<span class="nw">new</span>' : ''}</a>`;
+
+/* ================= 3-2. 캘린더 — 회의 일정과 마감 기한 ================= */
+/* 할 일의 마감은 "수요일 저녁" · "6월 20일" 처럼 말한 그대로 적혀 있다.
+   그 말이 나온 회의 날짜를 기준으로 실제 날짜를 잡는다. 못 잡으면 '날짜 미정'으로 따로 모은다. */
+const dparts = d => String(d || '').split('.').map(Number);
+const ymd = dt => `${dt.getFullYear()}.${dt.getMonth() + 1}.${dt.getDate()}`;
+const WD = '일월화수목금토';
+function dueDate(due, from, nextMeet) {
+  const [y, mo, dd] = dparts(from);
+  if (!y) return null;
+  const base = new Date(y, mo - 1, dd), add = n => { const x = new Date(base); x.setDate(x.getDate() + n); return x; };
+  let m;
+  if (/오늘|당장|바로/.test(due)) return base;
+  if (/모레/.test(due)) return add(2);
+  if (/내일/.test(due)) return add(1);
+  if ((m = due.match(/([일월화수목금토])요일/))) {                 /* 그 회의 다음에 오는 그 요일 */
+    const want = WD.indexOf(m[1]), gap = (want - base.getDay() + 7) % 7;
+    return add(gap || 7);
+  }
+  if ((m = due.match(/(\d{1,2})월\s*(\d{1,2})일/))) {
+    const t = new Date(y, +m[1] - 1, +m[2]);
+    if (t < base) t.setFullYear(y + 1);
+    return t;
+  }
+  if (/이번 ?주/.test(due)) return add((5 - base.getDay() + 7) % 7 || 5);      /* 그 주 금요일 */
+  if (/다음 ?주/.test(due)) return add(((5 - base.getDay() + 7) % 7 || 7) + 7);
+  if (/다음 회의|다음 시연/.test(due) && nextMeet) { const [a, b, c] = dparts(nextMeet); return new Date(a, b - 1, c); }
+  return null;
+}
+let CALV = null;                               /* 보고 있는 달 · 고른 날 */
+async function calendar(p) {
+  const ms = inProj(p), maps = await Promise.all(ms.map(getMap));
+  if (CUR.p !== p || CUR.kind !== 'cal') return;
+  const older = [...ms].sort((a, b) => dkey(a.date) - dkey(b.date));      /* 오래된 순 */
+  const items = [], undated = [], seen = new Set();
+  older.forEach((m, i) => {
+    const [y, mo, dd] = dparts(m.date);
+    if (y) items.push({ t: 'meet', d: new Date(y, mo - 1, dd), title: titleOf(m, p), m });
+    const map = maps[ms.indexOf(m)], next = older[i + 1];
+    (map.todos || []).forEach(d => {
+      const k = d.text + '|' + d.owner;
+      if (seen.has(k)) return;
+      seen.add(k);
+      const at = dueDate(d.due || '', m.date, next && next.date);
+      (at ? items : undated).push({ t: 'todo', d: at, title: d.text, owner: d.owner, due: d.due, todo: d, m });
+    });
+  });
+  const key = dt => `${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}`;
+  const byDay = {};
+  items.forEach(x => (byDay[key(x.d)] = byDay[key(x.d)] || []).push(x));
+  Object.values(byDay).forEach(l => l.sort((a, b) => (a.t === 'meet' ? 0 : 1) - (b.t === 'meet' ? 0 : 1)));   /* 회의 먼저 */
+
+  const now = new Date(), today = key(now);
+  const near = items.filter(x => x.d >= new Date(now.getFullYear(), now.getMonth(), now.getDate()))
+    .sort((a, b) => a.d - b.d);
+  /* 앞으로 남은 일정이 있으면 그 달을, 다 지난 뒤면 마지막 일정이 있던 달을 펴 둔다 — 빈 이번 달을 보여 주지 않는다 */
+  if (!CALV) { const f = near[0] ? near[0].d : (items.length ? items.reduce((a, b) => a.d > b.d ? a : b).d : now);
+    CALV = { y: f.getFullYear(), m: f.getMonth(), sel: key(f) }; }
+
+  const draw = () => {
+    const first = new Date(CALV.y, CALV.m, 1), last = new Date(CALV.y, CALV.m + 1, 0);
+    const cells = [];
+    for (let i = 0; i < first.getDay(); i++) cells.push(null);
+    for (let d = 1; d <= last.getDate(); d++) cells.push(new Date(CALV.y, CALV.m, d));
+    while (cells.length % 7) cells.push(null);
+    const selList = byDay[CALV.sel] || [];
+    const [sy, sm, sd] = CALV.sel.split('-').map(Number);
+    const row = x => x.t === 'meet'
+      ? `<a class="crow cmeet" href="#/m/${esc(x.m.id)}"><i>회의</i><b>${esc(x.title)}</b><time>${esc(x.m.duration || '')}</time></a>`
+      : `<button class="crow cdue tap" data-ev="${esc(x.m.id)}" data-t="${esc(x.todo.t)}" data-w="${esc(x.todo.who || '')}"
+           data-q="${esc(x.todo.ev || '')}"><i>마감</i><b>${esc(x.title)}</b>
+           <span class="ow${x.owner ? '' : ' none'}">${esc(x.owner || '담당 미정')}</span></button>`;
+    $('#view').innerHTML = `
+      <section class="sec cal">
+        <header><h2>캘린더</h2>
+          <div class="cnav"><button class="tap" data-mv="-1" aria-label="지난달">‹</button>
+            <b>${CALV.y}년 ${CALV.m + 1}월</b>
+            <button class="tap" data-mv="1" aria-label="다음달">›</button>
+            <button class="tap tdy" data-mv="0">오늘</button></div>
+        </header>
+        <div class="cgrid">
+          ${[...WD].map((w, i) => `<span class="ch${i === 0 ? ' sun' : ''}">${w}</span>`).join('')}
+          ${cells.map(d => {
+            if (!d) return '<span class="cd out"></span>';
+            const k = key(d), list = byDay[k] || [];
+            const cls = ['cd', k === today ? 'today' : '', k === CALV.sel ? 'on' : '', d.getDay() === 0 ? 'sun' : ''].join(' ');
+            return `<button class="${cls}" data-d="${k}"><em>${d.getDate()}</em>
+              ${list.slice(0, 2).map(x => `<span class="pill ${x.t === 'meet' ? 'pmeet' : 'pdue'}">${esc(x.t === 'meet' ? x.title : x.title)}</span>`).join('')}
+              ${list.length > 2 ? `<span class="more">+${list.length - 2}</span>` : ''}</button>`;
+          }).join('')}
+        </div>
+        <div class="cday">
+          <h3>${sy}.${String(sm + 1).padStart(2, '0')}.${String(sd).padStart(2, '0')} ${WD[new Date(sy, sm, sd).getDay()]}</h3>
+          ${selList.length ? selList.map(row).join('') : '<div class="empty">이 날에는 잡힌 일정이 없어요</div>'}
+        </div>
+        ${undated.length ? `<div class="cday undated"><h3>날짜 미정 <i>${undated.length}</i></h3>
+          ${undated.map(x => `<button class="crow cdue tap" data-ev="${esc(x.m.id)}" data-t="${esc(x.todo.t)}"
+            data-w="${esc(x.todo.who || '')}" data-q="${esc(x.todo.ev || '')}"><i>${esc(x.due || '기한 없음')}</i>
+            <b>${esc(x.title)}</b><span class="ow${x.owner ? '' : ' none'}">${esc(x.owner || '담당 미정')}</span></button>`).join('')}</div>` : ''}
+      </section>`;
+    const v = $('#view');
+    v.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => {
+      const mv = +b.dataset.mv;
+      if (!mv) { CALV = { y: now.getFullYear(), m: now.getMonth(), sel: today }; }
+      else { const d = new Date(CALV.y, CALV.m + mv, 1); CALV.y = d.getFullYear(); CALV.m = d.getMonth(); }
+      draw();
+    });
+    v.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { CALV.sel = b.dataset.d; draw(); });
+    v.querySelectorAll('[data-q]').forEach(b => b.onclick = () => openEvidence(b.dataset.ev, b.dataset.q, b.dataset.w, b.dataset.t));
+  };
+  draw();
+}
+
+/* ================= 4. 회의록 — 최신순 · 안건별 ================= */
+async function list(p) {
+  const ms = inProj(p), maps = await Promise.all(ms.map(getMap));
+  if (CUR.p !== p || CUR.kind !== 'list') return;
+  let by = store.get('mn.by') || 'new';
+  const v = $('#view');
+  CUR.by = by;
+  const draw = () => {
+    let body;
+    CUR.by = by;
+    if (by === 'new') body = `<div class="rows">${ms.map((m, i) => meetRow(m, maps[i], i === 0)).join('')}</div>`;
+    else {
+      const ts = tracksOf(p, ms, maps);
+      body = ['open', 'conditional', 'decision'].map(k => {
+        const g = ts.filter(t => t.state === k);
+        return g.length ? `<div class="grp"><h4><span class="st ${k}">${KO[k]}</span><i>${g.length}</i></h4><div class="grid2">${g.map(t =>
+          `<a class="row tap" href="#/p/${esc(p.id)}/agenda/${esc(t.id)}"><div class="tx">
+            <div class="meta">${esc(t.name)}<i>· ${t.span.map(m => esc(titleOf(m, p))).join(' → ')}</i><i>· 논의 ${t.secs.length}개</i></div>
+            <h3>${esc(t.issue)}</h3><p>${esc(t.tail)}</p></div></a>`).join('')}</div></div>` : '';
+      }).join('') || '<div class="empty">아직 안건이 없어요</div>';
+    }
+    v.innerHTML = `${projHead(p, `<span>회의 ${ms.length}개</span><span>최근 ${esc(fdate(ms[0].date))}</span>`)}
+      <div class="pills" style="margin-top:26px" id="by"><button class="${by === 'new' ? 'on' : ''}" data-b="new">최신순</button><button class="${by === 'agenda' ? 'on' : ''}" data-b="agenda">안건별</button></div>
+      <div style="margin-top:16px">${body}</div>`;
+    projMenu();
+    $('#by').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return; by = b.dataset.b; store.set('mn.by', by); draw(); utNav(); };
+  };
+  draw();
+}
+
+/* 안건 축 — 주차와 상관없이 한 안건이 프로젝트 전체에서 어떻게 바뀌어 왔는가.
+   projects.json 의 agenda 에 축을 적어 두었으면 그대로, 없으면 논의 묶음(group) 이름으로 모은다 */
+function tracksOf(p, ms, maps) {
+  const byId = {}; ms.forEach((m, i) => byId[nfc(m.id)] = { m, map: maps[i] });
+  const pick = (mid, no) => { const g = byId[nfc(mid)];
+    const sec = g && (g.map.sections || []).find(s => s.no === no);
+    return sec ? { m: g.m, sec } : null; };
+  const out = [];
+  if ((p.agenda || []).length) p.agenda.forEach(t => {
+    const secs = t.secs.map(r => { const i = r.lastIndexOf('#');
+      return pick(r.slice(0, i), +r.slice(i + 1)); }).filter(Boolean);
+    if (secs.length) out.push({ id: t.id, name: t.name, issue: t.issue, secs, refs: t.secs });
+  });
+  else [...ms].reverse().forEach(m => (byId[nfc(m.id)].map.sections || []).forEach(sec => {   /* 오래된 회의부터 */
+    const name = sec.group || sec.title;
+    let t = out.find(x => x.name === name);
+    if (!t) out.push(t = { id: 'g' + (out.length + 1), name, secs: [], refs: [] });
+    t.secs.push({ m, sec }); t.refs.push(m.id + '#' + sec.no);
+  }));
+  /* 축의 '지금'은 가장 나중 논의의 상태다 — 목록은 그 상태로 묶인다 */
+  out.forEach(t => {
+    const last = t.secs[t.secs.length - 1], r = last.sec.resolution || {};
+    t.state = r.kind || 'open';
+    t.tail = r.title || '결론 없이 넘어갔어요';
+    t.span = [...new Set(t.secs.map(x => x.m.id))].map(id => t.secs.find(x => x.m.id === id).m);
+    /* 안건 카드에 적히는 말은 플로우 맵의 검정 쟁점 카드와 같아야 한다.
+       적어 둔 쟁점이 없으면 첫 논의의 쟁점 카드를 그대로 쓴다 */
+    const i0 = (t.secs[0].sec.nodes || []).find(n => n.kind === 'issue');
+    t.issue = t.issue || (i0 && i0.title) || t.name;
+    t.secs.forEach(x => { x.turn = turnOf(x.sec); });
+  });
+  return out;
+}
+/* 흐름을 돌린 말 — 결론이 그렇게 나게 만든 한 마디 */
+const TURNW = { con: 3, concern: 2, condition: 1 };
+const TURNKO = { con: '반론', concern: '우려', condition: '조건', pro: '근거', position: '주장' };
+function turnOf(sec) {
+  const r = sec.resolution || {}, from = r.from || [];
+  /* 미결은 결론 시각이 논의 머리에 찍혀 있다 — 그럴 때는 논의가 끝난 시각까지 본다 */
+  const rt = r.t && r.kind !== 'open' ? secs(r.t) : secs(sec.t1 || '9:59:59');
+  /* 미결 표시 노드는 결론을 다시 적은 것이라 계기가 될 수 없다 */
+  const cand = (sec.nodes || []).filter(n => n.kind !== 'issue' && n.kind !== 'open' && secs(n.t) <= rt);
+  const late = (a, b) => secs(a.t) - secs(b.t);
+  /* 맞선 말·발목을 잡은 말이 있으면 그것이 계기다 — 흐름을 돌린 마지막 한 마디 */
+  const held = cand.filter(n => TURNW[n.kind]).sort((a, b) => TURNW[a.kind] - TURNW[b.kind] || late(a, b)).pop();
+  if (held) return held;
+  /* 맞선 말이 없으면 결론이 딛고 선 근거 — 그 중 처음 나온 말이 흐름을 만든 말이다 */
+  return cand.filter(n => n.kind === 'pro' && from.includes(n.parent)).sort(late)[0]
+    || cand.filter(n => from.includes(n.id)).sort(late).pop()
+    || cand[cand.length - 1] || null;
+}
+/* 안건 하나 — 회의 여럿의 논의가 한 판에 시간 순으로 선다. 원문은 카드를 누를 때만 왼쪽에 열린다 */
+async function agendaPage(p, page) {
+  const ms = inProj(p), maps = await Promise.all(ms.map(getMap));
+  if (CUR.p !== p || CUR.kind !== 'agenda') return;
+  const ts = tracksOf(p, ms, maps), t = ts.find(x => x.id === page.tid) || ts[0];
+  const v = $('#view');
+  if (!t) { v.innerHTML = '<div class="empty">아직 안건이 없어요</div>'; return; }
+  M = null;
+  const src = `map.html?secs=${encodeURIComponent(t.refs.join(','))}&title=${encodeURIComponent(t.name)}`
+    + '&view=map&embed=1&norail=1';
+  /* 회의(주차) 하나가 마일스톤 하나 — 같은 회의에서 여러 번 다뤘으면 한 점으로 묶고 마지막 결론을 적는다 */
+  const mile = [];
+  t.secs.forEach((x, i) => {
+    const last = mile[mile.length - 1];
+    if (last && last.m.id === x.m.id) { last.n++; last.sec = x.sec; }
+    else mile.push({ m: x.m, s: i + 1, n: 1, sec: x.sec });
+  });
+  v.innerHTML = `
+    <div class="mtop">
+      <div class="mt-l">
+        <div class="mt-title"><a class="mback tap" href="#/p/${esc(p.id)}/list" aria-label="회의록">${I.arrowL}</a>
+          <h1>${esc(t.name)}</h1></div>
+        <div class="mt-meta"><span>안건별</span><span>논의 ${t.secs.length}개</span>
+          <span>${esc(t.issue)}</span></div>
+      </div>
+    </div>
+    <div class="mcontent agenda" id="ac">
+      <section class="tr"></section>
+      <section class="pane">
+        <div id="mbody">
+          <div class="achg">
+            <span class="k">진행</span>
+            <ol class="atl">${mile.map(d => {
+              const r = d.sec.resolution || {};
+              return `<li><button class="ast" data-s="${d.s}" title="${esc(r.title || '')}">
+                  <span class="rail"><i></i></span>
+                  <span class="hd"><b>${esc(titleOf(d.m, p))}</b>${d.n > 1 ? `<span>논의 ${d.n}개</span>` : ''}</span>
+                  <span class="tx">${esc(r.title || '결론 없이 넘어갔어요')}</span>
+                  <span class="st ${r.kind || 'open'}">${esc(KO[r.kind] || '미결')}</span>
+                </button></li>`; }).join('')}</ol>
+          </div>
+          <div class="map mapwrap"><iframe src="${esc(src)}" title="안건 플로우 맵"></iframe>
+            <button class="figb tap">FigJam으로 보내기</button></div>
+        </div>
+      </section>
+    </div>`;
+  v.querySelector('.atl').onclick = e => {          /* 그 회의의 논의가 선 자리로 맵을 옮긴다 */
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const f = $('.map iframe');
+    if (f) f.contentWindow.postMessage({ mn: 'peek', no: +b.dataset.s }, '*');
+    utAct('astep' + b.dataset.s, `진행 ${b.dataset.s} 들여다 보기`);
+  };
+  document.body.classList.add('mapview');
+  document.body.classList.remove('tab-src');
+  utNav();
+}
+/* 안건별 맵의 카드를 눌렀다 — 그 말이 오간 회의의 원문을 왼쪽에 펼친다 */
+async function agendaEv(d) {
+  const m = d.mid && meetingOf(d.mid), grid = $('#ac');
+  if (!m || !grid) return;
+  if (!M || M.m.id !== m.id) {
+    const [map, segs] = await Promise.all([getMap(m), getTrans(m)]);
+    if (CUR.kind !== 'agenda' || !$('#ac')) return;
+    M = { m, map, segs };
+    const old = grid.querySelector(':scope > .tr');
+    old.insertAdjacentHTML('beforebegin', transHTML(segs));
+    old.remove();
+    const h = grid.querySelector('.trh');
+    h.querySelector('h5').textContent = '원문 · ' + titleOf(m, CUR.p);
+    const x = document.createElement('button');
+    x.className = 'srcx tap'; x.type = 'button'; x.textContent = '×';
+    x.setAttribute('aria-label', '원문 닫기');
+    x.onclick = () => grid.classList.remove('srcon');
+    h.append(x);
+    bindTrans(); audio(map);
+  }
+  grid.classList.add('srcon');
+  gotoEv(d, 60);
+}
+
+/* ================= 5. 회의 페이지 — 요약 · 원문 · 플로우 맵 ================= */
+let M = null;   /* 지금 열린 회의 {m, map, segs} */
+let SRCOPEN = true;                   /* 플로우 맵에서 왼쪽 원문을 펼쳐 두었는가 — 요약 탭처럼 펴 둔 채로 시작한다 */
+let PEEK = 0;                         /* 요약에서 '들여다 보기'로 가리킨 논의 */
+function showSrc(on) {
+  SRCOPEN = on;
+  const g = $('.mgrid.wide'); if (g) g.classList.toggle('open', on);
+}
+async function meetingPage(p, page) {
+  const m = meetingOf(page.id);
+  const [map, segs] = await Promise.all([getMap(m), getTrans(m)]);
+  if (CUR.id !== m.id) return;
+  M = { m, map, segs };
+  const who = [...new Set(segs.map(s => s.s))].sort((x, y) => x.localeCompare(y, 'ko'));   /* 피그마는 가나다·ABC 순 */
+  const v = $('#view');
+  const dk = secs(map.meeting.duration), dh = Math.floor(dk / 3600), dm = Math.round(dk % 3600 / 60);
+  v.innerHTML = `
+    <div class="mtop">
+      <div class="mt-l">
+        <div class="mt-title"><a class="mback tap" href="#/p/${esc(p.id)}/list" aria-label="회의록">${I.arrowL}</a>
+          <h1>${esc(titleOf(m))}</h1></div>
+        <div class="mt-meta"><span>${esc(fdate(map.meeting.date))}</span>
+          <span>${dh ? dh + '시간 ' : ''}${dm}분</span>
+          <span>참석자 ${who.map(esc).join(', ')}</span></div>
+      </div>
+      <div class="mt-act"><button class="tap" title="내려받기">${I.dl}</button>
+        <button class="tap" id="mfind" title="발언 검색">${I.search20}</button>
+        <button class="tap" id="mshare" title="공유">${I.share}</button><button class="tap" title="더 보기">${I.more}</button></div>
+    </div>
+    <div class="mcontent">
+      ${transHTML(segs)}
+      <section class="pane">
+        <div class="mtabs2" id="mtabs"><button data-t="sum">요약</button><button data-t="map">플로우 맵</button>
+          <button data-t="src" class="only-narrow">원문</button></div>
+        <div id="mbody"></div>
+      </section>
+    </div>`;
+  $('#mtabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) go(`#/m/${m.id}/${b.dataset.t}`); };
+  $('#mshare').onclick = e => { e.stopPropagation(); shareMenu(m.id); };
+  $('#mfind').onclick = () => {                         /* 피그마 원문 머리에는 검색칸이 없다 — 눌러야 열린다 */
+    const tr = $('.mcontent .tr'), q = $('#q'); if (!tr || !q) return;
+    tr.classList.toggle('find');
+    if (tr.classList.contains('find')) q.focus(); else { q.value = ''; q.dispatchEvent(new Event('input')); }
+  };
+  bindTrans();
+  audio(map);
+  meetingTab(page.tab);
+}
+function meetingTab(tab) {
+  const { m, map } = M;
+  CUR.tab = tab; utNav();
+  lnbAuto(tab === 'map');
+  const focusNo = +decodeURIComponent(location.hash).split('/')[4] || 0;
+  document.querySelectorAll('#mtabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+  const body = $('#mbody');
+  /* 원문은 늘 왼쪽에 둔다. 오른쪽에 요약이나 플로우 맵. 좁은 화면에서는 원문이 따로 한 탭 */
+  if (tab === 'map' && PEEK) setTimeout(() => {          /* 요약에서 '들여다 보기'로 왔다 */
+    const f = $('.map iframe');
+    if (f) f.addEventListener('load', () => setTimeout(() => f.contentWindow.postMessage({ mn: 'peek', no: PEEK }, '*'), 400), { once: true });
+  }, 0);
+  body.innerHTML = tab === 'map'
+    ? `<div class="map mapwrap"><iframe src="map.html?m=${encodeURIComponent(m.id)}&view=map&embed=1&norail=1" title="플로우 맵"></iframe></div>`
+    : summaryHTML(map);
+  document.body.classList.toggle('mapview', tab === 'map');
+  document.body.classList.toggle('tab-src', tab === 'src');
+  if (tab === 'sum') bindSummary(map);
+  if (focusNo) { const el = body.querySelector(`[data-no="${focusNo}"]`); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); pickSection(map.sections.find(s => s.no === focusNo), false); } }
+  if (PENDING) { const x = PENDING; PENDING = null; gotoEv(x, 220); }
+}
+
+function summaryHTML(map) {
+  const b = map.brief || {}, todos = map.todos || [];
+  /* 논의를 상위 카테고리로 묶는다 — 카테고리가 없으면 논의 하나씩 */
+  const groups = [];
+  map.sections.forEach((sec, i) => {
+    const key = sec.group || sec.title;
+    const g = groups.find(x => x.key === key);
+    (g || groups[groups.push({ key, i, list: [] }) - 1]).list.push(sec);
+  });
+  return `<div class="sheet">
+    <div class="brief"><h5>한 줄 브리핑</h5>
+      ${(b.kind || []).length ? `<div class="kinds">${b.kind.map(k => `<span class="kd">${esc(k)}</span>`).join('')}</div>` : ''}
+      <p class="line">${esc(b.line || map.headline || '')}</p>
+      ${(b.story || []).length ? `<div class="story">${b.story.map(x => `<p>${esc(x)}</p>`).join('')}</div>` : ''}</div>
+    <hr>
+    <h5>논의 쟁점<em>${groups.length}</em></h5>
+    <div class="groups">${groups.map((g, gi) => `<section class="gp" style="--c:${TAGC[gi % TAGC.length]}">
+      <h6><i>${String(gi + 1).padStart(2, '0')}</i>${esc(g.key)}<b>논의 ${g.list.length}</b></h6>
+      ${g.list.map(sec => issueHTML(sec)).join('')}</section>`).join('')}</div>
+    ${todos.length ? `<hr><h5>다음 해야 할 일</h5><div class="tlist">${todos.map((d, k) => `<button data-td="${k}"><span>${esc(d.text)}</span>
+      <em class="own ${d.owner ? '' : 'none'}">${esc(d.owner || '담당 미정')}</em><time>${esc(d.t)}</time></button>`).join('')}</div>` : ''}
+    ${(map.carry || []).length ? `<hr><h5>다음 회의로 넘어가는 것</h5><div class="carry">${map.carry.map(c => `<div><i>${esc(c.part)}</i><span>${esc(c.label)}</span></div>`).join('')}</div>` : ''}
+  </div>`;
+}
+/* 논의 한 개 — 쟁점 문장을 앞세우고, 오간 이야기는 문장으로, 결론은 따로 */
+function issueHTML(s) {
+  const iss = s.nodes.find(n => n.kind === 'issue'), r = s.resolution || {};
+  const nc = cmts(M.m.id, s.no + '-res').length;   /* 의견 달기는 홈의 팀 피드에서 */
+  return `<article class="iss" data-no="${s.no}">
+    <button class="peek" data-peek="${s.no}" title="플로우 맵에서 이 논의 보기">들여다 보기 ${I.arrow}</button>
+    <div class="qq" data-sec="${s.no}"><h4>${esc(s.title)}</h4>
+      <div class="qm"><time>${esc(s.t)}~${esc(s.t1)}</time><span>${esc(s.part)}</span></div></div>
+    ${(s.flow || []).length ? `<div class="flow">${s.flow.map(x => typeof x === 'string'
+      ? `<p>${esc(x)}</p>`
+      : `<p data-at="${esc(x.t)}" data-no="${s.no}"><span>${esc(x.text)}</span><time>${esc(x.t)}</time></p>`).join('')}</div>` : ''}
+    <div class="res" data-ev="${s.no}"><em class="st ${r.kind}">${KO[r.kind] || ''}</em><b>${esc(r.title || '결론 없이 넘어갔어요')}</b></div>
+    ${nc ? `<div class="fx"><span class="cmb">${I.cmt}홈에 남긴 의견 ${nc}</span></div>` : ''}
+  </article>`;
+}
+function bindSummary(map) {
+  const body = $('#mbody');
+  body.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => pickSection(map.sections.find(s => s.no === +b.dataset.sec), true));
+  body.querySelectorAll('[data-at]').forEach(b => b.onclick = () => {      /* 이 문장이 오간 자리 */
+    const sec = map.sections.find(s => s.no === +b.dataset.no);
+    pickSection(sec, true, secs(b.dataset.at));
+  });
+  body.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => {      /* 결론이 나온 말 */
+    const sec = map.sections.find(s => s.no === +b.dataset.ev), r = sec.resolution || {};
+    const from = (r.from || []).map(id => sec.nodes.find(n => n.id === id)).filter(Boolean);
+    const n = from[from.length - 1];
+    n && n.ev ? showEv(n.ev, n.who, n.t) : pickSection(sec, true, secs(r.t));
+  });
+  body.querySelectorAll('[data-td]').forEach(b => b.onclick = () => { const d = map.todos[+b.dataset.td]; showEv(d.ev, d.who, d.t); });
+  body.querySelectorAll('[data-peek]').forEach(b => b.onclick = e => {   /* 이 논의를 플로우 맵에서 */
+    e.stopPropagation(); PEEK = +b.dataset.peek; go(`#/m/${M.m.id}/map`);
+  });
+}
+
+/* ---------- 원문 ---------- */
+function transHTML(segs) {
+  const avatar = {}; [...new Set(segs.map(s => s.s))].forEach((p, i) => avatar[p] = AVC[i % AVC.length]);
+  const pic = n => avatarOf(CUR.p, n);
+  return `<section class="tr"><div class="trh"><h5>원문</h5>
+      <label class="srch">${I.search}<input id="q" placeholder="발언 검색" autocomplete="off"><i id="qn"></i></label></div>
+    <div class="segs" id="segs">${segs.map((g, i) => `<div class="seg" data-i="${i}">${pic(g.s) ? `<img class="av" src="${esc(pic(g.s))}" alt="">` : `<span class="av" style="background:${avatar[g.s]}">${esc(inic(g.s))}</span>`}
+      <div><div class="who">${esc(g.s)}<button data-seek="${g.t}">${mmss(g.t)}</button></div>${g.l.map((l, li) => `<p data-li="${li}">${esc(l)}</p>`).join('')}</div></div>`).join('')}</div>
+    <div class="playdock" id="player">
+      <div class="track" id="pb"><i></i></div>
+      <div class="prow">
+        <div class="tms"><time id="pt">0:00</time><span>/</span><time>${esc((M.map && M.map.meeting.duration) || '')}</time></div>
+        <div class="pctr">
+          <button id="prw" aria-label="10초 뒤로">${I.rew}</button>
+          <button id="pp" aria-label="재생">${I.play32}</button>
+          <button id="pfw" aria-label="10초 앞으로">${I.fwd}</button>
+        </div>
+        <div class="prt"><button id="prate" aria-label="재생 속도">1X</button>
+          <button id="pset" aria-label="설정">${I.gear}</button></div>
+      </div>
+    </div></section>`;
+}
+let HITS = [], HIT = 0;
+function bindTrans() {
+  const q = $('#q'), box = $('#segs');
+  box.onclick = e => {
+    const b = e.target.closest('[data-seek]'); if (!b) return;
+    const i = M.segs.findIndex(g => g.t === +b.dataset.seek);
+    if (i >= 0) readFrom(i); else seek(+b.dataset.seek);
+  };
+  const run = () => {
+    clearMarks();
+    const v = q.value.trim(); HITS = []; HIT = 0;
+    if (v) {
+      const re = new RegExp(v.split(/\s+/).map(escRe).join('\\s*'), 'gi');
+      const split = new RegExp(`(${re.source})`, 'gi');
+      box.querySelectorAll('p').forEach(p => {
+        const t = p.textContent; if (!t.match(re)) return;
+        p.innerHTML = t.split(split).map((x, i) => i % 2 ? `<mark>${esc(x)}</mark>` : esc(x)).join('');
+        HITS.push(...p.querySelectorAll('mark'));
+      });
+    }
+    $('#qn').textContent = v ? (HITS.length ? `1/${HITS.length}` : '없음') : '';
+    jump();
+  };
+  const jump = () => { HITS.forEach((h, i) => h.classList.toggle('on', i === HIT)); if (HITS[HIT]) HITS[HIT].scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+  q.oninput = run;
+  q.onkeydown = e => { if (e.key === 'Enter' && HITS.length) { HIT = (HIT + (e.shiftKey ? HITS.length - 1 : 1)) % HITS.length; $('#qn').textContent = `${HIT + 1}/${HITS.length}`; jump(); } };
+}
+function clearMarks() {
+  const box = $('#segs'); if (!box) return;
+  box.classList.remove('dim');
+  box.querySelectorAll('.seg.src').forEach(s => s.classList.remove('src'));
+  box.querySelectorAll('mark').forEach(mk => { const p = mk.parentNode; p.textContent = p.textContent; });
+  if (typeof WSEG !== 'undefined' && WSEG >= 0) { WSEG = -1; WI = -1; }   /* 검색이 글을 다시 쓰면 어절 상자는 다음 틱에 새로 입힌다 */
+}
+const narrow = () => matchMedia('(max-width:860px)').matches;
+/* 쟁점을 누르면 그 논의 구간이 원문에서 칠해진다 */
+function pickSection(s, scroll, at) {
+  if (!s) return;
+  if (narrow() && scroll && CUR.kind !== 'agenda' && !$('.mgrid.solo')) { go(`#/m/${M.m.id}/src`); setTimeout(() => pickSection(s, true, at), 80); return; }
+  clearMarks();
+  const a = secs(s.t), b = secs(s.t1), box = $('#segs');
+  let first = null, want = null;
+  M.segs.forEach((g, i) => {
+    if (g.t >= a && g.t < b) { const el = box.children[i]; el.classList.add('src'); first = first || el;
+      if (at != null && g.t <= at) want = el; }
+  });
+  box.classList.add('dim');
+  const go_ = want || first;
+  if (go_) go_.scrollIntoView({ block: at != null ? 'center' : 'start', behavior: 'smooth' });
+}
+/* 노드·할 일을 누르면 그 사람이 한 말의 그 구절만 짚는다 */
+function showEv(ev, who, t) {
+  if (narrow() && CUR.kind !== 'agenda' && !$('.mgrid.solo')) { PENDING = { ev, who, t }; go(`#/m/${M.m.id}/src`); return; }
+  clearMarks();
+  const re = ev && new RegExp(ev.trim().split(/\s+/).map(escRe).join('\\s+'));
+  const near = secs(t);
+  const cand = M.segs.map((g, i) => [g, i]).filter(([g]) => (!who || g.s === who) && re && g.l.some(l => re.test(l)))
+    .sort((x, y) => Math.abs(x[0].t - near) - Math.abs(y[0].t - near));
+  if (!cand.length) { const i = M.segs.findIndex(g => g.t >= near); if (i >= 0) { LASTEV = i; $('#segs').children[i].scrollIntoView({ block: 'center', behavior: 'smooth' }); } return false; }
+  const [g, i] = cand[0], li = g.l.findIndex(l => re.test(l));
+  LASTEV = i;
+  const p = $('#segs').children[i].querySelector(`p[data-li="${li}"]`);
+  const m = re.exec(g.l[li]);
+  p.innerHTML = esc(g.l[li].slice(0, m.index)) + `<mark class="ev">${esc(m[0])}</mark>` + esc(g.l[li].slice(m.index + m[0].length));
+  p.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  return true;
+}
+let PENDING = null, LASTEV = -1;      /* showEv 가 마지막으로 짚은 발언 — 따라 읽기가 여기서 출발한다 */
+function openEvidence(id, ev, who, t) { PENDING = { ev, who, t }; go(`#/m/${id}/${narrow() ? 'src' : 'sum'}`); }
+
+/* ===================================================================
+   원문 따라 읽기 (발표 장표 30번)
+   카드 누름 → 원문이 그 발언으로 흘러감 → 거기서부터 재생 → 어절 상자가 따라감
+   =================================================================== */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* cubic-bezier 를 그대로 쓴다 — 스크롤은 CSS 로 길이를 못 정해서 손으로 민다 */
+const bez = (x1, y1, x2, y2) => {
+  const cx = t => 3 * (1 - t) ** 2 * t * x1 + 3 * (1 - t) * t * t * x2 + t ** 3;
+  const cy = t => 3 * (1 - t) ** 2 * t * y1 + 3 * (1 - t) * t * t * y2 + t ** 3;
+  return x => { let lo = 0, hi = 1, t = x;
+    for (let i = 0; i < 18; i++) { if (cx(t) < x) lo = t; else hi = t; t = (lo + hi) / 2; }
+    return cy(t); };
+};
+const EASE_SCROLL = bez(.55, 0, .1, 1);
+
+let WORDS = null,        /* 발언마다 [{text, li, a, b}] */
+    WSEG = -1, WI = -1,  /* 지금 어절을 입힌 발언 · 그 안의 어절 */
+    WRAF = 0, WFOLLOW = true, WSCROLLING = false;
+
+/* 어절 시각 — STT 에 단어 타임스탬프가 없어서 발언 구간을 글자 수로 나눠 어림한다.
+   근사치다. STT 가 단어 타임스탬프를 주면 여기만 그 값으로 갈아끼우면 된다 */
+function buildWords() {
+  const segs = M.segs;
+  const end = secs(M.map.meeting.duration) || (segs[segs.length - 1].t + 30);
+  WORDS = segs.map((g, i) => {
+    const a = g.t, b = i + 1 < segs.length ? segs[i + 1].t : end;
+    const ws = [];
+    g.l.forEach((l, li) => l.split(/\s+/).forEach(w => { if (w) ws.push({ text: w, li }); }));
+    const total = ws.reduce((n, w) => n + w.text.length, 0) || 1;
+    let acc = 0;
+    ws.forEach(w => { w.a = a + (b - a) * acc / total; acc += w.text.length; w.b = a + (b - a) * acc / total; });
+    return ws;
+  });
+}
+/* 어절 <span> 은 지금 재생 중인 발언에만 입힌다 — 전사가 길어도 DOM 이 무겁지 않고
+   검색·근거 하이라이트가 쓰는 p.innerHTML 과 부딪히지 않는다 */
+function wrapSeg(i) {
+  if (WSEG === i) return;
+  if (WSEG >= 0) unwrapSeg(WSEG);
+  const el = $('#segs') && $('#segs').children[i]; if (!el || !M.segs[i]) return;
+  let wi = 0;
+  M.segs[i].l.forEach((l, li) => {
+    const p = el.querySelector(`p[data-li="${li}"]`); if (!p) return;
+    p.innerHTML = l.split(/(\s+)/).map(tok =>
+      tok.trim() ? `<span class="wd" data-w="${wi++}">${esc(tok)}</span>` : esc(tok)).join('');
+  });
+  WSEG = i; WI = -1;
+}
+function unwrapSeg(i) {
+  const el = $('#segs') && $('#segs').children[i];
+  if (el && M.segs[i]) M.segs[i].l.forEach((l, li) => {
+    const p = el.querySelector(`p[data-li="${li}"]`); if (p) p.textContent = l;
+  });
+  if (WSEG === i) { WSEG = -1; WI = -1; }
+}
+function hlBox(cls) {
+  const box = $('#segs'); if (!box) return null;
+  let b = box.querySelector('.' + cls);
+  if (!b) { b = document.createElement('i'); b.className = cls; box.append(b); }
+  return b;
+}
+function hideHl() {
+  ['hl-row', 'hl-word'].forEach(c => { const b = $('#segs') && $('#segs').querySelector('.' + c); if (b) b.classList.remove('on'); });
+  if (WSEG >= 0) unwrapSeg(WSEG);
+}
+const atOrBefore = (arr, t, key) => {            /* 시간순이라 이진 탐색 */
+  let lo = 0, hi = arr.length - 1, r = -1;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m][key] <= t) { r = m; lo = m + 1; } else hi = m - 1; }
+  return r;
+};
+function syncWords(t) {
+  const box = $('#segs'); if (!box || !WORDS) return;
+  const i = atOrBefore(M.segs, t, 't');
+  if (i < 0) return hideHl();
+  const seg = box.children[i]; if (!seg || !seg.classList.contains('seg')) return;
+  if (i !== WSEG) {
+    wrapSeg(i);
+    const row = hlBox('hl-row');
+    row.style.top = seg.offsetTop + 'px'; row.style.height = seg.offsetHeight + 'px';
+    row.classList.add('on');
+    if (WFOLLOW && !WSCROLLING) seg.scrollIntoView({ block: 'nearest', behavior: REDUCE ? 'auto' : 'smooth' });
+  }
+  const ws = WORDS[i] || [];
+  const wi = Math.max(0, atOrBefore(ws, t, 'a'));
+  if (wi === WI) return;
+  const span = seg.querySelector(`.wd[data-w="${wi}"]`); if (!span) return;
+  WI = wi;
+  const br = box.getBoundingClientRect(), sr = span.getBoundingClientRect();
+  /* 몸통에 zoom 이 걸려 있다 — 잰 값은 실제 화면 픽셀, 넣는 값은 zoom 걸리기 전 px 이라 나눠 준다.
+     (안 나누면 글자에서 zoom 배수만큼 밀려 낱말 위에 안 얹힌다) */
+  const Z = parseFloat(getComputedStyle(document.body).zoom) || 1;
+  const w = hlBox('hl-word');
+  w.style.left = ((sr.left - br.left) / Z + box.scrollLeft - 2) + 'px';
+  w.style.top = ((sr.top - br.top) / Z + box.scrollTop - 1) + 'px';
+  w.style.width = (sr.width / Z + 4) + 'px';
+  w.style.height = (sr.height / Z + 2) + 'px';
+  w.classList.add('on');
+}
+function wordLoop() {
+  WRAF = 0;
+  if (!AU || AU.paused) return;
+  syncWords(AU.currentTime);
+  WRAF = requestAnimationFrame(wordLoop);
+}
+function startWordLoop() { if (!WRAF) WRAF = requestAnimationFrame(wordLoop); }
+
+/* 원문 목록을 그 발언까지 밀어 준다 — 1.3초, 빠르게 내려가다 부드럽게 선다 */
+function scrollToSeg(i, done) {
+  const box = $('#segs'), seg = box && box.children[i];
+  if (!seg) return done && done();
+  const to = Math.max(0, Math.min(box.scrollHeight - box.clientHeight, seg.offsetTop - 20));
+  const from = box.scrollTop;
+  if (REDUCE || Math.abs(to - from) < 4) { box.scrollTop = to; return done && done(); }
+  const t0 = performance.now(), D = 1300;
+  WSCROLLING = true;
+  (function step(now) {
+    const k = Math.min(1, (now - t0) / D);
+    box.scrollTop = from + (to - from) * EASE_SCROLL(k);
+    if (k < 1) requestAnimationFrame(step);
+    else { WSCROLLING = false; done && done(); }
+  })(performance.now());
+}
+/* 카드를 눌렀을 때 — 그 발언으로 흘러가 거기서부터 듣는다 */
+function readFrom(i) {
+  if (!WORDS) buildWords();
+  WFOLLOW = true;
+  scrollToSeg(i, () => {
+    seekTo(M.segs[i].t, true);
+    syncWords(M.segs[i].t + .01);
+  });
+}
+/* 재생 중에 손으로 굴리면 따라가기를 멈춘다 */
+addEventListener('wheel', e => { if (e.target.closest && e.target.closest('#segs')) WFOLLOW = false; }, { passive: true });
+addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#segs')) WFOLLOW = false; });
+
+/* ---------- 음성 (있을 때만) ---------- */
+let AU = null;
+/* 음성 파일이 있으면 그걸 틀고, 없으면 가상 시계를 돌린다.
+   어느 쪽이든 재생 버튼·시간·진행 막대·원문 따라 읽기는 똑같이 움직인다 */
+let VC = null, VT = 0, VDUR = 0;
+const nowTime = () => AU ? AU.currentTime : VT;
+const isPlaying = () => AU ? !AU.paused : !!VC;
+function paintPlay() {
+  const pp = $('#pp'); if (!pp) return;
+  pp.innerHTML = isPlaying() ? I.pause32 : I.play32;
+  pp.setAttribute('aria-label', isPlaying() ? '일시정지' : '재생');
+}
+function paintTime() {
+  const t = nowTime(), dur = AU ? (AU.duration || VDUR) : VDUR;
+  if ($('#pt')) $('#pt').textContent = mmss(t);
+  if ($('#pb i')) $('#pb i').style.width = (dur ? t / dur * 100 : 0) + '%';
+  const box = $('#segs'); if (!box) return;
+  let k = -1; for (let i = 0; i < M.segs.length && M.segs[i].t <= t; i++) k = i;
+  box.querySelectorAll('.seg.now').forEach(x => x.classList.remove('now'));
+  if (k >= 0 && box.children[k]) box.children[k].classList.add('now');
+}
+function vcStop() { clearInterval(VC); VC = null; paintPlay(); }
+function vcStart() {
+  if (VC) return;
+  if (!WORDS) buildWords();
+  VC = setInterval(() => {
+    VT += .1;
+    if (VT >= VDUR) { VT = VDUR; vcStop(); }
+    paintTime(); syncWords(VT);
+  }, 100);
+  paintPlay();
+}
+function playPause() {
+  if (AU) { AU.paused ? AU.play().catch(() => {}) : AU.pause(); return; }
+  VC ? vcStop() : vcStart();
+}
+function seekTo(t, play) {
+  if (AU) { AU.currentTime = t; if (play) AU.play().catch(() => {}); return; }
+  VT = Math.max(0, Math.min(VDUR, t));
+  paintTime(); syncWords(VT);
+  if (play) vcStart();
+}
+function audio(map) {
+  if (AU) { AU.pause(); AU = null; }
+  vcStop(); VT = 0;
+  cancelAnimationFrame(WRAF); WRAF = 0; WORDS = null; WSEG = -1; WI = -1; WFOLLOW = true;
+  VDUR = secs(map.meeting.duration) || 0;
+  $('#pp').disabled = false;                       /* 음성이 없어도 원문은 따라 읽을 수 있다 */
+  $('#pp').onclick = playPause;
+  const jump = d => seekTo(Math.max(0, nowTime() + d), isPlaying());
+  const rw = $('#prw'), fw = $('#pfw'), rt = $('#prate');
+  if (rw) rw.onclick = () => jump(-10);
+  if (fw) fw.onclick = () => jump(10);
+  if (rt) rt.onclick = () => {                       /* 1X → 1.5X → 2X 되돌이 */
+    const nx = { '1X': 1.5, '1.5X': 2, '2X': 1 }[rt.textContent] || 1;
+    rt.textContent = (nx === 1 ? '1' : nx) + 'X';
+    if (AU) AU.playbackRate = nx;
+  };
+  $('#pb').onclick = e => { const r = e.currentTarget.getBoundingClientRect();
+    seekTo((e.clientX - r.left) / r.width * (AU ? (AU.duration || VDUR) : VDUR), isPlaying()); };
+  paintPlay(); paintTime();
+  if (!map.meeting.audio) return;                  /* 가상 시계로 간다 */
+  const a = AU = new Audio(enc(map.meeting.audio)); a.preload = 'metadata';
+  a.onerror = () => { if (a === AU) { AU = null; paintPlay(); } };   /* 못 읽으면 가상 시계로 내려앉는다 */
+  a.ontimeupdate = paintTime;
+  a.onplay = a.onpause = () => { paintPlay(); if (!a.paused) { if (!WORDS) buildWords(); startWordLoop(); } };
+}
+function seek(t) { seekTo(t, true); }
+
+/* ---------- 의견 시트 (미해결 안건) ---------- */
+function commentSheet(m, s, after) {
+  const key = s.no + '-res', me = CUR.p && CUR.p.me;
+  const bg = document.createElement('div'); bg.className = 'dim-bg';
+  const sh = document.createElement('aside'); sh.className = 'cs';
+  const close = () => { bg.remove(); sh.remove(); removeEventListener('keydown', onk); after && after(); };
+  const onk = e => { if (e.key === 'Escape') close(); };
+  const draw = () => {
+    const cs = cmts(m.id, key);
+    sh.innerHTML = `<header>의견<button aria-label="닫기">${I.x}</button></header>
+      <div class="ctx"><small>${esc(titleOf(m))} · 논의 ${s.no} · <span class="st ${s.resolution.kind}">${KO[s.resolution.kind]}</span></small><h3>${esc(s.resolution.title)}</h3>
+        <a href="#/m/${esc(m.id)}/sum/${s.no}">회의에서 보기 →</a></div>
+      <div class="list">${cs.map((c, i) => `<div class="c">${me ? `<b class="by">${av(CUR.p, me, 22)}나</b>` : ''}${esc(c.text)}<time>${esc(c.at)}</time><button data-d="${i}">지우기</button></div>`).join('') || '<div class="empty" style="background:rgba(255,255,255,.5)">아직 의견이 없어요</div>'}</div>
+      <form><input placeholder="의견 남기기" autofocus><button>남기기</button></form>`;
+    sh.querySelector('header button').onclick = close;
+    sh.querySelector('.ctx a').onclick = close;
+    sh.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const x = cmts(m.id, key); x.splice(+b.dataset.d, 1); putCmts(m.id, key, x); draw(); });
+    sh.querySelector('form').onsubmit = e => {
+      e.preventDefault(); const v = e.target.querySelector('input').value.trim(); if (!v) return;
+      putCmts(m.id, key, [...cmts(m.id, key), { text: v, at: new Date().toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) }]);
+      utAct('comment', `의견 등록: ${v.slice(0, 30)}`);
+      draw();
+    };
+    sh.querySelector('input').focus();
+  };
+  bg.onclick = close; addEventListener('keydown', onk);
+  document.body.append(bg, sh); draw();
+  utAct('comment-open', `${s.resolution.title} 의견창`);
+}
+
+/* 근거로 가기 — 할 일의 출처, 요약·물어보기의 인용, 플로우 맵 카드가 모두 이 길로 들어온다.
+   원문이 그 발언으로 흘러가 거기서부터 듣고, 어절 상자가 따라간다 */
+function gotoEv(d, wait) {
+  if (!M) return;
+  showSrc(true);
+  setTimeout(() => {
+    LASTEV = -1;
+    if (!(d.ev && showEv(d.ev, d.who, d.t))) {
+      const sec = d.no && M.map.sections.find(s => s.no === d.no);
+      if (sec) pickSection(sec, false, secs(d.t));
+    }
+    if (LASTEV < 0) LASTEV = Math.max(0, M.segs.findIndex(g => g.t >= secs(d.t)));
+    readFrom(LASTEV);
+    if (d.no) utAct('ev' + d.no, `논의 ${d.no} 카드에서 원문으로`);
+  }, wait == null ? 360 : wait);
+}
+
+/* 공유 메뉴 — 정리된 회의를 쓰는 도구로 내보낸다.
+   노션은 브라우저에서 직접 못 부른다(토큰 노출 방지). 이 맥의 server.py 가 대신 부른다. */
+function shareMenu(id) {
+  const act = $('.mt-act'), had = $('.shmenu');
+  if (had) had.remove();
+  if (had) return;
+  const el = document.createElement('div');
+  el.className = 'shmenu';
+  el.innerHTML = `<button data-s="notion">Notion 데이터베이스로 만들기</button>
+    <button data-s="figjam">FigJam 보드로 보내기</button>`;
+  act.append(el);
+  setTimeout(() => document.addEventListener('click', function off(ev) {
+    if (!el.contains(ev.target)) { el.remove(); document.removeEventListener('click', off); }
+  }), 0);
+  el.onclick = async ev => {
+    ev.stopPropagation();          /* 안쪽 내용을 갈아 끼우면 바깥 닫기 손잡이가 '밖을 눌렀다'고 본다 */
+    const b = ev.target.closest('[data-s]'); if (!b) return;
+    if (b.dataset.s === 'figjam') { el.remove(); const f = $('.figb'); if (f) f.click(); return; }
+    el.innerHTML = '<p>노션에 만드는 중…</p>';
+    try {
+      const r = await fetch('/notion', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || '실패');
+      el.innerHTML = `<a href="${j.url}" target="_blank" rel="noopener">노션에서 열기 · ${j.rows}줄</a>`;
+    } catch (e) {
+      el.innerHTML = `<p class="err">${esc(e.message)}</p>`;
+    }
+  };
+}
+
+/* FigJam 으로 보내기 — 맵(iframe)이 이미 계산해 둔 꾸러미를 그대로 꺼내 쓴다.
+   같은 주소에서 띄운 화면이라 안쪽 함수를 바로 부를 수 있다 (그래야 누른 손길이 살아 있어 복사도 된다) */
+document.addEventListener('click', async e => {
+  const btn = e.target.closest('.figb'); if (!btn) return;
+  const f = $('.map iframe'), w = f && f.contentWindow;
+  const was = btn.textContent;
+  const say = t => { btn.textContent = t; setTimeout(() => { btn.textContent = was; btn.disabled = false; }, 2600); };
+  if (!w || !w.figPack) return say('맵이 아직 안 떴어요');
+  const pack = w.figPack();
+  if (!pack.nodes.length) return say('보낼 카드가 없어요');
+  btn.disabled = true; btn.textContent = '보내는 중…';
+  try {                                   /* 데스크탑 서버에 올려 두면 플러그인이 바로 가져간다 */
+    const r = await fetch('/figjam', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(pack) });
+    if (!r.ok) throw 0;
+    say(`FigJam 에서 불러오세요 · ${pack.nodes.length}장`);
+  } catch (err) {                         /* 서버 없이 열었을 때는 예전처럼 클립보드로 */
+    const ta = document.createElement('textarea');
+    ta.value = JSON.stringify(pack); ta.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(ta); ta.select();
+    say(document.execCommand('copy') ? `복사됨 · ${pack.nodes.length}장` : '보내지 못했어요');
+    ta.remove();
+  }
+});
+
+/* 플로우 맵(iframe)에서 카드를 누르면 왼쪽 원문을 짚는다 */
+addEventListener('message', e => {
+  const d = e.data; if (!d || (!M && CUR.kind !== 'agenda')) return;
+  if (d.mn === 'ev') { if (CUR.kind === 'agenda') agendaEv(d); else gotoEv(d); }
+  if (d.mn === 'follow') follow(d.on);
+  if (d.mn === 'view' && d.open) (d.frames || []).forEach(no => utAct('zoom' + no, `플로우 맵에서 논의 ${no} 확대`));
+  if (d.mn === 'rate') { FRATE = d.v; if (AU) AU.playbackRate = d.v; }
+  if (d.mn === 'seek' && FOLLOW) { if (AU && AU.duration) AU.currentTime = d.t; else FSKIP = d.t; }
+});
+
+/* 실시간 따라가기 — 맵이 부르면 회의를 처음부터 틀고 시각을 넘겨 준다.
+   음성이 없으면 가상 시계로 빠르게 흘린다 (8배속). */
+let FOLLOW = null, FRATE = 2, FSKIP = null;
+function follow(on) {
+  clearInterval(FOLLOW); FOLLOW = null;
+  const send = t => { const f = $('.map iframe'); if (f) f.contentWindow.postMessage({ mn: 't', t }, '*'); };
+  if (AU) { AU.pause(); AU.currentTime = 0; }
+  if (!on) { send(-1); return; }
+  if (AU && AU.duration) {                          /* 음성이 있으면 실제로 듣는다 */
+    AU.playbackRate = FRATE;
+    AU.play().catch(() => {});
+    FOLLOW = setInterval(() => { if (!AU.paused) send(AU.currentTime); }, 200);
+  } else {
+    let t = 0, end = secs(M.map.meeting.duration || '1:00:00');
+    FOLLOW = setInterval(() => {
+      if (FSKIP != null) { t = FSKIP; FSKIP = null; }
+      t += 0.2 * FRATE * 4; send(t);
+      if (t > end) { clearInterval(FOLLOW); FOLLOW = null; }
+    }, 200);
+  }
+}
+
+/* ================= 6. AI 물어보기 ================= */
+/* 모바일의 '전원 버튼 길게 누르기' 대신: 화면 아래 떠 있는 입력줄을 누르거나 ⌘K / Ctrl+K.
+   흰 블러 막이 누른 자리에서 원형으로 번지는 연출은 그대로 가져온다. 답은 이 맥의 Claude 구독(/ask)으로. */
+let ASK = null;
+function openAsk(from) {
+  if (ASK) return;
+  const r = from ? from.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight - 50, width: 0, height: 0 };
+  const scope = CUR.kind === 'meeting' ? { label: titleOf(M.m), ms: [M.m] } : { label: `${CUR.p.name} 전체 회의`, ms: inProj(CUR.p) };
+  const o = document.createElement('div'); o.className = 'ask';
+  o.style.setProperty('--px', (r.left + r.width / 2) + 'px'); o.style.setProperty('--py', (r.top + r.height / 2) + 'px');
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  o.innerHTML = `<button class="x" aria-label="닫기">${I.x}</button><div class="in">
+    <div class="scope"><b class="spark">✦</b>물어볼 범위 <b>${esc(scope.label)}</b></div>
+    <form><input placeholder="무엇이든 물어보세요" autocomplete="off">
+      ${SR ? `<button type="button" class="mic" aria-label="말로 묻기">${I.mic}</button>` : ''}<button class="go" aria-label="묻기">${I.up}</button></form>
+    ${LOCALSRV ? '' : '<div class="warn">AI 답변은 이 맥에서 연 로컬 주소(127.0.0.1:8787/notes/)에서만 동작해요. 구독 안에서만 돌리기 위해서예요.</div>'}
+    <div id="ans"></div></div>`;
+  document.body.append(o); ASK = o;
+  utAct('ask-open', '물어보기 열기');
+  const inp = o.querySelector('input'); setTimeout(() => inp.focus(), 250);
+  o.querySelector('.x').onclick = closeAsk;
+  o.querySelector('form').onsubmit = e => { e.preventDefault(); const q = inp.value.trim(); if (q) { utAct('ask', `질문: ${q.slice(0, 30)}`); askRun(q, scope); } };
+  const mic = o.querySelector('.mic');
+  if (mic) mic.onclick = () => {
+    const rec = new SR(); rec.lang = 'ko-KR'; rec.interimResults = true;
+    mic.classList.add('on');
+    rec.onresult = e => { inp.value = [...e.results].map(x => x[0].transcript).join(''); if (e.results[e.results.length - 1].isFinal) { rec.stop(); o.querySelector('form').requestSubmit(); } };
+    rec.onend = rec.onerror = () => mic.classList.remove('on');
+    rec.start();
+  };
+}
+function closeAsk() { if (!ASK) return; const o = ASK; ASK = null; o.classList.add('out'); setTimeout(() => o.remove(), 380); }
+async function askRun(q, scope) {
+  const box = ASK.querySelector('#ans');
+  box.innerHTML = `<div class="ans"><div class="qq">${esc(q)}</div><div class="think"><i></i><i></i><i></i></div></div>`;
+  if (!LOCALSRV) { box.querySelector('.think').outerHTML = '<div class="aa">여기서는 답할 수 없어요.</div>'; return; }
+  try {
+    /* 여러 회의를 한 번에 물으면 회의마다 머리말 줄을 끼워 구분한다 */
+    const parts = await Promise.all(scope.ms.map(async m => ({ m, segs: await getTrans(m), map: await getMap(m) })));
+    const segs = parts.length === 1 ? parts[0].segs : parts.flatMap(x => [{ s: '—', t: 0, l: [`[회의: ${titleOf(x.m)} · ${x.m.date}]`] }, ...x.segs]);
+    const map = parts.length === 1 ? parts[0].map : { sections: parts.flatMap(x => x.map.sections.map(s => ({ ...s, title: `[${titleOf(x.m)}] ${s.title}` }))) };
+    const r = await fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, segments: segs, map }) });
+    const a = await r.json();
+    if (!r.ok) throw new Error(a.error || r.status);
+    if (!ASK) return;
+    box.innerHTML = `<div class="ans"><div class="qq">${esc(q)}</div><div class="aa" id="aa"></div><div class="cites" id="ci"></div></div>`;
+    utAct('ask-answer', (a.answer || '').slice(0, 40));
+    await typeOut($('#aa'), a.answer || '답을 찾지 못했어요.');
+    const cites = (a.cites || []).map(c => ({ ...c, m: (parts.find(x => x.segs.some(g => g.s === c.who && g.l.some(l => l.includes(c.quote)))) || parts[0]).m }));
+    if (cites.length && ASK) {
+      $('#ci').innerHTML = `<h6>근거가 된 발언</h6>` + cites.map((c, i) => `<button class="cite" data-i="${i}" style="animation-delay:${i * 60}ms">
+        <small><b>${esc(c.who)}</b> · ${esc(c.t)}${parts.length > 1 ? ` · ${esc(titleOf(c.m))}` : ''}</small><p>“${esc(c.quote)}”</p></button>`).join('');
+      $('#ci').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const c = cites[+b.dataset.i]; closeAsk(); openEvidence(c.m.id, c.quote, c.who, c.t); };
+    }
+  } catch (e) {
+    if (ASK) box.innerHTML = `<div class="ans"><div class="qq">${esc(q)}</div><div class="warn">답을 받지 못했어요 · ${esc(e.message || e)}</div></div>`;
+  }
+}
+function typeOut(el, text) {
+  const t0 = performance.now();                        /* 경과 시간으로 글자 수를 정한다 — 탭이 뒤에 있어도 밀리지 않게 */
+  return new Promise(res => { const step = () => { if (!ASK) return res();
+    const n = Math.min(text.length, Math.floor((performance.now() - t0) / 18));
+    el.innerHTML = esc(text.slice(0, n)) + (n < text.length ? '<span class="caret"></span>' : ''); if (n < text.length) setTimeout(step, 18); else res(); }; step(); });
+}
+addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ASK ? closeAsk() : openAsk($('#fab')); }
+  else if (e.key === 'Escape' && ASK) closeAsk();
+});
+
+/* 지금 화면에서 '어디가 무엇인지' — 시선 기록을 카드 단위로 읽으려고 자리를 재 둔다 (ut.js) */
+function rects() {
+  const out = [], Z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zoom')) || 1;
+  const put = (k, b, t) => { if (b && b.width > 8) out.push({ k, t, x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) }); };
+  const add = (k, el, t) => el && put(k, el.getBoundingClientRect(), t);
+  add('화면', document.querySelector('.app'), 'app');
+  add('상단바', $('.topbar'), 'bar');
+  add('회의 머리말', $('.mtop'), 'bar');
+  add('원문', $('.mcontent .tr'), 'panel');
+  add('재생바', $('.playdock'), 'bar');
+  add('탭', $('.mtabs2'), 'bar');
+  add('플로우 맵', $('.mcontent .map'), 'panel');
+  const f = $('.map iframe');
+  if (f && f.contentDocument) {
+    const fr = f.getBoundingClientRect(), d = f.contentDocument;    /* iframe 안은 배율(zoom) 밖이라 Z 를 곱한다 */
+    const rel = (k, e, t) => { const b = e.getBoundingClientRect();
+      if (b.width < 8 || b.right < 0 || b.left > fr.width / Z) return;
+      put(k, { x: fr.x + b.x * Z, y: fr.y + b.y * Z, width: b.width * Z, height: b.height * Z }, t); };
+    const lod = d.getElementById('cv') && d.getElementById('cv').classList.contains('lod');
+    d.querySelectorAll('.frame').forEach((e, i) => rel('안건 ' + (i + 1), e, 'board'));
+    if (!lod) d.querySelectorAll('.node').forEach(e => {
+      const t = e.querySelector('h4'); if (t) rel(t.textContent.trim().slice(0, 16), e, 'card');
+    });
+  }
+  return out;
+}
+
+/* 디자인 규격(1152×720) 에 창을 맞춘다 — 모자란 쪽에 맞춰야 아래가 잘리지 않는다.
+   무엇보다 먼저 지키는 것: 어떤 창에서도 화면이 다 보인다. 비율은 그 다음이다.
+   ① 창이 규격보다 크면 1.15 배에서 멈춘다 — 그 위로는 창을 넓혀도 글자가 더 커지지 않고 양옆 여백만 늘어난다
+   ② 작으면 줄인다(0.5배까지)
+   ③ 0.5 로도 안 담기는 창에서는 줄이기를 멈추고 세로로 흐르게 둔다(body.tight) — 잘리느니 스크롤한다 */
+const fitShell = () => {
+  const fit = Math.min(innerWidth / 1152, innerHeight / 720);
+  const z = Math.max(.5, Math.min(1.15, fit));
+  document.documentElement.style.setProperty('--zoom', z.toFixed(4));
+  document.body.classList.toggle('tight', fit < z - .001);
+};
+fitShell();
+addEventListener('resize', fitShell);
+
+/* 왼쪽 레일 접기·펼치기 — 로고를 누른다 (피그마 379:11669 collapsed / 379:11671 expanded) */
+/* 플로우 맵에서는 레일을 접어 판을 넓게 쓴다. 맵을 떠나면 원래 상태로 돌려놓는다 */
+let LNBWAS = null;
+function lnbAuto(on) {
+  if (on) { if (LNBWAS === null) LNBWAS = document.body.classList.contains('lnb'); lnb(false, true); }
+  else if (LNBWAS !== null) { lnb(LNBWAS, true); LNBWAS = null; }
+}
+function lnb(open, quiet) {
+  document.body.classList.toggle('lnb', open);
+  document.body.style.setProperty('--lnb', open ? '185px' : '68px');   /* 폭은 값으로 — 칸과 레일이 한 몸으로 늘어난다 */
+  if (!quiet) store.set('mn.lnb', open ? '1' : '');
+  const b = $('#lnbt'); if (b) b.setAttribute('aria-label', open ? '메뉴 접기' : '메뉴 펼치기');
+}
+lnb(store.get('mn.lnb') === '1');
+$('#lnbt').onclick = () => lnb(!document.body.classList.contains('lnb'));
+$('#lnbf').onclick = () => lnb(false);
+
+boot().then(() => {
+  if (window.UT && UT.on) UT.mount({ screen: screenName, ctx: () => (CUR.kind === 'meeting' ? CUR.id : ''), reload: () => { CUR = {}; }, rects });
+});
+</script>
+</body>
+</html>
