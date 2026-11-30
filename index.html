@@ -452,8 +452,7 @@ mark.ev{background:linear-gradient(transparent 55%,#bfdcff 55%);box-shadow:none}
 main{padding:0;background:#fff}
 .wrap{max-width:none;margin:0;padding:24px 20px 120px}
 /* 본문은 1200 폭으로 묶어 가운데에 둔다 — 넓은 창에서 왼쪽에만 붙어 오른쪽이 휑하지 않게.
-   상단바(.topbar .tacts)도 같은 1200 안에 넣어, 프로젝트 이름과 본문이 같은 세로선에서 시작하고
-   프로필은 본문 오른쪽 끝과 같은 선에 선다. 둘 중 하나만 바꾸면 선이 어긋난다 — 같이 고칠 것 */
+   상단바는 여기 해당하지 않는다. 앱의 틀이라 화면 양끝(좌우 20)을 그대로 쓴다 — 아래 .topbar .tacts 참고 */
 body:not(.meeting) .wrap{max-width:1200px;margin:0 auto;padding:28px 20px 120px}
 body.meeting .wrap{padding:0}
 
@@ -861,10 +860,9 @@ body.meeting #view{height:calc(var(--vh) - 60px - 57px)}
 /* 할 일 카드 줄 — 스크롤 자석이 바깥 여백(24px)까지 끌어당겨 카드가 본문보다 왼쪽에 붙었다 */
 .todos{scroll-padding-inline:24px}
 .spacebar .space{width:max-content}
-/* 상단바 속 내용은 본문과 같은 상자(1200) 안에 — 프로젝트 이름은 본문 왼쪽 선, 프로필은 본문 오른쪽 선.
-   전에 1120 으로 두었을 땐 본문(1200·왼쪽 붙임)과 어긋나 프로필이 허공에 뜬 것처럼 보였다. 이제 같은 값이다 */
-.topbar .tacts{max-width:1200px;padding:0 20px}
-body.meeting .topbar .tacts{max-width:none;padding:0 20px}   /* 회의 화면은 판을 꽉 쓰므로 상단바도 화면 양끝까지 */
+/* 상단바는 앱의 틀 — 본문 폭에 묶지 않고 화면 양끝까지 쓴다. 왼쪽 프로젝트(워크스페이스) · 오른쪽 끝 프로필.
+   본문만 가운데로 모으고 상단바는 그대로 둔다(2026-12-01 사용자 지시) — 본문과 세로선이 달라도 상관없다 */
+.topbar .tacts,body.meeting .topbar .tacts{max-width:none;padding:0 20px}   /* 좌우 20 — 화면 양끝 기준 */
 .h5row{display:flex;align-items:center;gap:8px}
 .h5go{margin-left:auto;display:inline-flex;align-items:center;gap:2px;height:28px;padding:0 6px 0 10px;border-radius:8px;
   font-size:12.5px;font-weight:600;letter-spacing:-.2px;color:#3182f6;text-decoration:none}
