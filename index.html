@@ -4,25 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Iris</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/iris-ko.css">
 <style>
-/* 폰트 — 모바일 앱과 같은 SF Pro +KR. 파일은 넣지 않고 설치된 것을 쓴다 */
-@font-face{font-family:SFKR;font-weight:400;src:local("SF Pro +KR Display Regular"),local("SFProKR-Regular")}
-@font-face{font-family:SFKR;font-weight:500;src:local("SF Pro +KR Display Medium"),local("SFProKR-Medium")}
-@font-face{font-family:SFKR;font-weight:600;src:local("SF Pro +KR Display Semibold"),local("SFProKR-Semibold")}
-@font-face{font-family:SFKR;font-weight:700;src:local("SF Pro +KR Display Bold"),local("SFProKR-Bold")}
+/* 서체 — 한글은 Pretendard(SIL OFL, 배포 가능), 영문 · 숫자는 보는 기기의 시스템 서체(애플 기기면 SF Pro). SF Pro +KR 파일은 싣지 않는다 */
 :root{
   --bg:#fcfcfe; --card:#f2f5fa; --card2:#f5f6f8; --chip:#e4eaf2; --line:#dee0e6; --line2:#d7dff1;
   --ink:#050a0a; --ink2:#3b3b3b; --navy:#2d3b48; --dim:#757575; --dim2:#a3a3a3; --dark:#222a2a;
-  --blue:#4b87e9; --red:#e0443e; --amber:#d9892b; --green:#2f9e5b; --violet:#8a6fd1; --grey:#8d9299;
+  --blue:#4b87e9; --red:#e0443e; --amber:#d9892b; --green:#2f9e5b; --violet:#3182f6; --grey:#8d9299;
   --ease:cubic-bezier(.3,0,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 /* 피그마 383:12875 는 1152 폭에 그려졌다. 창이 더 넓으면 레이아웃 전체를 그 비율로 키워
    어떤 창에서도 디자인과 같은 규격으로 보이게 한다 (--zoom 은 app.js 가 창 너비로 정한다) */
 :root{--vh:calc(100vh / var(--zoom,1));--vw:calc(100vw / var(--zoom,1))}
+/* 브라우저 전체 화면에서는 100vh 가 실제 보이는 높이보다 커져 문서 전체가 위로 밀렸다(상단바 · 로고가 잘림).
+   보이는 높이(dvh)를 쓰고, 틀 자체는 스크롤되지 않게 묶는다 — 스크롤은 본문(main) 안에서만 */
+@supports (height:100dvh){:root{--vh:calc(100dvh / var(--zoom,1))}}
+html{overflow:hidden} html:has(body.tight){overflow:auto}
 body{zoom:var(--zoom,1)}
 html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font:400 14px/1.5 SFKR,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,sans-serif;
+body{background:var(--bg);color:var(--ink);font:400 14px/1.5 IrisKo,-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;letter-spacing:-.01em;word-break:keep-all}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit}
 input{font:inherit;color:inherit;letter-spacing:inherit}
@@ -131,8 +133,8 @@ main{min-width:0;padding:34px 40px 140px}
 .todo{scroll-snap-align:start;height:224px;display:flex;flex-direction:column;justify-content:space-between;padding:20px;border-radius:24px;
   border:1.5px solid rgba(255,255,255,.2);text-align:left;transition:transform .25s var(--ease),box-shadow .25s}
 .todo:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(40,39,51,.1)}
-.todo .top{display:flex;justify-content:space-between;align-items:flex-start;min-height:28px;font-size:11.5px;font-weight:500;color:var(--ink2)}
-.todo .due{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.55);font-weight:600}
+.todo .top{display:flex;justify-content:space-between;align-items:flex-start;min-height:28px;font-size:13px;font-weight:400;line-height:1.5;color:var(--ink2)}
+.todo .due{display:inline-block;padding-top:2px;font-weight:400;letter-spacing:-.1px}   /* 원본처럼 칩 없이 글자만 */
 .todo .top em{font-style:normal;color:rgba(5,10,10,.45)}
 .todo{cursor:pointer}
 .tool{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;border:.6px solid #fff;box-shadow:0 1px 4px rgba(40,39,51,.12);transition:transform .2s var(--ease)}
@@ -152,17 +154,36 @@ main{min-width:0;padding:34px 40px 140px}
 .tg button.on{background:var(--card);color:var(--ink2);font-weight:500}
 .cs .c .by{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-bottom:4px}
 img.av{object-fit:cover}
-.todo h3{margin-top:14px;font-size:16px;font-weight:600;line-height:1.5;letter-spacing:-.2px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.todo .bt{display:flex;align-items:center;gap:6px;width:100%;padding:6px 8px;margin:0 -8px -4px;border-radius:10px;font-size:11.5px;font-weight:500;color:var(--ink2);text-align:left}
+.todo h3{margin-top:22px;font-size:17px;font-weight:600;line-height:1.6;letter-spacing:-.35px;color:#000;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.todo .bt{display:inline-flex;align-items:center;gap:8px;max-width:calc(100% + 16px);padding:6px 8px;margin:0 -8px -4px;border-radius:10px;font-size:13px;font-weight:400;color:var(--ink2);text-align:left}
 .todo .bt:hover{background:rgba(255,255,255,.5)}
 .todo .bt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .todo .bt i{font-style:normal;white-space:nowrap}
-.todo .bt svg{margin-left:auto}
+.todo .bt svg{flex:none}   /* 화살표는 글자 바로 뒤 (원본) */
+/* 직접 적는 할 일 — 추가 카드 · 입력 카드 · 내가 적은 카드 */
+.todo.tadd{align-items:center;justify-content:center;gap:6px;background:#f2f4f6;color:#4e5968;box-shadow:none;text-align:center}
+.todo.tadd svg{width:22px;height:22px;padding:7px;border-radius:99px;background:#191f28;box-sizing:content-box;margin-bottom:6px}
+.todo.tadd b{font-size:15px;font-weight:600;color:#191f28}
+.todo.tadd span{font-size:12px;color:#8b95a1}
+.todo.tadd:hover{background:#e9ecef}
+.todo.tedit{justify-content:flex-start;gap:10px;cursor:default}
+.todo.tedit:hover{transform:none;box-shadow:none}
+.todo.tedit .tdue{align-self:flex-start;width:120px;height:26px;padding:0 10px;border:0;border-radius:99px;background:rgba(255,255,255,.7);font-family:inherit;font-size:11.5px;font-weight:600;color:var(--ink);outline:none}
+.todo.tedit textarea{flex:1;width:100%;border:0;background:transparent;resize:none;font-family:inherit;font-size:16px;font-weight:600;line-height:1.5;letter-spacing:-.2px;color:var(--ink);outline:none}
+.todo.tedit textarea::placeholder,.todo.tedit .tdue::placeholder{color:rgba(5,10,10,.4)}
+.todo.tedit .tbtn{display:flex;justify-content:flex-end;gap:6px}
+.todo.tedit .tbtn button{height:30px;padding:0 12px;border-radius:9px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.6);color:var(--ink2)}
+.todo.tedit .tbtn button[type=submit]{background:#191f28;color:#fff}
+.todo.selfadd{cursor:default}
+.todo.selfadd .bt{cursor:default}
+.todo.selfadd .bt:hover{background:none}
+.todo .tdone{margin-left:auto;height:26px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.7);font-size:11.5px;font-weight:600;color:var(--ink)}
+.todo .tdone:hover{background:#fff}
 .g0{background:radial-gradient(60% 60% at 50% 40%,#87d1ff 0%,#aedeff 49%,#d6ebff 98%)}
-.g1{background:radial-gradient(55% 55% at 50% 50%,#d8be49 0%,#e5d872 50%,#f1f29a 100%)}
+.g1{background:radial-gradient(59.1% 67.7% at 52.1% 32.3%,#d8be49 0%,#e5d872 50%,#f1f29a 100%)}   /* 피그마 962:159 의 g1 */
 .g2{background:radial-gradient(85% 70% at 50% 45%,#43bde6 25%,#5ec9ea 39%,#79d5ee 52%,#afecf5 79%,#fefde7 97%)}
 .g3{background:radial-gradient(85% 70% at 50% 45%,#ff9e80 25%,#ffb696 45%,#ffd2ba 65%,#ffe8d6 82%,#fef8ec 97%)}
-.g4{background:radial-gradient(80% 70% at 50% 46%,#cad9df 62%,#ece4e4 87%,#fdf3e6 100%)}
+.g4{background:radial-gradient(77.5% 101.4% at 46.9% 31.0%,#cad9df 62%,#ece4e4 87%,#fdf3e6 100%)}   /* 피그마 962:159 의 g4 */
 .g5{background:radial-gradient(80% 70% at 50% 46%,#d6d0e8 62%,#e8e2f0 87%,#f8f3fa 100%)}
 .own{font-style:normal;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;background:rgba(255,255,255,.55);font-weight:600}
 .own.none{background:transparent;border:1px dashed rgba(5,10,10,.2);color:rgba(5,10,10,.5);font-weight:500}
@@ -216,6 +237,14 @@ img.av{object-fit:cover}
 /* ---------- 회의 페이지 ---------- */
 .mhead{display:flex;align-items:flex-start;gap:16px;justify-content:space-between;flex-wrap:wrap}
 .back{display:inline-flex;align-items:center;gap:2px;margin:-6px 0 12px -8px;padding:6px 8px;border-radius:10px;color:var(--dim);font-size:12.5px;text-decoration:none}
+button.back{border:0;background:none;font-family:inherit;cursor:pointer}
+/* 할 일 추가 — 할 일 카드 줄 맨 왼쪽. 왼쪽 메뉴의 새 회의 ＋(진한 원)와 헷갈리지 않게 밝은 점선 원 */
+.todos.withadd{grid-template-columns:48px}
+.hadd{scroll-snap-align:start;align-self:center;justify-self:center;width:48px;height:48px;border:1.5px dashed #c5ccd3;border-radius:50%;
+  background:#f9fafb;color:#4e5968;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.hadd:hover{background:#f2f4f6;border-color:#8b95a1;color:#191f28}
+.hadd:active{transform:scale(.95)}
+.hadd svg{width:18px;height:18px}
 .back:hover{background:var(--card)}
 .player{display:flex;align-items:center;gap:8px;height:44px;padding:4px 16px 4px 4px;border-radius:99px;background:linear-gradient(90deg,#e4eaf2,#f5f8ff);min-width:260px}
 .player button{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(40,39,51,.1)}
@@ -254,8 +283,8 @@ body.mapview{overflow:hidden}
 .focus b{font-size:11.5px;font-weight:600;color:var(--dim);white-space:nowrap}
 .focus span{flex:1}
 .brief .line{font-size:17px;font-weight:600;line-height:1.6;letter-spacing:-.2px}
-.brief .story{margin-top:12px;display:grid;gap:9px}
-.brief .story p{font-size:14.5px;line-height:1.75;color:var(--ink2)}
+.brief .story{margin-top:12px;display:grid;gap:2px}
+.brief .story p{font-size:14.5px;line-height:1.65;color:var(--ink2)}
 .sheet h5 em{margin-left:6px;font-style:normal;font-size:12px;font-weight:500;color:var(--dim)}
 .groups{display:grid;gap:22px}
 .gp{padding:18px 18px 20px;border-radius:24px;background:color-mix(in srgb, var(--c, #c7d3e4) 26%, #fff)}
@@ -313,7 +342,7 @@ body.mapview{overflow:hidden}
 .seg .who button{font-size:12.5px;font-weight:400;color:var(--dim2);font-variant-numeric:tabular-nums}
 .seg .who button:hover{color:var(--blue)}
 .seg p{font-size:14px;line-height:1.6;color:var(--ink2)}
-.seg.now .who button{color:var(--blue);font-weight:600}
+body.playing .seg.now .who button{color:var(--blue);font-weight:600}
 .segs.dim .seg:not(.src){opacity:.35}
 /* 쟁점을 누르면 그 구간이 왼쪽→오른쪽으로 칠해진다 — 모바일과 같은 그라데이션 */
 .seg.src p{background-image:linear-gradient(90deg,#2f6bd8 24%,#3f9bc4 64%,#6f7fdc),linear-gradient(#3b3b3b,#3b3b3b);background-repeat:no-repeat;
@@ -380,26 +409,8 @@ mark.ev{background:linear-gradient(transparent 55%,#bfdcff 55%);box-shadow:none}
 
 
 /* 사용성 테스트(UT) 화면 스타일은 ut/ut.css 로 옮겼다 — ?ut 로 열 때만 받는다 */
-/* ---------- 좁은 화면: 모바일처럼 좌상단 프로젝트 · 하단 떠 있는 내비 ---------- */
+/* 좁은 화면에서도 앱의 틀(접힌 레일 · 상단바 · 재생바)은 그대로 둔다 — 바뀌는 것은 본문뿐이다 */
 .bnav{display:none}
-@media (max-width:860px){
-  .app{grid-template-columns:1fr}
-  .side{position:static;height:auto;border:0;padding:14px 12px 0;gap:0}
-  .side .nav,.side .slist,.side .new{display:none}
-  main{padding:14px 16px 150px}
-  .mgrid{grid-template-columns:1fr}
-  .mgrid:not(.solo) .tr{display:none}
-  .only-narrow{display:inline-flex}
-  .sheet{padding:22px 18px;border-radius:20px}
-  .bnav{display:flex;position:fixed;z-index:40;left:16px;right:16px;bottom:18px;align-items:center;justify-content:space-between}
-  .bnav nav{display:flex;padding:4px;border-radius:99px;background:rgba(250,250,250,.6);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:0 0 12px rgba(0,0,0,.12)}
-  .bnav nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 18px;border-radius:44px;color:#2d3b48;text-decoration:none;font-size:10px;font-weight:600;text-transform:uppercase;opacity:.45}
-  .bnav nav a.on{background:var(--chip);opacity:1}
-  .bnav .fab{width:52px;height:52px;border-radius:26px;background:var(--dark);color:#fff;display:grid;place-items:center;font-size:20px}
-  .h1{font-size:24px}
-  .todos{grid-auto-columns:220px}
-  .map{height:calc(100vh - 230px)}
-}
 
 /* ===================================================================
    2026 레이아웃 — 피그마 218:5340 (상단바 · 아이콘 레일 · 회의 화면)
@@ -440,8 +451,10 @@ mark.ev{background:linear-gradient(transparent 55%,#bfdcff 55%);box-shadow:none}
 
 main{padding:0;background:#fff}
 .wrap{max-width:none;margin:0;padding:24px 20px 120px}
-/* 회의 상세를 뺀 화면은 가운데로 모은다 — 창이 넓어도 글이 양 끝까지 퍼지지 않게 */
-body:not(.meeting) .wrap{max-width:1120px;margin:0 auto;padding:28px clamp(16px,3.5vw,44px) 120px}
+/* 모든 화면이 같은 왼쪽 여백(20px)에서 시작한다 — 상단바 프로젝트 이름 · 회의 화면 뒤로가기와 같은 세로선.
+   예전에는 홈 · 회의록 · 캘린더만 가운데로 모아, 넓은 창에서 본문이 상단바보다 190px 안쪽에서 시작해 화면마다 여백이 달랐다.
+   글이 너무 퍼지지 않게 폭만 묶는다 */
+body:not(.meeting) .wrap{max-width:1200px;margin:0;padding:28px 20px 120px}
 body.meeting .wrap{padding:0}
 
 /* ---------- 회의 머리말 ---------- */
@@ -456,20 +469,21 @@ body.meeting .wrap{padding:0}
 /* 공유 — 만든 맵을 다른 도구로 내보내는 길 */
 .shmenu{position:absolute;right:0;top:30px;z-index:60;min-width:220px;padding:6px;
   border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 28px rgba(16,24,40,.14)}
-.shmenu button,.shmenu a{display:block;width:100%;padding:9px 12px;border-radius:8px;
-  font-size:13px;color:#2d3b48;text-align:left;text-decoration:none}
+.shmenu button,.shmenu a{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-radius:8px;background:none;
+  font-family:inherit;font-size:13px;line-height:1.4;color:#2d3b48;text-align:left;text-decoration:none;cursor:pointer}
+.shmenu img{flex:none;width:20px;height:20px}
 .shmenu button:hover,.shmenu a:hover{background:#f4f6fa}
 .shmenu p{padding:9px 12px;font-size:13px;color:#8a8a8a}
 .shmenu p.err{color:#d2355c}
-.mt-act button{display:grid;place-items:center;width:20px;height:20px;opacity:.9}
-.mt-act button:hover{opacity:1}
+.mt-act>button{display:grid;place-items:center;width:20px;height:20px;opacity:.9}   /* 바로 아래 아이콘만 — 공유 메뉴 안 버튼까지 20px 로 눌려 글자가 겹쳤다 */
+.mt-act>button:hover{opacity:1}
 
 /* 공개 주소에서는 공유(노션·디스코드·피그잼)와 새 회의 정리를 감춘다 */
 .ro #mshare,.ro .new{display:none}
 
 /* ---------- 원문 + 오른쪽 패널 ---------- */
 body.meeting #view{display:flex;flex-direction:column;height:calc(var(--vh) - 60px - 57px);overflow:hidden}  /* 57px = 하단 재생바 */
-.mcontent{display:grid;grid-template-columns:275px minmax(0,1fr);flex:1;min-height:0}
+.mcontent{display:grid;grid-template-columns:var(--srcw,275px) minmax(0,1fr);flex:1;min-height:0;position:relative}
 .mcontent .tr{position:relative;top:0;display:flex;flex-direction:column;min-height:0;height:auto;
   padding:12px 0 0 12px;border-radius:0;background:#fff;box-shadow:none}
 .mcontent .trh{padding:4px 12.8px 12px;border:0}
@@ -482,9 +496,9 @@ body.meeting #view{display:flex;flex-direction:column;height:calc(var(--vh) - 60
 .mcontent .segs::-webkit-scrollbar-thumb{background:var(--dim2);border-radius:2.5px}
 .mcontent .seg{gap:8px;padding:8px;border-radius:12px;grid-template-columns:20px minmax(0,1fr)}
 .mcontent .seg .av{width:20px;height:20px;font-size:9.5px}
-.mcontent .seg-h b,.mcontent .who{font-size:14px;font-weight:500;letter-spacing:-.112px;color:var(--ink)}
-.mcontent .who button,.mcontent .seg-h time{font-size:10px;letter-spacing:-.096px;color:var(--dim2)}
-.mcontent .seg p{font-size:10px;line-height:1.7;letter-spacing:-.2px;color:var(--ink2)}
+.mcontent .seg-h b,.mcontent .who{font-size:15px;font-weight:600;letter-spacing:-.112px;color:var(--ink)}
+.mcontent .who button,.mcontent .seg-h time{font-size:11.5px;letter-spacing:-.096px;color:var(--dim2)}
+.mcontent .seg p{font-size:13.5px;line-height:1.7;letter-spacing:-.2px;color:var(--ink2)}
 /* 재생바 — 사이드바 오른쪽부터 화면 끝까지. 피그마 94:1748 */
 .playdock{position:fixed;left:var(--lnb,68px);right:0;bottom:0;z-index:40}
 .playdock .track{position:relative;height:4px;background:#f2f5fa;cursor:pointer}
@@ -513,7 +527,14 @@ body.meeting #view{display:flex;flex-direction:column;height:calc(var(--vh) - 60
 .mcontent #mbody{flex:1;min-height:0;overflow:auto;padding:16px 16px 20px}
 body.mapview .mcontent #mbody{overflow:hidden;display:flex}
 .mcontent .map{height:100%;flex:1;border-radius:20px;border:1px solid #f0f0f0;overflow:hidden;box-shadow:none}
-.mcontent .sheet{box-shadow:none;border-radius:0;padding:0 4px 40px}
+.mcontent .sheet{box-shadow:none;border-radius:0;padding:0 16px 40px}   /* 본문 좌우를 탭 글자('요약')와 같은 선(28px)에 */
+/* 한국어 줄바꿈 — 낱말 가운데서 끊지 않고(keep-all), 마지막 줄에 한두 글자만 남지 않게(pretty),
+   제목은 줄 길이를 고르게(balance). 한 줄은 40자 안팎에서 넘어가게 폭을 묶는다 */
+.mcontent .sheet{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+.mcontent .sheet h2,.mcontent .sheet h3,.mcontent .sheet h4,.mcontent .brief .line{text-wrap:balance}
+.mcontent .brief .line{max-width:44em}
+.brief .ph{display:inline-block;max-width:100%}
+.mcontent .brief .story{max-width:42em}
 
 /* ---------- 안건 카드 — 플로우 맵의 검정 쟁점 카드와 같은 꼴 (map.html .node.issue) ---------- */
 .aiss{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px 20px 20px;
@@ -557,8 +578,8 @@ a.aiss:hover{background:#232828}
 .srcx{width:20px;height:20px;border-radius:50%;color:var(--dim);font-size:15px;line-height:1}
 .srcx:hover{background:var(--card);color:var(--ink)}
 
-/* 좁은 화면 — 원문은 따로 한 탭 */
-@media (max-width:900px){
+/* 1151 이하 — 원문은 따로 한 탭 (데스크톱 규격 아래에서는 원문 · 판을 나란히 두면 맵이 좁아진다) */
+@media (max-width:1151px){
   .mcontent{grid-template-columns:minmax(0,1fr)}
   .mcontent .tr{display:none}
   body.tab-src .mcontent .tr{display:flex;padding:12px 12px 0}
@@ -567,7 +588,7 @@ a.aiss:hover{background:#232828}
   .mcontent.agenda.srcon>.tr{display:flex;padding:12px 12px 0}
   .mcontent.agenda.srcon>.pane{display:none}
 }
-@media (min-width:901px){ .only-narrow{display:none} }
+@media (min-width:1152px){ .only-narrow{display:none} }
 
 .mguide{flex:none;margin:0;padding-left:15px;list-style:disc;
   font-size:10px;font-weight:500;line-height:1.4;color:#a4a4a4}
@@ -600,31 +621,31 @@ body.lnb{--lnb:185px}
   opacity:0;transform:scale(.8);pointer-events:none;
   transition:width var(--lnbt) var(--lnbe),opacity .18s,transform var(--lnbt) var(--lnbe)}
 .side .fold:hover{opacity:1}
-.side .fold img{display:block;width:18px;height:18px}
+.side .fold img{display:block;width:20px;height:20px}
 .nav a,.new{transition:width var(--lnbt) var(--lnbe),background .18s,border-radius var(--lnbt) var(--lnbe)}
 /* 접혔을 때는 숨은 글자와의 간격(8px)이 아이콘을 왼쪽으로 밀어낸다 — 간격을 없애야 정가운데 */
 body:not(.lnb) .nav a,body:not(.lnb) .new{gap:0}
 .nav a span,.new span{display:block;overflow:hidden;white-space:nowrap;
-  max-width:0;opacity:0;font-size:11.2px;font-weight:400;letter-spacing:-.112px;line-height:1.5;color:#757575;
+  max-width:0;opacity:0;font-size:13px;font-weight:400;letter-spacing:-.13px;line-height:1.5;color:#757575;
   transition:max-width var(--lnbt) var(--lnbe),opacity .2s}
 body.lnb .side .top{width:151px;justify-content:space-between}
-body.lnb .side .fold{width:18px;opacity:.75;transform:none;pointer-events:auto}
+body.lnb .side .fold{width:20px;opacity:.75;transform:none;pointer-events:auto}
 body.lnb .nav{width:151px}
-body.lnb .nav a{width:151px;height:32px;justify-content:flex-start;border-radius:12px}
+body.lnb .nav a{width:151px;height:36px;justify-content:flex-start;border-radius:12px}
 body.lnb .nav a span{max-width:110px;opacity:1}
 body.lnb .nav a.on{background:#e4eaf2;color:#3b3b3b}
 body.lnb .nav a.on span{font-weight:500;color:#3b3b3b}
-body.lnb .new{width:151px;height:34px;border-radius:12px;gap:8px;font-size:11.2px;
+body.lnb .new{width:151px;height:38px;border-radius:12px;gap:8px;font-size:13px;
   background:radial-gradient(115.1% 98.4% at 50% 37.9%,#222a2a 48.3%,#3b464b 74.1%,#54626c 100%)}
 body.lnb .new:hover{background:radial-gradient(115.1% 98.4% at 50% 37.9%,#2c3636 48.3%,#45525a 74.1%,#5d6c78 100%)}
-body.lnb .new span{max-width:110px;opacity:1;font-weight:600;letter-spacing:-.112px;line-height:1.5;color:#fcfcfe}
+body.lnb .new span{max-width:110px;opacity:1;font-weight:600;letter-spacing:-.13px;line-height:1.5;color:#fcfcfe}
 .nav{display:flex;flex-direction:column;gap:4px;overflow:hidden}
-.nav a{width:34px;height:34px;padding:0 8px;gap:8px;border-radius:50%;justify-content:center;color:#878ea3}
-.nav a svg{width:18px;height:18px}
+.nav a{width:36px;height:36px;padding:0 8px;gap:10px;border-radius:50%;justify-content:center;color:#878ea3}
+.nav a svg{width:20px;height:20px;flex:none}
 .nav a:hover{background:#e9effa;color:#2d3b48}
 .nav a.on{background:transparent;color:#222a2a}
 .slist{display:none}
-.new{flex:none;margin-top:auto;width:34px;height:34px;min-height:34px;padding:0;border-radius:88px;font-size:0;
+.new{flex:none;margin-top:auto;width:36px;height:36px;min-height:36px;padding:0;border-radius:88px;font-size:0;
   background:radial-gradient(51.6% 51.6% at 50% 50%,#222a2a 74.8%,#3b464b 87.4%,#54626c 100%);
   box-shadow:0 3px 12px rgba(0,0,0,.43)}
 .new:hover{background:radial-gradient(51.6% 51.6% at 50% 50%,#2c3636 74.8%,#45525a 87.4%,#5d6c78 100%)}
@@ -662,7 +683,7 @@ body.meeting #view{display:flex;flex-direction:column;height:100%;overflow:hidde
 .mt-meta span+span:before{content:"";display:inline-block;width:2px;height:2px;margin-right:8px;
   border-radius:50%;background:currentColor;vertical-align:middle}
 .mtop{border-bottom:1px solid #dee0e6}
-.mt-act button[disabled]{opacity:.35}
+.mt-act>button[disabled]{opacity:.35}
 .playdock button[disabled]{opacity:.4;cursor:default}
 
 /* ===================================================================
@@ -681,6 +702,397 @@ body.meeting #view{display:flex;flex-direction:column;height:100%;overflow:hidde
              opacity .35s cubic-bezier(.22,1,.36,1)}
 .hl-row.on,.hl-word.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.hl-row,.hl-word{transition:opacity .01s}}
+
+/* ===================================================================
+   상단바 왼쪽 — 프로젝트 · 개인/팀 스페이스 (토스식 분할 버튼)
+   =================================================================== */
+.topbar .tl{display:flex;align-items:center;gap:12px;min-width:0;margin-right:auto}
+.topbar .tproj>button{display:flex;align-items:center;gap:4px;max-width:220px;height:34px;padding:0 10px 0 8px;margin-left:-8px;
+  border-radius:10px;font-size:15px;font-weight:700;letter-spacing:-.3px;color:#191f28}
+.topbar .tproj>button:hover{background:#f2f4f6}
+.topbar .tproj>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .tproj>button svg{color:#8b95a1}
+.topbar .tproj .pmenu{top:40px;left:-8px}
+.space{position:relative;flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;
+  padding:3px;border-radius:12px;background:#f2f4f6}
+.space a{position:relative;z-index:1;display:grid;place-items:center;min-width:60px;height:30px;padding:0 14px;
+  border-radius:9px;font-size:14px;font-weight:600;letter-spacing:-.2px;color:#8b95a1;text-decoration:none;
+  transition:color .2s}
+.space a:hover{color:#4e5968}
+.space a.on{color:#191f28}
+.space .thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 2);border-radius:9px;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.08),0 1px 1px rgba(0,0,0,.04);transition:transform .34s cubic-bezier(.32,.72,0,1)}
+.space[data-on="team"] .thumb{transform:translateX(100%)}
+@media (prefers-reduced-motion:reduce){.space .thumb{transition:none}}
+
+/* ===================================================================
+   토스식 리스트 — 바탕 없이 줄만, 누를 수 있다는 건 꺾쇠와 손을 올렸을 때의 옅은 바탕으로
+   =================================================================== */
+/* 할 일 카드 아랫단 끊김 — 그라데이션이 테두리 안쪽(padding-box) 기준으로 그려져 1.5px 테두리 자리에
+   타일이 한 번 더 반복되며 윗단 색이 줄처럼 비쳤다. 테두리까지 한 장으로 칠한다 */
+.todo{background-origin:border-box;background-repeat:no-repeat}
+.rows{gap:2px;margin:0 -12px;grid-template-columns:minmax(0,1fr)}   /* 칸 최소 폭이 글 길이로 잡혀 긴 요약이 화면을 밀어냈다 */
+.grid2>*{min-width:0}
+.lrow .mt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.cal>header{flex-wrap:wrap;gap:12px}
+.row{gap:14px;padding:14px 12px;border-radius:16px;background:transparent;transition:background .15s}
+.row:hover{background:#f9fafb}
+.row:active{background:#f2f4f6}
+.row h3{margin:0;display:flex;align-items:center;gap:6px;font-size:16px;font-weight:600;letter-spacing:-.3px;line-height:1.4;color:#191f28}
+.row p{margin-top:3px;font-size:14px;line-height:1.5;letter-spacing:-.2px;color:#4e5968;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .meta{margin-top:4px;gap:0;font-size:12.5px;letter-spacing:-.1px;color:#8b95a1}
+.row .meta>span+span:before,.row .meta>i:before{content:'·';margin:0 5px;color:#c5ccd3}
+.row .meta>span:empty{display:none}
+.row .meta i{font-style:normal;color:#8b95a1}
+.row .meta>*:first-child:before{display:none}
+.arow .meta>span+span:before{content:'→';margin:0 6px}
+.row .chev{flex:none;color:#b0b8c1}
+.row:hover .chev{color:#8b95a1}
+.row .nw{flex:none;display:inline-grid;place-items:center;height:18px;padding:0 6px;border-radius:5px;
+  background:#e8f3ff;color:#3182f6;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+.dtile{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:48px;height:52px;border-radius:14px;background:#f2f4f6}
+.dtile i{font-style:normal;font-size:11px;font-weight:600;line-height:1.2;color:#8b95a1}
+.dtile b{font-size:19px;font-weight:700;line-height:1.15;letter-spacing:-.4px;color:#333d4b}
+.mrow:first-child .dtile{background:#e8f3ff}.mrow:first-child .dtile i,.mrow:first-child .dtile b{color:#3182f6}
+/* 안건별 목록 — 같은 줄 규칙, 두 칸 */
+.grid2{gap:2px 16px;margin:0 -12px}
+.grid2 .row h3{display:block;margin-top:2px}
+.grid2 .row p{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* 미해결 안건 — 회색 통을 걷고 같은 리스트로 */
+.lst{background:none;border-radius:0;padding:0;margin:0 -12px}
+.lrow{padding:13px 12px;border-radius:14px}
+.lrow+.lrow::before{display:none}
+.lrow:hover{background:#f9fafb;box-shadow:none}
+.lrow:active{background:#f2f4f6}
+.lrow b{font-size:15px;font-weight:500;color:#191f28}
+.lrow .mt{font-size:12.5px;color:#8b95a1}
+.lrow .chev{color:#b0b8c1}
+.lrow .cm{background:#f2f4f6}
+.grp h4{font-size:13px;color:#4e5968}
+.grp>.more,.more{background:transparent;color:#4e5968;font-weight:600;border-radius:12px}
+.grp>.more:hover,.more:hover{background:#f9fafb;color:#191f28}
+.empty{background:#f9fafb;color:#8b95a1}
+/* 캘린더 — 모든 날이 회색 칸이라 다 눌린 것처럼 보였다. 날은 비우고, 고른 날만 칠한다 */
+.cgrid{box-shadow:none;background:#fff;padding:8px 0}
+.cd{background:transparent;box-shadow:inset 0 1px 0 #f2f4f6;border-radius:0 0 14px 14px}
+.cd.out{box-shadow:none}
+.cd:hover{background:#f9fafb}
+.cd.on{background:#e8f3ff;box-shadow:none}
+.cnav button{background:#f2f4f6;color:#333d4b}
+.cnav button:hover{background:#e5e8eb}
+.crow{background:transparent;box-shadow:none;margin:0 -12px 2px;width:calc(100% + 24px);padding:13px 12px;border-radius:14px}
+.crow:hover{background:#f9fafb}
+.crow b{font-size:15px;color:#191f28}
+/* 처음부터 켜진 묶음이 무엇인지 (UT 과제 2) */
+.pills .mine{margin-left:6px;padding:1px 6px;border-radius:6px;background:rgba(49,130,246,.12);color:#3182f6;
+  font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:-.1px}
+/* 회의 요약 → 팀 전체 할 일 */
+.sec.first{margin-top:4px}
+/* 회의 화면 높이 — 뒤쪽 height:100% 가 덮어써 판 아랫단 38px 이 재생바 밑으로 들어가 테두리가 잘려 보였다 */
+body.meeting #view{height:calc(var(--vh) - 60px - 57px)}
+/* 미해결 안건 — 할 일 목록처럼: 왼쪽 빈 동그라미(아직 답이 없다), 조건부는 반쯤 찬 동그라미 */
+.lrow .chk{flex:none;position:relative;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.8px #d1d6db;transition:box-shadow .15s}
+.lrow .chk.conditional{box-shadow:inset 0 0 0 1.8px #f5b061;
+  background:linear-gradient(90deg,#fde4c3 50%,transparent 50%);background-clip:content-box;padding:3.5px}
+.lrow:hover .chk{box-shadow:inset 0 0 0 1.8px #8b95a1}
+.lrow:hover .chk.conditional{box-shadow:inset 0 0 0 1.8px #e8933a}
+.lrow{gap:12px}
+/* 진행 상황 — 지금 일어나는 일처럼: 머리말의 '실시간' 맥박, 사람마다 접속 점, 이름 · 하는 일 두 줄 */
+.live{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 8px 2px 7px;border-radius:99px;
+  background:#e8f8ee;color:#16a34a;font-size:11px;font-weight:700;letter-spacing:-.1px;vertical-align:1px}
+.live i{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:livep 1.6s ease-out infinite}
+@keyframes livep{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}100%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
+.pch{gap:10px;padding:8px 16px 8px 8px;border-radius:16px;background:#f9fafb;box-shadow:inset 0 0 0 1px #f2f4f6}
+.pch:hover{background:#f2f4f6}
+.pav{position:relative;flex:none;display:inline-flex}
+.pav i{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2px #f9fafb}
+.pw{display:flex;flex-direction:column;line-height:1.35}
+.pw em{font-style:normal;font-size:11.5px;font-weight:500;color:#8b95a1}
+.pch .pw{font-size:13.5px;font-weight:600;color:#191f28}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
+/* 프로젝트 아이콘 (One UI 340:8804) — 15px 글자에 18px, 글자보다 한 톤 옅게 */
+.topbar .tproj>button{gap:6px}
+.topbar .tproj>button .pic{width:18px;height:18px;flex:none;color:#4e5968}
+.topbar .tproj>button svg:last-child{margin-left:-2px}
+/* 원문 스크롤 (피그마 원본) — 바탕 없는 4px 둥근 손잡이 하나, 말 덩어리 사이는 넉넉히, 아래는 흐려지며 빠진다.
+   scrollbar-width 를 주면 크롬이 아래 ::-webkit-scrollbar 꾸밈을 무시하고 기본 막대(트랙 포함)를 그린다 */
+.mcontent .segs{scrollbar-width:auto;gap:14px;padding:0 10px 40px 4px;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
+.mcontent .segs::-webkit-scrollbar{width:4px;background:transparent}
+.mcontent .segs::-webkit-scrollbar-track{background:transparent}
+.mcontent .segs::-webkit-scrollbar-thumb{background:#c9ced6;border-radius:2px}
+.mcontent .segs::-webkit-scrollbar-button{display:none}
+/* 재생바의 대립 점 — 막대 위에 얹힌 작은 점. 손을 올리면 조금 커진다 */
+.playdock .track .cdot{position:absolute;top:50%;z-index:1;width:var(--cd,9px);height:var(--cd,9px);margin:calc(var(--cd,9px) / -2) 0 0 calc(var(--cd,9px) / -2);padding:0;border-radius:50%;
+  background:#c5d1e8;box-shadow:0 0 0 1.5px #fff;cursor:pointer;transition:transform .15s,background .15s}
+.playdock .track .cdot:hover{transform:scale(1.35);background:#ef4757}
+/* 재생 위치 손잡이와 대립 점이 같은 연남색 동그라미라 0:00 의 손잡이가 '시작부터 대립'처럼 읽혔다.
+   손잡이 = 흰 원 + 그림자(움직이는 것), 대립 점 = 작은 하늘색 점(고정된 표시) */
+.playdock .track i:after{width:12px;height:12px;right:-6px;top:-4px;background:#fff;
+  box-shadow:0 0 0 1.5px #9fb3d9,0 1px 4px rgba(25,31,40,.25);z-index:2}
+.playdock .track .cdot{background:#f49aa3;box-shadow:0 0 0 1.5px #fff}   /* 대립 — 빨강 계열 (불꽃 · 화살표와 같은 색) */
+.playdock .track .cdot:hover{background:#ef4757}
+.playdock .track .cdot:before{content:'';position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%)}   /* 9px 점 — 클릭 범위 48px */
+.spacebar{margin:0 0 28px}
+/* 상단 물어보기 칸 — 클로바노트의 상단 검색처럼 어느 화면에서나 같은 자리 */
+.tsearch{flex:0 1 360px;display:flex;align-items:center;gap:8px;height:36px;margin:0 16px 0 0;padding:0 10px 0 12px;
+  border-radius:10px;background:#f2f4f6;color:#8b95a1;font-size:13.5px;letter-spacing:-.2px;text-align:left;transition:background .15s}
+.tsearch:hover{background:#e5e8eb;color:#6b7684}
+.tsearch span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsearch kbd{flex:none;padding:1px 6px;border-radius:5px;background:#fff;font:500 11px/1.5 IrisKo,-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,system-ui,sans-serif;color:#8b95a1}
+/* 칩 — 바탕을 모두 깔아 상자 왼쪽 끝이 본문 선에 맞게. 고른 칩만 진하게 (토스식) */
+.pills{gap:6px}
+.pills button,.tg button{height:36px;padding:0 14px;border-radius:99px;background:#f2f4f6;color:#4e5968;font-size:13px;font-weight:500;transition:background .15s,color .15s}
+.pills button:hover,.tg button:hover{background:#e5e8eb;color:#333d4b}
+.pills button.on,.tg button.on{background:#fff;color:#191f28;font-weight:600;
+  box-shadow:0 1px 3px rgba(25,31,40,.08),inset 0 0 0 1px #e5e8eb}   /* 고른 칩 = 흰 바탕으로 떠 있는 칩 (검정은 무거웠다) */
+.tg button:has(.stk){padding-left:4px}
+.tg button .stk .avi{box-shadow:0 0 0 1.5px #f2f4f6}
+.tg button.on .stk .avi{box-shadow:0 0 0 1.5px #fff}
+.tg button:not(.on) .stk{opacity:.4;transition:opacity .15s}   /* 고르지 않은 팀의 프로필은 흐리게 */
+.tg button:not(.on):hover .stk{opacity:.8}
+.tg button.on{background:#fff;color:#191f28;font-weight:600;box-shadow:0 2px 10px rgba(25,31,40,.12)}   /* 고른 팀 — 흰 칩 + 카드 그림자만 */
+.tg button:not(.on){background:transparent}                 /* 팀 칩 — 고르지 않은 칩은 바탕 없이 글자 · 프로필만 */
+.tg button:not(.on):hover{background:#f2f4f6;color:#333d4b}  /* 올리면 회색 칩 */
+.tg button:not(.on) .stk .avi{box-shadow:0 0 0 1.5px #fff}
+.tg button:not(.on):hover .stk .avi{box-shadow:0 0 0 1.5px #f2f4f6}
+
+/* 할 일 카드 줄 — 스크롤 자석이 바깥 여백(24px)까지 끌어당겨 카드가 본문보다 왼쪽에 붙었다 */
+.todos{scroll-padding-inline:24px}
+.spacebar .space{width:max-content}
+/* 상단바는 앱의 틀 — 본문 폭에 묶지 않고 화면 양끝까지 쓴다. 왼쪽 프로젝트(워크스페이스) · 오른쪽 끝 프로필.
+   본문 폭(1120)에 맞춰 두면 넓은 창에서 프로필이 화면 가운데쯤 떠서 어디에 붙은 것인지 모호했다 */
+.topbar .tacts,body.meeting .topbar .tacts{max-width:none;padding:0 20px}   /* 좌우 20 — 본문 · 회의 화면과 같은 여백 */
+.h5row{display:flex;align-items:center;gap:8px}
+.h5go{margin-left:auto;display:inline-flex;align-items:center;gap:2px;height:28px;padding:0 6px 0 10px;border-radius:8px;
+  font-size:12.5px;font-weight:600;letter-spacing:-.2px;color:#3182f6;text-decoration:none}
+.h5go:hover{background:rgba(49,130,246,.08)}
+.h5go svg{width:14px;height:14px}
+
+/* ===================================================================
+   너비 구간 — fitShell 이 1152 아래에서는 줄이지 않으므로 여기서 레이아웃을 바꾼다
+   =================================================================== */
+/* 1151 이하 — 원문은 탭으로. 원문 상자를 숨겨도 그 안의 재생바는 남긴다 */
+@media (max-width:1151px){
+  .mtabs2 .only-narrow{display:inline-flex}
+  body:not(.tab-src) .mcontent:not(.agenda)>.tr{display:block;position:absolute;width:0;height:0;padding:0;overflow:visible}
+  body:not(.tab-src) .mcontent:not(.agenda)>.tr>:not(.playdock){display:none}
+  body.tab-src .mcontent .tr{padding:12px 16px 0 20px}
+}
+/* 900 이하 — 틀은 그대로, 본문만: 원문은 따로 한 탭(위 900px 규칙), 할 일 카드 줄 여백 */
+@media (max-width:900px){
+  body:not(.meeting) .wrap{padding:20px 16px 120px}
+  /* 카드 줄은 그림자 자리로 양옆을 24px 빼 두었는데 여기 여백은 16px 이라 8px 가 넘쳐 가로 스크롤이 생겼다 */
+  .todos{grid-auto-columns:240px;padding-inline:16px;margin-inline:-16px;scroll-padding-inline:16px}   /* 카드는 원래 비율(240×224) 그대로 — 화면 폭으로 늘리지 않는다 */
+  .mcontent #mbody{padding:12px 12px 16px}
+}
+/* 600 미만 — 글자 크기는 그대로. 넘치는 것은 간격과 말줄임으로만 푼다 */
+@media (max-width:599px){
+  /* 요약 — 좁은 화면: 여백 · 제목을 줄이고, 쟁점 제목 오른쪽을 비워 두던 '들여다 보기'는 제목 아래로 */
+  .mcontent .sheet{padding:0 20px 32px}   /* 본문을 탭 글자(요약)와 같은 선에 */
+  .gp{padding:14px 12px 16px;border-radius:18px}
+  .gp h6{font-size:17px;gap:8px}
+  .gp h6 i{min-width:28px;height:28px;font-size:12px}
+  .iss{padding:14px 14px 16px}
+  .qq{padding-right:0}
+  .qq h4{font-size:16px}
+  .peek{position:static;margin:0 0 10px;height:26px}
+  .brief .line{font-size:16px}
+  .brief .story p{font-size:14px}
+  .lrow .mt i{display:none}                          /* 좁으면 회의 이름만, 날짜는 뺀다 */
+  .cnav b{min-width:0}
+  /* 프로젝트 이름은 줄이지 않는다(… 금지) — 자리가 모자라면 검색이 먼저 아이콘만 남긴다 */
+  .topbar .tl,.topbar .tproj{flex:none;min-width:auto}
+  .topbar .tproj>button{max-width:none}
+  .topbar .tproj>button span{overflow:visible;text-overflow:clip}
+  .tsearch{flex:none;width:36px;padding:0;justify-content:center;margin:0 10px 0 auto}
+  .tsearch span,.tsearch kbd{display:none}
+  .playdock .prow{padding:0 16px}
+  .playdock .pctr{position:static;transform:none;margin:0 auto;gap:28px}   /* 가운데 고정이면 왼쪽 시간 글자와 겹친다 — 남는 자리 가운데로 */
+  .playdock .prt{gap:14px;margin-left:0}
+  .h5row{flex-wrap:wrap}
+  .mcontent .map{border-radius:14px}
+}
+
+/* ＋ 새 회의 — 두 갈래 플로팅 메뉴 */
+button.new{border:0;cursor:pointer;font-family:inherit}
+.newmenu[hidden],.newdim[hidden]{display:none}
+/* ＋ 를 누르면 화면 전체가 어두워지고, ＋ 는 × 로 돌아가며, 글자 버튼이 차례로 떠오른다 */
+.newdim{position:fixed;inset:0;z-index:58;background:rgba(20,26,26,.36);animation:dimIn .25s var(--ease)}
+@keyframes dimIn{from{opacity:0}}
+.new[aria-expanded=true]{z-index:61}
+.new:before{transition:transform .32s var(--ease)}
+.new{position:relative}
+.new:after{content:'';position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%)}   /* 클릭 범위 */
+.new[aria-expanded=true]:before{transform:rotate(135deg)}
+.newmenu{position:fixed;z-index:60;width:200px;padding:6px;border-radius:16px;background:#fff;
+  box-shadow:0 0 0 1px rgba(40,39,51,.06),0 18px 40px rgba(40,39,51,.14);animation:pop .22s var(--ease)}
+.newmenu button{display:flex;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;
+  font-family:inherit;font-size:14px;font-weight:500;color:var(--ink);text-align:left;cursor:pointer}
+.newmenu button:hover,.newmenu button:focus-visible{background:var(--card);outline:none}
+.newmenu button:disabled{color:#c5ccd3;background:none;cursor:default}
+/* 녹음 중 — 화면 아래 녹음 바 (클로바노트처럼). 상단바 앱 팝오버와 별개로 웹에서도 보고 멈출 수 있게 */
+.recbar{position:fixed;left:calc(50% + var(--lnb,68px) / 2);bottom:24px;z-index:50;transform:translateX(-50%);display:none;align-items:center;gap:14px;
+  height:52px;max-width:calc(100vw - var(--lnb,68px) - 32px);padding:0 10px 0 20px;border-radius:999px;background:var(--dark);color:#fff;
+  box-shadow:0 10px 30px rgba(20,26,26,.22);animation:barIn .3s var(--ease)}
+@keyframes barIn{from{opacity:0;transform:translate(-50%,10px)}}
+body.rec .recbar{display:flex}
+.recbar .lv{flex:none;display:flex;align-items:center;gap:2px;height:14px}
+/* 녹음 막대 — 짙은 파랑 → 밝고 부드러운 하늘색. 앱이 보내는 마이크 크기에 맞춰 움직이고, 소리 정보가 없을 때만 숨쉬듯 움직인다 */
+.recbar .lv i{width:2.5px;height:100%;border-radius:2px;background:#2f6fe0;transform-origin:center;transform:scaleY(.25);transition:transform .09s linear}
+.recbar .lv i:nth-child(2){background:#4f92ee}.recbar .lv i:nth-child(3){background:#7fb9f6}.recbar .lv i:nth-child(4){background:#b3dafb}
+.recbar .lv.idle i{animation:lv 1s ease-in-out infinite;transition:none}
+.recbar .lv.idle i:nth-child(2){animation-delay:.15s}.recbar .lv.idle i:nth-child(3){animation-delay:.3s}.recbar .lv.idle i:nth-child(4){animation-delay:.45s}
+@keyframes lv{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.recbar .st{flex:none;font-size:14px;color:#c9ced4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.recbar .tp{min-width:0;max-width:300px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-weight:500;text-align:left}
+.recbar .tp:empty{display:none}
+.recbar .sep{flex:none;width:1px;height:18px;background:rgba(255,255,255,.18)}
+.recbar button{flex:none;height:36px;padding:0 12px;border:0;border-radius:999px;background:none;color:#fff;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background .15s}
+.recbar button:hover{background:rgba(255,255,255,.1)}
+.recbar .end{color:#7fb0ff;font-weight:600}
+@media (max-width:599px){.recbar{left:50%;max-width:calc(100vw - 24px);gap:8px;padding-left:14px}.recbar .tp{display:none}}
+/* 녹음 멈춤 확인 */
+.mdim{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(20,26,26,.36);animation:dimIn .2s var(--ease)}
+.mdim[hidden]{display:none}
+.mbox{width:min(400px,calc(100vw - 32px));padding:24px 24px 20px;border-radius:20px;background:#fff;box-shadow:0 18px 40px rgba(40,39,51,.18);animation:pop .22s var(--ease)}
+.mbox h3{font-size:17px;font-weight:600;color:var(--ink)}
+.mbox p{margin-top:8px;font-size:14px;color:var(--ink2);line-height:1.55;word-break:keep-all}
+.mbox label{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:var(--ink);cursor:pointer}
+.mbox label:first-of-type{margin-top:20px}
+.mbox input[type=radio]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
+.mbox .btns{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.mbox .btns button{height:40px;padding:0 16px;border:0;border-radius:12px;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;background:none;color:var(--dim)}
+.mbox .btns button:hover{background:var(--card)}
+.mbox .btns .pri{background:var(--dark);color:#fff;font-weight:600}
+.mbox .btns .pri:hover{background:#2c3636}
+.mntoast{position:fixed;left:50%;bottom:32px;z-index:70;max-width:min(520px,calc(100vw - 32px));padding:12px 18px;border-radius:14px;
+  background:#222a2a;color:#fff;font-size:14px;line-height:1.5;transform:translateX(-50%);box-shadow:0 8px 24px rgba(0,0,0,.2);
+  animation:nmIn .22s cubic-bezier(.22,1,.36,1)}
+/* 새 회의록 추가하기 */
+.newpg h1{font-size:24px;font-weight:600;letter-spacing:-.3px}
+.newpg .sub{margin-top:8px;font-size:14px;color:var(--dim);line-height:1.6}
+.ndrop{margin-top:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:260px;
+  border-radius:24px;background:var(--panel,#fff);box-shadow:0 0 0 1px #eef0f4;cursor:pointer;text-align:center;padding:24px;
+  transition:background .18s,box-shadow .18s}
+.ndrop:hover,.ndrop.over{background:#f5f8fd;box-shadow:0 0 0 1.5px var(--blue)}
+.ndrop b{font-size:16px;font-weight:600}
+.ndrop span{font-size:13px;color:var(--dim)}
+.ndrop .plus{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#222a2a;margin-bottom:6px}
+.newpg .mapwrap{margin-top:20px;height:calc(var(--vh,100vh) - 220px);min-height:420px;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px #eef0f4}
+
+/* 공유 — 보낼 곳(보드 · 페이지 · 채널)을 고르고 보내면 그 앱이 열린다 */
+.shdim{position:fixed;inset:0;z-index:72;display:grid;place-items:center;background:rgba(20,26,26,.36);animation:dimIn .2s var(--ease)}
+.shdim[hidden]{display:none}
+.shbox{width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 64px);overflow-x:hidden;overflow-y:auto;padding:24px;border-radius:20px;background:#fff;
+  box-shadow:0 18px 40px rgba(40,39,51,.18);animation:pop .22s var(--ease)}
+.shbox .hd{display:flex;align-items:center;gap:10px}
+.shbox .hd img{width:28px;height:28px}
+.shbox h3{font-size:17px;font-weight:600;color:var(--ink)}
+.shbox .ds{margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--ink2);word-break:keep-all}
+.shbox .lb{margin-top:20px;font-size:12.5px;font-weight:600;color:var(--dim)}
+.shbox .opts{margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.shbox .opt{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--card2,#f5f6f8);cursor:pointer}
+.shbox .opt:has(input:checked){background:#e8f3ff;box-shadow:inset 0 0 0 1.5px #3182f6}
+.shbox .opt input{width:16px;height:16px;margin:0;accent-color:#3182f6}
+.shbox .opt b{flex:1;min-width:0;font-size:14px;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shbox .opt small{display:block;font-size:11.5px;font-weight:400;color:var(--dim2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shbox .opt .x{flex:none;width:24px;height:24px;border:0;border-radius:6px;background:none;color:var(--dim2);font-size:16px;cursor:pointer}
+.shbox .opt .x:hover{background:rgba(0,0,0,.06);color:var(--ink)}
+.shbox .empty2{padding:12px;border-radius:12px;background:var(--card2,#f5f6f8);font-size:13px;color:var(--dim)}
+.shbox .add{margin-top:8px;display:grid;gap:6px}
+.shbox .add input{height:40px;padding:0 12px;border:0;border-radius:10px;background:#f5f6f8;font-family:inherit;font-size:13.5px;color:var(--ink);outline:none}
+.shbox .add input:focus{box-shadow:inset 0 0 0 1.5px #3182f6;background:#fff}
+.shbox .add button,.shbox .more2{justify-self:start;height:34px;padding:0 12px;border:0;border-radius:10px;background:#f2f4f6;font-family:inherit;font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer}
+.shbox .more2{margin-top:8px;background:none;color:#3182f6;padding:0 4px}
+.shbox .msg{margin-top:12px;font-size:13px;color:var(--dim);line-height:1.5}
+.shbox .msg.err{color:var(--red)}
+.shbox .btns{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.shbox .btns button{height:40px;padding:0 16px;border:0;border-radius:12px;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;background:none;color:var(--dim)}
+.shbox .btns button:hover{background:var(--card)}
+.shbox .btns .pri{background:var(--dark);color:#fff;font-weight:600}
+.shbox .btns .pri:hover{background:#2c3636}
+.shbox .btns .pri:disabled{opacity:.45;cursor:default}
+
+/* 공유 패널 (클로바노트 공유 창 참고) — 위: 플로우 맵 링크, 아래: 외부 채널 */
+.shpanel{width:340px;min-width:0;padding:18px 18px 14px;border-radius:16px}
+.shpanel .sht b{font-size:15px;font-weight:600;color:var(--ink)}
+.shpanel .sht.sub b{font-size:13px;color:var(--ink2)}
+.shpanel .shd{margin-top:6px;padding:0;font-size:12.5px;color:var(--dim);line-height:1.5;word-break:keep-all}
+.shpanel .shlink{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:10px;background:#f5f7fb}
+.shpanel .shlink span{flex:1;min-width:0;font-size:12.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shpanel .shlink button{flex:none;width:auto;padding:0;border:0;background:none;font-family:inherit;font-size:13px;font-weight:600;color:#3182f6;cursor:pointer}
+.shpanel .shrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:13px;color:var(--ink2)}
+.shpanel .shrow>span{font-weight:600}
+.shpanel .shseg{display:flex;gap:2px;padding:2px;border-radius:8px;background:#f2f4f6}
+.shpanel .shseg button{width:auto;padding:5px 10px;border:0;border-radius:6px;background:none;font-family:inherit;font-size:12.5px;color:var(--dim);cursor:pointer}
+.shpanel .shseg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.shpanel .shck{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);cursor:pointer}
+.shpanel .shck input{width:15px;height:15px;margin:0;accent-color:#3182f6}
+.shpanel .shnote{margin-top:10px;padding:0;font-size:11.5px;color:var(--dim2);line-height:1.5}
+.shpanel hr{margin:14px 0 12px;border:0;border-top:1px solid #eef0f4}
+.shpanel .shch{display:grid;gap:2px;margin-top:6px}
+.shpanel .shch button{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px}
+.shpanel .shch img{width:24px;height:24px}
+.shpanel .shch span{display:flex;flex-direction:column;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.shpanel .shch small{font-size:11.5px;font-weight:400;color:var(--dim)}
+
+/* 팀 추가 */
+.tg .tgadd{width:36px;padding:0;justify-content:center;color:#4e5968}   /* + 는 칩 글자(13px)와 같은 크기 · 굵기 · 색 */
+.tmcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tmc{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 6px;border:0;border-radius:99px;background:#f2f4f6;
+  font-family:inherit;font-size:13px;color:#4e5968;cursor:pointer;transition:background .15s,color .15s}
+.tmc:hover{background:#e5e8eb}
+.tmc.on{background:#e8f3ff;color:#1b64da;font-weight:600;box-shadow:inset 0 0 0 1.5px #3182f6}
+.shbox .tmnew{margin-top:8px}
+
+/* 회의록 최신순 · 안건별 — 같은 위계의 탭. 알약 대신 밑줄 탭, 골라도 글자 폭 · 자리가 움직이지 않게
+   (굵게 바뀌는 글자 폭을 보이지 않는 굵은 사본으로 미리 잡아 둔다) */
+.ltabs{display:flex;gap:20px;margin-top:26px;border-bottom:1px solid #eef0f4}
+.ltabs button{display:inline-flex;flex-direction:column;align-items:center;padding:6px 2px 11px;border:0;background:none;
+  font-family:inherit;font-size:14px;font-weight:400;line-height:1.3;letter-spacing:-.2px;color:var(--dim2);cursor:pointer;margin-bottom:-1px}
+.ltabs button::after{content:attr(data-l);height:0;overflow:hidden;visibility:hidden;font-weight:600}
+.ltabs button:hover{color:var(--ink2)}
+.ltabs button.on{font-weight:600;color:var(--ink);box-shadow:inset 0 -1.5px 0 var(--ink)}
+.mtabs2 button[data-t]:not(.only-narrow){display:inline-flex;flex-direction:column;align-items:center}
+.mtabs2 .only-narrow{flex-direction:column;align-items:center}
+.mtabs2 button[data-t]::after{content:attr(data-t-l);height:0;overflow:hidden;visibility:hidden;font-weight:600}
+
+/* 본문 스크롤은 main 이 맡는다 — 목록 길이에 따라 스크롤바가 생겼다 없어지며 탭 · 제목이 8px 씩 밀렸다 */
+main{scrollbar-gutter:stable}
+
+/* 클릭 범위 — 보이는 크기는 그대로 두고, 투명한 범위로 최소 48×48px(머티리얼 터치 타깃)를 확보한다.
+   ::before 를 이미 쓰는 버튼(.new,.lrow,.cdot)은 뺀다. :where 라 다른 규칙의 position 을 덮지 않는다 */
+:where(button,a[href],[role=button],[role=tab]):where(:not(.new,.lrow,.cdot)){position:relative}
+:where(button,a[href],[role=button],[role=tab]):where(:not(.new,.lrow,.cdot))::before{content:"";position:absolute;left:50%;top:50%;
+  width:max(100%,48px);height:max(100%,48px);transform:translate(-50%,-50%)}
+
+/* 프로젝트 메뉴 — 맨 위 '새 프로젝트 추가' */
+.pmenu .pnew{display:flex;align-items:center;justify-content:flex-start;gap:8px;color:#3182f6;font-weight:600}
+.pmenu .pnew:hover{background:#f2f7ff}
+.pmenu hr{margin:4px 6px;border:0;border-top:1px solid #eef0f4}
+.shbox .invs{display:grid;gap:6px;margin-top:8px}
+.shbox .inv{display:grid;grid-template-columns:1fr 1.6fr 28px;gap:6px;align-items:center}
+.shbox .inv input{height:40px;min-width:0;padding:0 12px;border:0;border-radius:10px;background:#f5f6f8;font-family:inherit;font-size:13.5px;color:var(--ink);outline:none}
+.shbox .inv input:focus{box-shadow:inset 0 0 0 1.5px #3182f6;background:#fff}
+.shbox .inv .x{width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--dim2);font-size:16px;cursor:pointer}
+.shbox .inv .x:hover{background:rgba(0,0,0,.06);color:var(--ink)}
+
+/* 원문 ↔ 요약 · 플로우 맵 사이 — 끌어서 너비 조절 (두 번 누르면 처음 너비) */
+.msplit{position:absolute;top:0;bottom:0;left:var(--srcw,275px);z-index:6;width:12px;transform:translateX(-50%);cursor:col-resize;touch-action:none}
+.msplit::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:transparent;transition:background .15s}
+.msplit:hover::after,.msplit:focus-visible::after,body.splitting .msplit::after{background:#3182f6}
+.msplit:focus-visible{outline:none}
+body.splitting{cursor:col-resize;user-select:none}
+body.splitting iframe{pointer-events:none}        /* 끄는 동안 맵이 손을 가로채지 않게 */
+@media (max-width:899px){.msplit{display:none}}
+
+.shmenu.at{position:fixed;right:auto;z-index:80}
+.cmenu{position:fixed;z-index:80;width:140px;padding:6px;border-radius:12px;background:#fff;box-shadow:0 8px 28px rgba(25,31,40,.16),0 0 0 1px rgba(25,31,40,.05)}
+.cmenu button{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.cmenu button:hover{background:#f2f4f6}
+.cmenu svg{flex:none;color:#5b5e61}
 </style>
 </head>
 <body>
@@ -690,10 +1102,28 @@ body.meeting #view{display:flex;flex-direction:column;height:100%;overflow:hidde
       <button class="fold" id="lnbf" aria-label="메뉴 접기"><img src="assets/panel-icon.svg" alt=""></button></div>
     <nav class="nav" id="nav"></nav>
     <div class="slist" id="slist"></div>
-    <a class="new tap" href="map.html" title="전사 파일을 넣어 새 회의를 정리합니다"><span>새 회의 시작</span></a>
+    <button class="new tap" id="newb" type="button" aria-haspopup="menu" aria-expanded="false" title="새 회의"><span>새 회의 시작</span></button>
   </aside>
+  <div class="newdim" id="newdim" hidden></div>
+  <div class="shdim" id="shdim" hidden><div class="shbox" role="dialog" aria-modal="true" id="shbox"></div></div>
+  <div class="newmenu" id="newmenu" role="menu" hidden>
+    <button type="button" role="menuitem" data-a="rec">회의 기록 시작하기</button>
+    <button type="button" role="menuitem" data-a="add">새 회의록 추가하기</button>
+  </div>
+  <div class="recbar" id="recbar" role="region" aria-label="녹음 중">
+    <span class="lv" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="st" id="rectime">녹음 중 00:00</span>
+    <button type="button" class="tp" id="rectopic" title="지금 주제 보기"></button>
+    <span class="sep"></span>
+    <button type="button" id="rbcancel">취소</button>
+    <button type="button" class="end" id="rbend">종료</button>
+  </div>
+  <div class="mdim" id="mdim" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <h3 id="mtitle"></h3><p id="mdesc"></p><div id="mopts"></div>
+    <div class="btns"><button type="button" id="mno">아니요</button><button type="button" class="pri" id="myes"></button></div>
+  </div></div>
   <header class="topbar">
-    <div class="tacts"><button class="noti tap" aria-label="알림"></button><span class="me"></span></div>
+    <div class="tacts"><div class="tl" id="tl"></div><button class="tsearch" id="tsearch" type="button"></button><span class="me"></span></div>
   </header>
   <main><div class="wrap" id="view"></div></main>
 </div>
@@ -725,7 +1155,8 @@ const LOCALSRV = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 if (!LOCALSRV) document.documentElement.classList.add('ro');
 const KO = { issue: '쟁점', position: '주장', pro: '근거', con: '반론', concern: '우려', condition: '조건', open: '미결', decision: '확정', conditional: '조건부' };
 const TAGC = ['#c7d3e4', '#d5e3d0', '#f1e1b8', '#b8d4f1', '#e7d3e6', '#dcd6ef'];
-const AVC = ['#f18fd8', '#6fa8f5', '#7cc49a', '#e8b04b', '#9a8ce6', '#ef8a74', '#5cc3d9', '#a3a9b0'];
+const AVC = ['#f18fd8', '#6fa8f5', '#7cc49a', '#e8b04b', '#8fa6c9', '#ef8a74', '#5cc3d9', '#a3a9b0'];
+const AVFIX = { Yebin: '#ef86da' };   /* 원본 UI(피그마)의 Yebin 은 핑크 'Y' */
 const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
                 set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const I = {
@@ -786,8 +1217,16 @@ function applyAlias(text, R) {
 }
 /* 전사문에 나온 실제 이름·브랜드는 화면에 쓰지 않는다 — 불러올 때 바꿔 둔다 (data/people.json) */
 const alias = o => (D.alias ? JSON.parse(applyAlias(JSON.stringify(o), D.alias)) : o);
+/* '…할 것인가' 처럼 묻는 꼴로 끝나는 제목 · 쟁점에는 물음표를 붙인다 (원문 발언 · 전사문은 건드리지 않는다) */
+const QKEYS = new Set(['title', 'issue', 'headline', 'line', 'name', 'question', 'label']);
+function qfix(o, k) {
+  if (typeof o === 'string') return k && QKEYS.has(k) ? o.replace(/인가\s*$/, '인가?') : o;
+  if (Array.isArray(o)) { for (let i = 0; i < o.length; i++) o[i] = qfix(o[i], k); return o; }
+  if (o && typeof o === 'object') for (const x of Object.keys(o)) { if (x !== 'segments' && x !== 'quote') o[x] = qfix(o[x], x); }
+  return o;
+}
 async function getMap(m) {
-  if (!D.maps[m.id]) D.maps[m.id] = fetch(enc(m.map), NOCACHE).then(r => r.json()).then(alias);
+  if (!D.maps[m.id]) D.maps[m.id] = fetch(enc(m.map), NOCACHE).then(r => r.json()).then(alias).then(x => qfix(x));
   return D.maps[m.id];
 }
 async function getTrans(m) {
@@ -810,17 +1249,19 @@ function putCmts(id, key, cs) {
   store.set('mn.local.' + id, L);
 }
 
-async function boot() {
+async function boot() { await boot0(); addEventListener('hashchange', route); route(); }
+async function boot0() {
   try { D.alias = aliasRules(await (await fetch('data/people.json', NOCACHE)).json()); } catch {}
   try { D.index = (await (await fetch('data/index.json', NOCACHE)).json()).meetings || []; } catch {}
   try { D.projects = (await (await fetch('data/projects.json', NOCACHE)).json()).projects || []; } catch {}
   D.projects = D.projects.map(p => ({ ...p, meetings: p.meetings.map(meetingOf).filter(Boolean).map(m => m.id) }));
+  D.projects.forEach(p => qfix(p.agenda || []));        /* 안건 축의 쟁점 문장도 */
+  if (!LOCALSRV) D.projects.forEach(p => { const t = store.get('mn.teams.' + p.id); if (t && t.length) p.teams = [...(p.teams || []), ...t]; });
+  if (!LOCALSRV) D.projects.push(...(store.get('mn.projects') || []).filter(x => !D.projects.some(y => y.id === x.id)));
   const known = new Set(D.projects.flatMap(p => p.meetings));
   const rest = D.index.filter(m => !known.has(m.id)).map(m => m.id);
   if (rest.length) D.projects.push({ id: 'etc', name: '기타 회의', meetings: rest });
-  D.projects = D.projects.filter(p => p.meetings.length);
-  addEventListener('hashchange', route);
-  route();
+  D.projects = D.projects.filter(p => p.meetings.length || p.fresh);   /* 막 만든 프로젝트는 회의가 없어도 둔다 */
 }
 
 /* ================= 2. 길찾기 ================= */
@@ -839,6 +1280,7 @@ function route() {
   const [, kind, a, b, c] = decodeURIComponent(location.hash).split('/');
   let p, page;
   if (kind === 'm' && meetingOf(a)) { p = projOf(a); page = { kind: 'meeting', id: meetingOf(a).id, tab: b || 'sum' }; }
+  else if (kind === 'new') { p = D.projects.find(x => x.id === store.get('mn.project')) || D.projects[0]; page = { kind: 'new' }; }
   else {
     p = D.projects.find(x => x.id === a) || D.projects.find(x => x.id === store.get('mn.project')) || D.projects[0];
     page = { kind: b === 'list' ? 'list' : b === 'cal' ? 'cal' : b === 'agenda' ? 'agenda' : 'home',
@@ -851,22 +1293,170 @@ function route() {
   const full = page.kind === 'meeting' || page.kind === 'agenda';   /* 머리말 + 원문/판 한 화면 */
   document.body.classList.toggle('meeting', full);
   if (!full) document.body.classList.remove('mapview', 'tab-src');
-  side();
+  side(); spaceBar();
   if (same && page.kind === 'meeting') return meetingTab(page.tab);
   scrollTo(0, 0);
-  ({ home, list, cal: calendar, meeting: meetingPage, agenda: agendaPage })[page.kind](p, page);
+  ({ home, list, cal: calendar, meeting: meetingPage, agenda: agendaPage, new: newPage })[page.kind](p, page);
   if (page.kind === 'agenda') lnbAuto(true);                  /* 판이 넓게 서야 한다 — 맵 탭과 같게 */
   else if (page.kind !== 'meeting') { utNav(); lnbAuto(false); }   /* 회의는 탭이 정해진 뒤 meetingTab 에서 */
 }
 const go = h => { location.hash = h; };
 
+/* ＋ 새 회의 — 녹음 시작 · 회의록 추가 두 갈래를 버튼 옆에 띄운다 */
+const mnToast = (html, ms = 4200) => {
+  document.querySelectorAll('.mntoast').forEach(x => x.remove());
+  const t = document.createElement('div'); t.className = 'mntoast'; t.innerHTML = html; document.body.append(t);
+  setTimeout(() => t.remove(), ms);
+};
+/* 메뉴를 버튼 옆(자리가 없으면 아래/위)에 띄운다. rect 는 배율(zoom)이 곱해진 값이라 나눠 쓴다 */
+function placeMenu(m, b, side) {
+  const Z = parseFloat(getComputedStyle(document.body).zoom) || 1;
+  const r = b.getBoundingClientRect(), W = innerWidth / Z, H = innerHeight / Z, mw = m.offsetWidth, mh = m.offsetHeight;
+  const bx = r.left / Z, by = r.top / Z, bw = r.width / Z, bh = r.height / Z;
+  let x, y;
+  if (side && bx + bw + 12 + mw <= W - 12) { x = bx + bw + 12; y = Math.min(by + bh - mh, H - mh - 12); }
+  else { x = Math.min(Math.max(12, bx + bw - mw), W - mw - 12); y = by + bh + 8 > H - mh ? by - mh - 8 : by + bh + 8; }
+  m.style.left = Math.max(12, x) + 'px'; m.style.top = Math.max(12, y) + 'px';
+}
+function newMenu(open) {
+  const m = $('#newmenu'), b = $('#newb');
+  open = open ?? m.hidden;
+  m.hidden = !open; $('#newdim').hidden = !open; b.setAttribute('aria-expanded', open);
+  if (!open) return;
+  m.querySelector('[data-a=rec]').disabled = !!(LIVE.on || LIVE.want === 'rec');   /* 기록 중에는 새 기록을 시작할 수 없다 */
+  placeMenu(m, b, true);
+}
+/* 녹음 멈춤 — 취소(저장/삭제 고르기) · 종료 모두 한 번 더 묻는다 */
+function recAsk(kind) {
+  newMenu(false);
+  const cancel = kind === 'cancel';
+  $('#mtitle').textContent = cancel ? '녹음을 취소할까요?' : '녹음을 종료할까요?';
+  $('#mdesc').textContent = cancel ? '취소 시 회의록 저장 여부를 선택해 주세요.' : '녹음이 종료되면 기록한 내용으로 회의록과 플로우 맵을 만들어요.';
+  $('#mopts').innerHTML = cancel ? '<label><input type="radio" name="keep" value="stop" checked>회의록 저장</label><label><input type="radio" name="keep" value="cancel">회의록 삭제</label>' : '';
+  $('#myes').textContent = cancel ? '녹음 취소' : '녹음 종료';
+  $('#mno').textContent = cancel ? '아니요' : '취소';
+  $('#mdim').hidden = false; $('#myes').focus();
+  $('#myes').onclick = async () => {
+    const c = cancel ? $('#mopts input:checked').value : 'stop';
+    $('#mdim').hidden = true; utAct('rec', c);
+    await live('cmd', { c });                    /* 상단바 앱이 1초 안에 받아 처리한다 */
+    mnToast(c === 'stop' ? '녹음을 저장했어요 · 회의록과 플로우 맵을 만들고 있어요' : '녹음과 기록을 지웠어요', 4500);
+  };
+}
+$('#mno').onclick = () => { $('#mdim').hidden = true; };
+$('#mdim').onclick = e => { if (e.target.id === 'mdim') $('#mdim').hidden = true; };
+$('#rbcancel').onclick = () => recAsk('cancel');
+$('#rbend').onclick = () => recAsk('stop');
+$('#rectopic').onclick = () => { live('cmd', { c: 'show' }); };   /* 지금 주제를 누르면 상단바 팝오버가 열린다 */
+$('#newb').onclick = e => { e.stopPropagation(); newMenu(); };
+addEventListener('click', e => { if (!e.target.closest('#newmenu')) newMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { newMenu(false); $('#mdim').hidden = true; } });
+addEventListener('resize', () => newMenu(false));
+const live = (path, body) => fetch('/live/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+$('#newmenu').onclick = async e => {
+  const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+  e.stopPropagation(); newMenu(false); utAct('new', a);
+  if (a === 'add') return go('#/new');
+  /* 회의 기록 — 이 맥의 Iris 상단바 앱이 녹음 · 받아쓰기를 맡는다 */
+  const p = CUR.p || D.projects[0] || {}, mine = (p.teams || []).find(t => t.members.includes(p.me));
+  const names = mine ? mine.members : [...new Set((p.teams || []).flatMap(t => t.members))];
+  const people = names.map(name => ({ name, img: avatarOf(p, name) || '' }));
+  try {
+    const r = await live('start', { title: '', people, project: p.id === 'etc' ? '' : p.id });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || r.status);
+    LIVE = { ...LIVE, want: 'rec' }; paintLive();
+    mnToast('녹음을 시작해요 · 아래 녹음 바나 화면 맨 위 상단바의 Iris 아이콘에서 지금 주제를 볼 수 있어요', 6000);
+  } catch (err) {
+    mnToast(LOCALSRV ? '녹음을 시작하지 못했어요 · ' + esc(String(err.message || err)) : '회의 기록은 Iris 맥 앱이 설치된 컴퓨터에서 할 수 있어요', 6000);
+  }
+};
+/* 녹음 상태 — 2초마다. 상단바 팝오버를 닫아도 웹에서 녹음 중임을 알고 멈출 수 있다 */
+let LIVE = {};
+function paintLive() {
+  const on = !!(LIVE.on || LIVE.want === 'rec');
+  document.body.classList.toggle('rec', on);
+  if (!on) { $('#mdim').hidden = true; return; }
+  const s = LIVE.on && LIVE.t0 ? Math.max(0, Date.now() / 1000 - LIVE.t0 | 0) : 0;
+  $('#rectime').textContent = !LIVE.on ? '녹음 준비 중' : `녹음 중 ${String(s / 60 | 0).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  const tp = (LIVE.topics || []).slice(-1)[0];
+  $('#rectopic').textContent = LIVE.warn || (tp ? tp.title : '');
+}
+if (LOCALSRV) {
+  (async function pollLive() {
+    try { LIVE = await (await fetch('/live/state', { cache: 'no-store' })).json(); } catch { LIVE = {}; }
+    paintLive(); setTimeout(pollLive, 2000);
+  })();
+  setInterval(() => { if (LIVE.on) paintLive(); }, 1000);
+}
+
+/* #/new — 전사 파일을 넣어 새 회의록을 만든다. 만드는 과정은 플로우 맵(iframe)이 그대로 보여 준다 */
+function newPage(p) {
+  $('#view').innerHTML = `<section class="newpg">
+    <h1>새 회의록 추가하기</h1>
+    <p class="sub">전사 파일(.txt)을 넣으면 회의록과 플로우 맵을 만들어요. 녹음 파일(.m4a)을 함께 넣으면 재생 위치가 연결돼요.<br>
+      ‘이름 00:00’처럼 말한 사람과 시각이 붙은 전사문이어야 해요.</p>
+    <label class="ndrop" id="ndrop"><input type="file" multiple accept=".txt,.json,audio/*" hidden>
+      <i class="plus"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 3.5v11M3.5 9h11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i>
+      <b>파일을 끌어다 놓거나 눌러서 고르기</b><span>전사문 .txt · 음성 .m4a (선택)</span></label>
+    <div class="map mapwrap" hidden></div></section>`;
+  const dz = $('#ndrop'), fi = dz.querySelector('input');
+  const send = async files => {
+    const txt = files.find(f => /\.(txt|json)$/i.test(f.name));
+    if (!txt) return mnToast('전사 .txt 파일을 넣어 주세요');
+    if (/\.txt$/i.test(txt.name) && !/^\s*\S.{0,30}?\(?\d{1,2}:\d{2}(:\d{2})?\)?\s*$/m.test(await txt.text()))
+      return mnToast('말한 사람과 시각이 붙은 줄을 찾지 못했어요 · <b>이름 00:00</b> 형식의 전사문이 필요해요', 6000);
+    dz.hidden = true;
+    const box = $('.newpg .mapwrap'); box.hidden = false;
+    box.innerHTML = '<iframe src="map.html?embed=1&norail=1&new=1" title="플로우 맵 만드는 중"></iframe>';
+    box.firstChild.onload = () => box.firstChild.contentWindow.postMessage({ mn: 'files', files, project: p.id === 'etc' ? '' : p.id }, '*');
+  };
+  fi.onchange = () => send([...fi.files]);
+  dz.ondragover = e => { e.preventDefault(); dz.classList.add('over'); };
+  dz.ondragleave = () => dz.classList.remove('over');
+  dz.ondrop = e => { e.preventDefault(); dz.classList.remove('over'); send([...e.dataTransfer.files]); };
+}
+addEventListener('message', async e => {          /* 새 회의 정리가 끝났다 → 그 회의로 */
+  if ((e.data || {}).mn !== 'made' || CUR.kind !== 'new') return;
+  D.index = []; D.projects = [];
+  await boot0(); go(`#/m/${e.data.id}`);
+});
+
 /* 프로젝트 전환은 홈 제목에 달려 있다 (피그마 상단바에는 프로젝트가 없다) */
-function projMenu() {
-  const { p } = CUR, menu = $('#pmenu'), btn = $('#pbtn');
+function projMenu(bs = '#pbtn', ms = '#pmenu') {
+  const { p } = CUR, menu = $(ms), btn = $(bs);
   if (!menu || !btn) return;
-  menu.innerHTML = D.projects.map(x => `<button class="${x === p ? 'on' : ''}" data-p="${esc(x.id)}">${esc(x.name)}<i>회의 ${x.meetings.length}</i></button>`).join('');
-  menu.onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; menu.hidden = true; go('#/p/' + b.dataset.p); };
-  btn.onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden; };
+  menu.innerHTML = D.projects.map(x => `<button class="${x === p ? 'on' : ''}" data-p="${esc(x.id)}">${esc(x.name)}<i>회의 ${x.meetings.length}</i></button>`).join('')
+    + `<hr><button class="pnew" data-new><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>새 프로젝트 추가</button>`;
+  menu.onclick = e => {
+    if (e.target.closest('[data-new]')) { menu.hidden = true; return projectSheet(); }
+    const b = e.target.closest('[data-p]'); if (!b) return; menu.hidden = true; go('#/p/' + b.dataset.p); };
+  btn.onclick = e => { e.stopPropagation(); document.querySelectorAll('.pmenu').forEach(x => x !== menu && (x.hidden = true)); menu.hidden = !menu.hidden; };
+}
+/* 상단바 왼쪽 — 지금 프로젝트(누르면 전환)와 개인 · 팀 스페이스 전환.
+   UT 과제 1: 11명 중 9명이 프로젝트를 바꾸려고 먼저 왼쪽 메뉴를 눌렀고, 팀 탭까지 간 사람은 0명이었다.
+   그래서 화면 왼쪽 위, 어느 화면에서나 같은 자리에 둔다. 아이콘 둘 대신 글자로 된 분할 버튼(토스식) */
+function spaceBar() {
+  const { p } = CUR, tl = $('#tl'); if (!tl) return;
+  tl.innerHTML = `<div class="proj tproj"><button class="tap" id="tpbtn" aria-haspopup="menu"><svg class="pic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.95" y="3.75" width="14.1" height="16.4" rx="3.6" stroke="currentColor" stroke-width="1.5"/><path d="M8.9 9.6h6.2M8.9 14.4h6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>${esc(p.name)}</span>
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M6 8l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="pmenu" id="tpmenu" hidden></div></div>`;
+  projMenu('#tpbtn', '#tpmenu');
+}
+/* 개인 · 팀 — 홈 화면만의 보기 전환이라 본문 맨 위, 본문과 같은 선에 둔다 (클로바노트의 '내 노트 · 공유 노트'처럼) */
+function spaceSeg(p, mode) {
+  if (!p.me) return '';
+  const at = true;   /* 홈에서만 그린다 */
+  return `<div class="spacebar"><nav class="space" data-on="${mode === 'team' ? 'team' : 'my'}" aria-label="스페이스">
+      <span class="thumb"></span>
+      <a href="#/p/${esc(p.id)}" class="${mode !== 'team' ? 'on' : ''}" ${mode !== 'team' && at ? 'aria-current="page"' : ''}>개인</a>
+      <a href="#/p/${esc(p.id)}/team" class="${mode === 'team' ? 'on' : ''}" ${mode === 'team' && at ? 'aria-current="page"' : ''}>팀</a></nav></div>`;
+}
+function bindSpace() {
+  const sp = $('#view .space');
+  if (sp) sp.onclick = e => { const a = e.target.closest('a'); if (!a) return;
+    sp.dataset.on = a.getAttribute('href').endsWith('/team') ? 'team' : 'my';      /* 엄지를 먼저 옮긴다 — 화면이 바뀌기 전에 손이 닿은 걸 보여 준다 */
+    utAct(sp.dataset.on === 'team' ? 'space-team' : 'space-my', a.textContent); };
 }
 function side() {
   const { p } = CUR;
@@ -874,15 +1464,17 @@ function side() {
     ['cal', '캘린더', `#/p/${p.id}/cal`, I.cal]];
   const on = k => CUR.kind === k || (k === 'list' && (CUR.kind === 'meeting' || CUR.kind === 'agenda'));
   $('#nav').innerHTML = nav.map(([k, t, h, ic]) => `<a href="${esc(h)}" class="tap ${on(k) ? 'on' : ''}" title="${t}">${ic}<span>${t}</span></a>`).join('');
-  const noti = $('.topbar .noti'); if (noti) noti.innerHTML = I.bell;
   const me = $('.topbar .me'); if (me) me.innerHTML = av(p, p.me || '나', 28);
   $('#bnav').innerHTML = `<nav>${nav.map(([k, t, h, ic]) => `<a href="${esc(h)}" class="${on(k) ? 'on' : ''}">${ic}${t}</a>`).join('')}</nav>
     <button class="fab tap" id="fab" aria-label="물어보기">✦</button>`;
   $('#fab').onclick = e => openAsk(e.currentTarget);
+  const ts = $('#tsearch');
+  if (ts) { ts.innerHTML = `${I.search}<span>${CUR.kind === 'meeting' ? '이 회의에 대해 물어보기' : '회의 내용 찾기 · 물어보기'}</span><kbd>⌘K</kbd>`;
+    ts.onclick = e => openAsk(e.currentTarget); }
   $('#slist').innerHTML = `<h6>회의</h6>` + inProj(p).map(m =>
     `<a href="#/m/${esc(m.id)}" class="${CUR.id === m.id ? 'on' : ''}"><b>${esc(titleOf(m, p))}</b><time>${esc(fdate(m.date))}</time></a>`).join('');
 }
-addEventListener('click', e => { const m = $('#pmenu'); if (m && !e.target.closest('.proj')) m.hidden = true; });
+addEventListener('click', e => { if (!e.target.closest('.proj')) document.querySelectorAll('.pmenu').forEach(m => m.hidden = true); });
 
 /* ================= 3. 홈 — 다음 해야 할 일 · 미해결 안건 · 최근 회의 ================= */
 /* 나 · 팀 — 모바일 홈처럼 나뉜다. projects.json 의 me · teams 가 있을 때만 */
@@ -892,7 +1484,7 @@ const inic = n => (/\d$/.test(n) ? String(n).slice(-1) : [...String(n || '?')][0
 function av(p, name, size = 28) {
   const src = avatarOf(p, name);
   return src ? `<img class="avi" src="${esc(src)}" alt="${esc(name)}" style="width:${size}px;height:${size}px">`
-    : `<span class="avi" style="width:${size}px;height:${size}px;background:${AVC[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AVC.length]}">${esc(inic(name))}</span>`;
+    : `<span class="avi" style="width:${size}px;height:${size}px;background:${AVFIX[name] || AVC[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AVC.length]}">${esc(inic(name))}</span>`;
 }
 /* 할 일이 어느 팀 것인가 — 사람 이름, 파트 이름(ID·UX), 전원 */
 const teamsOf = (p, owner) => (p.teams || []).filter(t => owner === '전원' || owner === t.part || owner === t.name || t.members.includes(owner));
@@ -946,10 +1538,8 @@ const rank = d => dueDays(d) - (HURRY.test(d.text + ' ' + (d.ev || '')) ? 3 : 0)
 const byUrgent = (a, b) => rank(a) - rank(b) || secs(a.t) - secs(b.t);
 
 /* 홈·회의록이 같은 머리말을 쓴다 — 프로젝트 이름(누르면 전환) + 한 줄 요약 */
-const projHead = (p, sub, right) => `<div class="hh"><div><div class="proj hproj">
-    <button class="h1 tap" id="pbtn">${esc(p.name)}<svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 8l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="pmenu" id="pmenu" hidden></div></div>
-    <div class="sub">${sub}</div></div>${right || ''}</div>`;
+/* 본문 머리말은 그 화면의 이름이다. 프로젝트 이름과 전환은 상단바 한 곳에만 둔다 — 같은 장치가 두 군데 있으면 어느 쪽이 진짜인지 헷갈린다 */
+const pageHead = (title, sub) => `<div class="hh"><div><h1 class="h1">${esc(title)}</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div></div>`;
 
 async function home(p, page) {
   const ms = inProj(p), maps = await Promise.all(ms.map(getMap));
@@ -961,27 +1551,28 @@ async function home(p, page) {
     .filter(d => { const k = d.text + '|' + d.owner; if (seen.has(k)) return false; seen.add(k); return true; })
     .sort(byUrgent);                          /* 급한 것부터 왼쪽으로 */
   const all = ms.flatMap((m, i) => maps[i].sections.filter(s => s.resolution).map(s => ({ s, m })));
-  const opens = all.filter(x => x.s.resolution.kind !== 'decision');   /* 확정된 것은 빼고 — 아직 답이 없는 것만 */
+  const opens = all.filter(x => x.s.resolution.kind === 'open');   /* 미결만 — 확정도 조건부도 답은 났다 */
   const v = $('#view');
-  const toggle = p.me ? `<div class="mt">
-      <a href="#/p/${esc(p.id)}" class="${mode === 'my' ? 'on' : ''}" aria-label="나"><img src="assets/me-${mode === 'my' ? 'on' : 'off'}.svg" alt=""></a>
-      <a href="#/p/${esc(p.id)}/team" class="${mode === 'team' ? 'on' : ''}" aria-label="팀"><img src="assets/team-${mode === 'team' ? 'on' : 'off'}.svg" alt=""></a></div>` : '';
+  if (p.me) store.set('mn.mode.' + p.id, mode);
   const title = { my: '나의 할 일', team: '할 일', all: '다음 해야 할 일' }[mode];
   v.innerHTML = `
-    ${projHead(p, `<span>회의 ${ms.length}개</span><span>최근 ${esc(fdate(ms[0].date))}</span>${p.me ? `<span class="meis">${mode === 'my' ? `${av(p, p.me, 18)}${esc(p.me)} (나)` : `<span class="stk">${p.teams.flatMap(t => t.members).map(n => av(p, n, 18)).join('')}</span>팀 전체`}</span>` : ''}`, toggle)}
-    <section class="sec"><header><h2>${title}<b id="tn"></b></h2></header>
+    ${spaceSeg(p, mode)}
+    <section class="sec first"><header><h2>${title}<b id="tn"></b></h2></header>
       <div class="pills tg" id="ow"></div><div class="todos" id="todos"></div></section>
     ${mode === 'team' ? `<section class="sec"><header><h2>진행 상황</h2></header>
-      <div class="prog">${progress(p, ms, maps).map(x => `<span class="pch">${av(p, x.who, 28)}${esc(x.what)}</span>`).join('')}</div></section>` : ''}
+      <div class="prog">${progress(p, ms, maps).map(x => `<span class="pch"><span class="pav">${av(p, x.who, 28)}<i></i></span><span class="pw"><em>${esc(x.who)}</em>${esc(x.what)}</span></span>`).join('')}</div></section>` : ''}
     ${mode === 'my' ? '' : `<section class="sec"><header><h2>미해결 안건<b>${opens.length}</b></h2></header>
       <div class="opens" id="opens">${openList(opens)}</div></section>`}
     ${mode === 'team' ? '' : `<section class="sec"><header><h2>최근 회의</h2><a class="back" style="margin:0" href="#/p/${esc(p.id)}/list">전체 보기</a></header>
-      <div class="rows">${ms.slice(0, 3).map((m, i) => meetRow(m, maps[i], i === 0)).join('')}</div></section>`}`;
+      <div class="rows">${ms.slice(0, 3).map((m, i) => meetRow(m, maps[i], i === 0, false)).join('')}</div></section>`}`;
 
   /* 할 일 묶음 — 나: 내 것만 / 팀: 팀 칩으로 고른다 / 설정 없는 프로젝트: 담당자 칩 */
   let groups;
-  if (mode === 'my') groups = [{ key: 'me', list: todos.filter(d => isMine(p, d)) }];
+  /* 내가 직접 적은 할 일 — 이 브라우저에만 둔다(프로젝트마다). 회의에서 나온 것보다 앞에 */
+  const MYK = 'mn.mytodo.' + p.id, mine = () => (store.get(MYK) || []).map(d => ({ ...d, own: true }));
+  if (mode === 'my') groups = [{ key: 'me', list: [...mine(), ...todos.filter(d => isMine(p, d))] }];
   else if (mode === 'team') {
+    const mine = (p.teams || []).find(t => t.members.includes(p.me));
     groups = p.teams.map(t => ({ key: t.name, chip: `<span class="stk">${t.members.map(n => av(p, n)).join('')}</span>${esc(t.name)}`, list: todos.filter(d => teamsOf(p, d.owner).includes(t)) }));
     const rest = todos.filter(d => !teamsOf(p, d.owner).length);
     if (rest.length) groups.push({ key: 'rest', chip: '담당 미정', list: rest });
@@ -989,24 +1580,50 @@ async function home(p, page) {
     const owners = [...new Set(todos.map(d => d.owner).filter(Boolean))];
     groups = [{ key: '', chip: '전체', list: todos }, ...owners.map(o => ({ key: o, chip: esc(o), list: todos.filter(d => d.owner === o) }))];
   }
-  projMenu();
   const myTeam = (p.teams || []).find(t => t.members.includes(p.me));
+  if (mode === 'team' && myTeam) { const g = groups.find(x => x.key === myTeam.name); if (g) g.list = [...mine(), ...g.list]; }
   let cur = store.get('mn.group.' + p.id + mode);
   if (!groups.some(g => g.key === cur)) cur = mode === 'team' && myTeam ? myTeam.name : groups[0].key;
   const draw = () => {
     const g = groups.find(x => x.key === cur), list = g.list;
     $('#tn').textContent = list.length;
-    $('#ow').innerHTML = groups.length > 1 ? groups.map(x => `<button class="${x.key === cur ? 'on' : ''}" data-w="${esc(x.key)}">${x.chip}</button>`).join('') : '';
-    $('#todos').innerHTML = list.map((d, k) => todoCard(d, k)).join('') || '<div class="empty">정리된 할 일이 없어요</div>';
+    $('#ow').innerHTML = (groups.length > 1 ? groups.map(x => `<button class="${x.key === cur ? 'on' : ''}" data-w="${esc(x.key)}">${x.chip}</button>`).join('') : '')
+      + (mode === 'team' ? '<button class="tgadd" type="button" data-addteam aria-label="팀 추가" title="팀 추가"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1v9M1 5.5h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>' : '');
+    $('#todos').innerHTML = list.map((d, k) => todoCard(d, k, k - list.filter(x => x.own).length)).join('') || '<div class="empty">정리된 할 일이 없어요</div>';
+    $('#todos').scrollLeft = 0;              /* 줄 맨 앞(+ 버튼)부터 보이게 */
     $('#todos').onclick = e => {
       if (e.target.closest('.tool')) return;                 /* 로고는 도구를 연다 */
+      const done = e.target.closest('[data-done]');
+      if (done) { store.set(MYK, (store.get(MYK) || []).filter(x => x.id !== done.dataset.done)); return redraw(); }
       const c = e.target.closest('[data-k]'); if (!c) return;
-      const d = list[+c.dataset.k]; openEvidence(d.m.id, d.ev, d.who, d.t);   /* 이 할 일이 나온 자리로 */
+      const d = list[+c.dataset.k]; if (d.own) return;
+      openEvidence(d.m.id, d.ev, d.who, d.t);   /* 이 할 일이 나온 자리로 */
     };
   };
-  $('#ow').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; cur = b.dataset.w; store.set('mn.group.' + p.id + mode, cur); draw();
+  /* 직접 적은 할 일이 들어가는 묶음 — 나의 홈은 하나뿐, 팀 홈은 우리 팀 */
+  const ownG = () => mode === 'my' ? groups[0] : groups.find(g => myTeam && g.key === myTeam.name);
+  const redraw = () => { const g = ownG(); if (g) g.list = [...mine(), ...g.list.filter(d => !d.own)]; draw(); };
+  /* 추가 카드가 그 자리에서 입력 카드로 바뀐다 — 할 일 한 줄 + 기한(선택) */
+  const addTodo = () => {
+    if ($('#todos .tedit')) return $('#todos .tedit textarea').focus();
+    if (mode === 'team' && myTeam && cur !== myTeam.name) { cur = myTeam.name; draw(); }   /* 팀 홈에서는 우리 팀 묶음에 */
+    const f = document.createElement('form'); f.className = 'todo tedit g0';
+    f.innerHTML = `<input class="tdue" name="due" maxlength="16" placeholder="기한 (선택)" autocomplete="off">
+      <textarea name="text" maxlength="80" rows="4" placeholder="할 일을 적어 주세요" required></textarea>
+      <div class="tbtn"><button type="button" class="cancel">취소</button><button type="submit">추가</button></div>`;
+    $('#todos .empty')?.remove(); $('#tadd') ? $('#tadd').after(f) : $('#todos').prepend(f); f.text.focus(); f.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const close = () => draw();
+    f.onsubmit = e => { e.preventDefault(); const text = f.text.value.trim(); if (!text) return f.text.focus();
+      store.set(MYK, [{ id: 'my' + Date.now(), text, due: f.due.value.trim(), at: Date.now() }, ...(store.get(MYK) || [])]);
+      utAct('mytodo', text); redraw(); };
+    f.querySelector('.cancel').onclick = close;
+    f.onkeydown = e => { if (e.key === 'Escape') close();
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.target.name === 'text') { e.preventDefault(); f.requestSubmit(); } };
+    f.onclick = e => e.stopPropagation();
+  };
+  $('#ow').onclick = e => { if (e.target.closest('[data-addteam]')) return teamSheet(p); const b = e.target.closest('[data-w]'); if (!b) return; cur = b.dataset.w; store.set('mn.group.' + p.id + mode, cur); draw();
     utAct(cur === 'Team UX' ? 'team-ux' : 'group', cur + ' 할 일'); };
-  draw();
+  draw(); bindSpace();
   /* 모바일처럼 — 나의 홈에서는 안건을 누르면 그 회의로, 팀 홈에서는 의견을 남긴다 */
   function bindOpens() {
     v.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
@@ -1018,15 +1635,24 @@ async function home(p, page) {
   /* 묶음마다 '더 보기' — 누르면 그 묶음만 끝까지 편다 */
   const oc = $('#opens');
   if (oc) oc.addEventListener('click', e => { const b = e.target.closest('[data-more]'); if (!b) return;
-    b.previousElementSibling.classList.remove('fold'); b.remove(); });
+    const l = b.previousElementSibling, open = l.classList.toggle('fold') === false;   /* 펴고 · 접고 */
+    b.textContent = open ? '접기' : `${b.dataset.more}개 더 보기`;
+    if (!open) l.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
 }
 /* 좌상단 마감 기한 · 우상단 업무 도구 · 좌하단은 이 할 일이 나온 자리(눌러서 원문으로) */
-const todoCard = (d, k) => { const t = toolOf(d);
-  return `<div class="todo tap g${k % 6}" data-k="${k}">
+/* 할 일 카드 색 — 하늘 · 회청 · 노랑 세 가지를 차례로 */
+const TODOC = ['g0', 'g4', 'g1'];
+const todoCard = (d, k, g = k) => { const t = toolOf(d);
+  if (d.own) return `<div class="todo selfadd g4" data-k="${k}">
+  <div><div class="top"><span class="due">${esc(d.due || '기한 없음')}</span>
+    ${t ? `<a class="tool" href="${t.url}" target="_blank" rel="noopener" title="${esc(t.name)} 열기">${t.logo}</a>` : ''}</div>
+  <h3>${esc(d.text)}</h3></div>
+  <div class="bt"><span>직접 추가</span><button type="button" class="tdone" data-done="${esc(d.id)}" title="완료하면 목록에서 빠져요">완료</button></div></div>`;
+  return `<div class="todo tap ${TODOC[g % TODOC.length]}" data-k="${k}">
   <div><div class="top"><span class="due">${esc(d.due || '다음 회의까지')}</span>
     ${t ? `<a class="tool" href="${t.url}" target="_blank" rel="noopener" title="${esc(t.name)} 열기">${t.logo}</a>` : ''}</div>
   <h3>${esc(d.text)}</h3></div>
-  <button class="bt" data-src="${k}" title="이 말이 나온 자리로"><span>${esc(titleOf(d.m))}</span><i>· ${esc(d.t)}</i>${I.arrow}</button></div>`; };
+  <button class="bt" data-src="${k}" title="이 말이 나온 자리로"><span>${esc(titleOf(d.m))}</span>${I.arrow}</button></div>`; };
 /* 미해결 안건 — 아직 답이 없는 것(미결)을 먼저, 조건이 붙은 것(조건부)을 뒤에.
    한 줄에 하나씩, 오른쪽에 어느 회의에서 나온 말인지 적는다. 묶음마다 다섯 줄까지 펴 둔다 */
 const OPEN_SHOW = 5;
@@ -1035,21 +1661,27 @@ const mdy = d => { const [, m, dd] = String(d || '').split('.').map(Number);
 function openRow(x, k) {
   const n = cmts(x.m.id, x.s.no + '-res').length;
   return `<button class="lrow tap" data-o="${k}" title="${esc(x.s.resolution.title)}">
-    <span class="dot ${x.s.resolution.kind}"></span><b>${esc(x.s.resolution.title)}</b>
+    <span class="chk ${x.s.resolution.kind}" aria-hidden="true"></span><b>${esc(x.s.resolution.title)}</b>
     ${n ? `<span class="cm">${I.cmt}${n}</span>` : ''}
     <span class="mt">${esc(titleOf(x.m))}<i>${esc(mdy(x.m.date))}</i></span>${I.chev}</button>`;
 }
-const openList = opens => ['open', 'conditional'].map(kind => {
+const openList = opens => ['open'].map(kind => {
   const g = opens.map((x, k) => ({ ...x, k })).filter(x => x.s.resolution.kind === kind);
   if (!g.length) return '';
   const over = g.length - OPEN_SHOW;
-  return `<div class="grp"><h4><span class="dot ${kind}"></span>${KO[kind]}<i>${g.length}</i></h4>
+  return `<div class="grp">
     <div class="lst${over > 0 ? ' fold' : ''}">${g.map(x => openRow(x, x.k)).join('')}</div>
-    ${over > 0 ? `<button class="more tap" data-more>${over}개 더 보기</button>` : ''}</div>`;
+    ${over > 0 ? `<button class="more tap" data-more="${over}">${over}개 더 보기</button>` : ''}</div>`;
 }).join('') || '<div class="empty">모두 결론이 났어요</div>';
-const meetRow = (m, map, isNew) => `<a class="row tap" href="#/m/${esc(m.id)}"><div class="tx">
-  <div class="meta">${esc(fdate(m.date))}<i>•</i>${esc(dur(m.duration))}${(map && map.brief && map.brief.kind || []).map(k => `<i>· ${esc(k)}</i>`).join('')}</div>
-  <h3>${esc(titleOf(m))}</h3>${map && map.brief && map.brief.line ? `<p>${esc(map.brief.line)}</p>` : ''}</div>${isNew ? '<span class="nw">new</span>' : ''}</a>`;
+/* 회의 한 줄 (토스식 리스트) — 왼쪽 날짜 타일 · 제목 · 한 줄 요약 · 흐린 메타 · 오른쪽 꺾쇠.
+   바탕을 깔지 않는다 — 회색 상자를 줄줄이 깔면 전부 눌린 것처럼 보였다. 손이 올라갔을 때만 옅게 */
+const meetRow = (m, map, isNew, brief = true) => { const [yy, mo, dd] = dparts(m.date);
+  return `<a class="row mrow tap" href="#/m/${esc(m.id)}">
+  <span class="dtile"><i>${mo ? mo + '월' : ''}</i><b>${dd || '–'}</b></span>
+  <div class="tx"><h3>${esc(titleOf(m))}${isNew ? '<em class="nw">NEW</em>' : ''}</h3>
+    ${brief && map && map.brief && map.brief.line ? `<p>${esc(map.brief.line)}</p>` : ''}
+    <div class="meta"><span>${mo ? `${yy}.${String(mo).padStart(2, '0')}.${String(dd).padStart(2, '0')}` : ''}</span><span>${esc(dur(m.duration))}</span>${(map && map.brief && map.brief.kind || []).map(k => `<span>${esc(k)}</span>`).join('')}</div></div>
+  ${I.chev}</a>`; };
 
 /* ================= 3-2. 캘린더 — 회의 일정과 마감 기한 ================= */
 /* 할 일의 마감은 "수요일 저녁" · "6월 20일" 처럼 말한 그대로 적혀 있다.
@@ -1173,21 +1805,21 @@ async function list(p) {
   const draw = () => {
     let body;
     CUR.by = by;
-    if (by === 'new') body = `<div class="rows">${ms.map((m, i) => meetRow(m, maps[i], i === 0)).join('')}</div>`;
+    if (!ms.length) body = '<div class="empty">아직 회의록이 없어요 · 왼쪽 아래 ＋ 에서 회의를 기록하거나 회의록을 추가해 보세요</div>';
+    else if (by === 'new') body = `<div class="rows">${ms.map((m, i) => meetRow(m, maps[i], i === 0)).join('')}</div>`;
     else {
       const ts = tracksOf(p, ms, maps);
       body = ['open', 'conditional', 'decision'].map(k => {
         const g = ts.filter(t => t.state === k);
-        return g.length ? `<div class="grp"><h4><span class="st ${k}">${KO[k]}</span><i>${g.length}</i></h4><div class="grid2">${g.map(t =>
-          `<a class="row tap" href="#/p/${esc(p.id)}/agenda/${esc(t.id)}"><div class="tx">
-            <div class="meta">${esc(t.name)}<i>· ${t.span.map(m => esc(titleOf(m, p))).join(' → ')}</i><i>· 논의 ${t.secs.length}개</i></div>
-            <h3>${esc(t.issue)}</h3><p>${esc(t.tail)}</p></div></a>`).join('')}</div></div>` : '';
+        /* 최신순과 같은 줄 — 왼쪽 칸에 논의 수, 제목(쟁점) 한 줄, 다룬 회의 한 줄. 묶음 이름·꼬리말은 뺐다 */
+        return g.length ? `<div class="grp"><h4><span class="st ${k}">${KO[k]}</span><i>${g.length}</i></h4><div class="rows">${g.map(t =>
+          `<a class="row arow tap" href="#/p/${esc(p.id)}/agenda/${esc(t.id)}"><span class="dtile"><i>논의</i><b>${t.secs.length}</b></span><div class="tx">
+            <h3>${esc(t.issue)}</h3><div class="meta">${t.span.map(m => `<span>${esc(titleOf(m, p))}</span>`).join('')}</div></div>${I.chev}</a>`).join('')}</div></div>` : '';
       }).join('') || '<div class="empty">아직 안건이 없어요</div>';
     }
-    v.innerHTML = `${projHead(p, `<span>회의 ${ms.length}개</span><span>최근 ${esc(fdate(ms[0].date))}</span>`)}
-      <div class="pills" style="margin-top:26px" id="by"><button class="${by === 'new' ? 'on' : ''}" data-b="new">최신순</button><button class="${by === 'agenda' ? 'on' : ''}" data-b="agenda">안건별</button></div>
+    v.innerHTML = `${pageHead('회의록', `<span>회의 ${ms.length}개</span>${ms.length ? `<span>최근 ${esc(fdate(ms[0].date))}</span>` : ''}`)}
+      <div class="ltabs" id="by" role="tablist"><button role="tab" class="${by === 'new' ? 'on' : ''}" data-b="new" data-l="최신순">최신순</button><button role="tab" class="${by === 'agenda' ? 'on' : ''}" data-b="agenda" data-l="안건별">안건별</button></div>
       <div style="margin-top:16px">${body}</div>`;
-    projMenu();
     $('#by').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return; by = b.dataset.b; store.set('mn.by', by); draw(); utNav(); };
   };
   draw();
@@ -1324,6 +1956,25 @@ async function agendaEv(d) {
   gotoEv(d, 60);
 }
 
+
+/* 원문 칸 너비 조절 — 회의 · 안건 화면의 두 칸 사이 손잡이. 너비는 이 브라우저에 기억한다 */
+const SPLIT = { min: 220, right: 420, def: 275 };
+function setupSplit() {
+  const mc = $('.mcontent'); if (!mc || mc.querySelector('.msplit')) return;
+  const w0 = store.get('mn.srcw'); if (w0) mc.style.setProperty('--srcw', w0 + 'px');
+  const h = document.createElement('div'); h.className = 'msplit'; h.setAttribute('role', 'separator'); h.setAttribute('aria-orientation', 'vertical');
+  h.setAttribute('aria-label', '원문 칸 너비 조절'); h.tabIndex = 0; mc.append(h);
+  const Z = () => parseFloat(getComputedStyle(document.body).zoom) || 1;
+  const set = w => { const r = mc.getBoundingClientRect(), W = r.width / Z();
+    w = Math.round(Math.max(SPLIT.min, Math.min(W - SPLIT.right, w))); mc.style.setProperty('--srcw', w + 'px'); store.set('mn.srcw', w); };
+  h.onpointerdown = e => { e.preventDefault(); h.setPointerCapture(e.pointerId); document.body.classList.add('splitting'); };
+  h.onpointermove = e => { if (!h.hasPointerCapture(e.pointerId)) return; set((e.clientX - mc.getBoundingClientRect().left) / Z()); };
+  h.onpointerup = h.onpointercancel = e => { if (h.hasPointerCapture(e.pointerId)) h.releasePointerCapture(e.pointerId); document.body.classList.remove('splitting'); };
+  h.ondblclick = () => { mc.style.removeProperty('--srcw'); store.set('mn.srcw', null); };
+  h.onkeydown = e => { const cur = parseFloat(getComputedStyle(mc).getPropertyValue('--srcw')) || SPLIT.def;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); set(cur - 24); } if (e.key === 'ArrowRight') { e.preventDefault(); set(cur + 24); } };
+}
+new MutationObserver(setupSplit).observe(document.querySelector('#view') || document.body, { childList: true, subtree: true });
 /* ================= 5. 회의 페이지 — 요약 · 원문 · 플로우 맵 ================= */
 let M = null;   /* 지금 열린 회의 {m, map, segs} */
 let SRCOPEN = true;                   /* 플로우 맵에서 왼쪽 원문을 펼쳐 두었는가 — 요약 탭처럼 펴 둔 채로 시작한다 */
@@ -1349,15 +2000,15 @@ async function meetingPage(p, page) {
           <span>${dh ? dh + '시간 ' : ''}${dm}분</span>
           <span>참석자 ${who.map(esc).join(', ')}</span></div>
       </div>
-      <div class="mt-act"><button class="tap" title="내려받기">${I.dl}</button>
+      <div class="mt-act">
         <button class="tap" id="mfind" title="발언 검색">${I.search20}</button>
-        <button class="tap" id="mshare" title="공유">${I.share}</button><button class="tap" title="더 보기">${I.more}</button></div>
+        <button class="tap" id="mshare" title="공유">${I.share}</button></div>
     </div>
     <div class="mcontent">
       ${transHTML(segs)}
       <section class="pane">
-        <div class="mtabs2" id="mtabs"><button data-t="sum">요약</button><button data-t="map">플로우 맵</button>
-          <button data-t="src" class="only-narrow">원문</button></div>
+        <div class="mtabs2" id="mtabs"><button data-t="sum" data-t-l="요약">요약</button><button data-t="map" data-t-l="플로우 맵">플로우 맵</button>
+          <button data-t="src" data-t-l="원문" class="only-narrow">원문</button></div>
         <div id="mbody"></div>
       </section>
     </div>`;
@@ -1370,6 +2021,7 @@ async function meetingPage(p, page) {
   };
   bindTrans();
   audio(map);
+  clashDots(clashesOf(map));
   meetingTab(page.tab);
 }
 function meetingTab(tab) {
@@ -1380,6 +2032,10 @@ function meetingTab(tab) {
   document.querySelectorAll('#mtabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
   const body = $('#mbody');
   /* 원문은 늘 왼쪽에 둔다. 오른쪽에 요약이나 플로우 맵. 좁은 화면에서는 원문이 따로 한 탭 */
+  if (tab === 'map' && CLASHGO) setTimeout(() => {        /* 재생바의 대립 점에서 왔다 */
+    const f = $('.map iframe'), c = CLASHGO; CLASHGO = null;
+    if (f) f.addEventListener('load', () => setTimeout(() => f.contentWindow.postMessage({ mn: 'clashgo', n: c.n, no: c.no }, '*'), 400), { once: true });
+  }, 0);
   if (tab === 'map' && PEEK) setTimeout(() => {          /* 요약에서 '들여다 보기'로 왔다 */
     const f = $('.map iframe');
     if (f) f.addEventListener('load', () => setTimeout(() => f.contentWindow.postMessage({ mn: 'peek', no: PEEK }, '*'), 400), { once: true });
@@ -1394,6 +2050,21 @@ function meetingTab(tab) {
   if (PENDING) { const x = PENDING; PENDING = null; gotoEv(x, 220); }
 }
 
+/* 한 줄 브리핑은 '-요'체로 — 정리 데이터는 '~였다 · ~자리'로 끝나 딱딱하게 읽혔다. 데이터는 두고 보여 줄 때만 바꾼다 */
+/* 쉼표로 나뉘는 마디를 한 덩어리로 — 줄이 넘어갈 때 '제어 / 방식'처럼 마디 가운데가 아니라 쉼표 뒤에서 넘어가게 한다.
+   마디 하나가 한 줄보다 길면 그 안에서는 낱말 단위로 넘어간다 */
+const phr = t => String(t).split(/(?<=,)\s+/).map(x => `<span class="ph">${esc(x)}</span>`).join(' ');
+function yo(t) {
+  return String(t || '').split(/(?<=[.!?])\s+/).map(x => {
+    const s = x.trim(); if (!s) return s;
+    const body = s.replace(/[.!?]$/, ''), end = s.slice(body.length) || '.';
+    const r = [[/했다$/, '했어요'], [/([았었였])다$/, '$1어요'], [/한다$/, '해요'], [/된다$/, '돼요'], [/있다$/, '있어요'], [/없다$/, '없어요'],
+      [/이다$/, '이에요'], [/(.)다$/, '$1다']].find(([re]) => re.test(body));
+    if (r) return body.replace(r[0], r[1]) + end;
+    const last = body.slice(-1);                                  /* '~자리'처럼 명사로 끝나면 */
+    return /[가-힣]/.test(last) ? body + (hasJong(last) ? '이었어요' : '였어요') + end : s;
+  }).join(' ');
+}
 function summaryHTML(map) {
   const b = map.brief || {}, todos = map.todos || [];
   /* 논의를 상위 카테고리로 묶는다 — 카테고리가 없으면 논의 하나씩 */
@@ -1406,14 +2077,14 @@ function summaryHTML(map) {
   return `<div class="sheet">
     <div class="brief"><h5>한 줄 브리핑</h5>
       ${(b.kind || []).length ? `<div class="kinds">${b.kind.map(k => `<span class="kd">${esc(k)}</span>`).join('')}</div>` : ''}
-      <p class="line">${esc(b.line || map.headline || '')}</p>
-      ${(b.story || []).length ? `<div class="story">${b.story.map(x => `<p>${esc(x)}</p>`).join('')}</div>` : ''}</div>
+      <p class="line">${phr(String(b.line || map.headline || '').replace(/[.。]\s*$/, ''))}</p>
+      ${(b.story || []).length ? `<div class="story">${b.story.map(x => `<p>${phr(yo(x))}</p>`).join('')}</div>` : ''}</div>
     <hr>
     <h5>논의 쟁점<em>${groups.length}</em></h5>
     <div class="groups">${groups.map((g, gi) => `<section class="gp" style="--c:${TAGC[gi % TAGC.length]}">
       <h6><i>${String(gi + 1).padStart(2, '0')}</i>${esc(g.key)}<b>논의 ${g.list.length}</b></h6>
       ${g.list.map(sec => issueHTML(sec)).join('')}</section>`).join('')}</div>
-    ${todos.length ? `<hr><h5>다음 해야 할 일</h5><div class="tlist">${todos.map((d, k) => `<button data-td="${k}"><span>${esc(d.text)}</span>
+    ${todos.length ? `<hr><h5 class="h5row">다음 해야 할 일${CUR.p && CUR.p.me ? `<a class="h5go tap" href="#/p/${esc(CUR.p.id)}/team">팀 전체 할 일 보기${I.chev}</a>` : ''}</h5><div class="tlist">${todos.map((d, k) => `<button data-td="${k}"><span>${esc(d.text)}</span>
       <em class="own ${d.owner ? '' : 'none'}">${esc(d.owner || '담당 미정')}</em><time>${esc(d.t)}</time></button>`).join('')}</div>` : ''}
     ${(map.carry || []).length ? `<hr><h5>다음 회의로 넘어가는 것</h5><div class="carry">${map.carry.map(c => `<div><i>${esc(c.part)}</i><span>${esc(c.label)}</span></div>`).join('')}</div>` : ''}
   </div>`;
@@ -1454,7 +2125,7 @@ function bindSummary(map) {
 
 /* ---------- 원문 ---------- */
 function transHTML(segs) {
-  const avatar = {}; [...new Set(segs.map(s => s.s))].forEach((p, i) => avatar[p] = AVC[i % AVC.length]);
+  const avatar = {}; [...new Set(segs.map(s => s.s))].forEach((p, i) => avatar[p] = AVFIX[p] || AVC[i % AVC.length]);
   const pic = n => avatarOf(CUR.p, n);
   return `<section class="tr"><div class="trh"><h5>원문</h5>
       <label class="srch">${I.search}<input id="q" placeholder="발언 검색" autocomplete="off"><i id="qn"></i></label></div>
@@ -1473,6 +2144,53 @@ function transHTML(segs) {
           <button id="pset" aria-label="설정">${I.gear}</button></div>
       </div>
     </div></section>`;
+}
+/* 대립(맵의 파란 불꽃) — 같은 쟁점 바로 아래 나란히 선 주장 둘을 다른 사람이 말한 곳.
+   맵과 같은 규칙으로 고르고, 맵이 열려 있으면 맵이 보내 준 목록으로 덮어쓴다 */
+function clashesOf(map) {
+  const out = [];
+  (map.sections || []).forEach(sec => {
+    const iss = sec.nodes.find(n => n.kind === 'issue'); if (!iss) return;
+    const told = new Set((sec.conflicts || []).map(c => c.slice(0, 2).sort().join('|')));
+    const ps = sec.nodes.filter(n => n.kind === 'position' && n.parent === iss.id).sort((a, b) => secs(a.t) - secs(b.t));
+    ps.forEach((a, i) => { const b = ps[i + 1]; if (!b) return;
+      if (told.has([a.id, b.id].sort().join('|'))) out.push({ a: secs(a.t), b: secs(b.t), who: a.who + ' ↔ ' + b.who, no: sec.no }); });
+  });
+  return out.sort((x, y) => Math.min(x.a, x.b) - Math.min(y.a, y.b)).map((c, i) => ({ ...c, n: i + 1 }));
+}
+/* 재생바 위의 점 — 대립 하나에 점 하나, 대립이 시작된 자리. 누르면 그 자리부터 듣는다 (피그마 694:5073)
+   두 발언 자리에 하나씩 찍으면, 반박이 다른 안건이 지난 뒤에 나온 경우(5번 안건 30:28) 점이 옆 안건 대립보다 뒤로 가
+   맵의 왼쪽 → 오른쪽 순서와 어긋났다 */
+function clashDots(list) {
+  const tr = $('#pb'); if (!tr || !M) return;
+  tr.querySelectorAll('.cdot').forEach(x => x.remove());
+  const end = secs(M.map.meeting.duration) || (M.segs.length ? M.segs[M.segs.length - 1].t + 30 : 0);
+  if (!end) return;
+  /* 점 크기는 재생바 폭에 맞춘다(5~9px). 다른 대립과 겹치면 옆으로 민다 */
+  const W = tr.getBoundingClientRect().width || 600, D = Math.max(5, Math.min(9, W / 110)), GAP = 2;
+  tr.style.setProperty('--cd', D + 'px');
+  const px = t => Math.min(1, t / end) * W, taken = [];
+  (list || []).forEach(c => [Math.min(c.a, c.b)].forEach(t => {
+    let x = px(t);
+    taken.sort((p, q) => p - q).forEach(o => { if (Math.abs(x - o) < D + GAP) x = o + D + GAP; });
+    taken.push(x);
+    const b = document.createElement('button');
+    b.className = 'cdot'; b.type = 'button';
+    b.style.left = (x / W * 100).toFixed(3) + '%';
+    b.title = `대립 ${c.n} · ${c.vs || c.who || ''} · ${mmss(t)}`;
+    b.setAttribute('aria-label', b.title);
+    b.onclick = e => { e.stopPropagation(); clashGo(c, t); };
+    tr.append(b);
+  }));
+}
+/* 대립 점을 누르면 — 그 발언부터 듣고, 원문은 그 자리로, 플로우 맵은 그 대립(불꽃)으로 */
+let CLASHGO = null;
+function clashGo(c, t) {
+  const i = M.segs.reduce((k, g, j) => g.t <= t ? j : k, 0);
+  if (!narrow() || CUR.tab === 'src') readFrom(i); else seek(t);      /* 원문이 보이면 그 발언으로 흘러가며 읽는다 */
+  CLASHGO = c;
+  if (CUR.tab !== 'map') return go(`#/m/${M.m.id}/map`);            /* 맵이 아니면 맵으로 건너가 거기서 맞춘다 */
+  const f = $('.map iframe'); if (f) f.contentWindow.postMessage({ mn: 'clashgo', n: c.n, no: c.no }, '*');
 }
 let HITS = [], HIT = 0;
 function bindTrans() {
@@ -1508,7 +2226,7 @@ function clearMarks() {
   box.querySelectorAll('mark').forEach(mk => { const p = mk.parentNode; p.textContent = p.textContent; });
   if (typeof WSEG !== 'undefined' && WSEG >= 0) { WSEG = -1; WI = -1; }   /* 검색이 글을 다시 쓰면 어절 상자는 다음 틱에 새로 입힌다 */
 }
-const narrow = () => matchMedia('(max-width:860px)').matches;
+const narrow = () => matchMedia('(max-width:1151px)').matches;   /* 원문이 탭으로 바뀌는 구간과 같게 */
 /* 쟁점을 누르면 그 논의 구간이 원문에서 칠해진다 */
 function pickSection(s, scroll, at) {
   if (!s) return;
@@ -1688,6 +2406,7 @@ let VC = null, VT = 0, VDUR = 0;
 const nowTime = () => AU ? AU.currentTime : VT;
 const isPlaying = () => AU ? !AU.paused : !!VC;
 function paintPlay() {
+  document.body.classList.toggle('playing', isPlaying());   /* 원문 숫자 파랑은 이 동안만 */
   const pp = $('#pp'); if (!pp) return;
   pp.innerHTML = isPlaying() ? I.pause32 : I.play32;
   pp.setAttribute('aria-label', isPlaying() ? '일시정지' : '재생');
@@ -1798,35 +2517,240 @@ function gotoEv(d, wait) {
 
 /* 공유 메뉴 — 정리된 회의를 쓰는 도구로 내보낸다.
    노션은 브라우저에서 직접 못 부른다(토큰 노출 방지). 이 맥의 server.py 가 대신 부른다. */
-function shareMenu(id) {
+/* one = {no, title} 이면 그 안건 하나의 플로우 맵만 — 안건 카드의 ⋮ › 공유하기. at = 화면 좌표(카드 옆에 띄운다) */
+function shareMenu(id, one = null, at = null) {
   const act = $('.mt-act'), had = $('.shmenu');
   if (had) had.remove();
-  if (had) return;
+  if (had && !one) return;
   const el = document.createElement('div');
-  el.className = 'shmenu';
-  el.innerHTML = `<button data-s="notion">Notion 데이터베이스로 만들기</button>
-    <button data-s="figjam">FigJam 보드로 보내기</button>`;
-  act.append(el);
+  el.className = 'shmenu shpanel';
+  const w = $('.map iframe')?.contentWindow, c = w && w.curSec ? w.curSec() : null;
+  const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+  const url = one ? () => `${base}map.html?secs=${encodeURIComponent(id + '#' + one.no)}&title=${encodeURIComponent(one.title)}`
+    : (scope, from) => scope === 'map'
+    ? `${base}map.html?m=${encodeURIComponent(id)}&view=map${from && c ? `&sec=${c.no}` : ''}`
+    : `${base}#/m/${encodeURIComponent(id)}/${from && c ? 'map' : 'sum'}`;
+  el.innerHTML = `<div class="sht"><b>${one ? `Agenda ${one.no} 공유` : '플로우 맵 공유'}</b></div>
+    <p class="shd">${one ? `<b>${esc(one.title)}</b> — 이 안건의 플로우 맵만 보내요. 링크를 받은 사람도 이 안건만 볼 수 있어요.` : '링크를 받은 사람은 이 회의의 플로우 맵을 그대로 볼 수 있어요.'}</p>
+    <div class="shlink"><span id="shu"></span><button type="button" id="shcp">복사</button></div>
+    ${one ? '' : `<div class="shrow"><span>보여 줄 범위</span><div class="shseg" id="shscope"><button type="button" class="on" data-v="map">플로우 맵만</button><button type="button" data-v="all">회의록 전체</button></div></div>
+    <div class="shrow"><span>시작 위치</span><label class="shck"><input type="checkbox" id="shfrom"${c ? '' : ' disabled'}>${c ? `지금 보는 논의 ${c.no}에서` : '처음부터'}</label></div>`}
+    ${LOCALSRV ? '<p class="shnote">지금은 이 맥(127.0.0.1)에서 띄운 주소라, 같은 맥에서만 열려요.</p>' : ''}
+    <hr>
+    <div class="sht sub"><b>외부 채널로 보내기</b></div>
+    <div class="shch">
+      <button type="button" data-s="notion"><img src="assets/brand/notion.svg" alt=""><span>Notion<small>데이터베이스로 만들기</small></span></button>
+      <button type="button" data-s="figjam"><img src="assets/brand/figjam.svg" alt=""><span>FigJam<small>보드에 포스트잇으로</small></span></button>
+      <button type="button" data-s="discord"><img src="assets/brand/discord.svg" alt=""><span>Discord<small>채널에 그림으로</small></span></button>
+    </div>`;
+  if (at) { el.classList.add('at'); el.style.left = Math.max(12, Math.min(innerWidth - 352, at.x - 340)) + 'px'; el.style.top = Math.min(innerHeight - 40, at.y + 8) + 'px'; document.body.append(el);
+    requestAnimationFrame(() => { const b = el.getBoundingClientRect(); if (b.bottom > innerHeight - 12) el.style.top = Math.max(12, innerHeight - 12 - b.height) + 'px'; }); }
+  else act.append(el);
+  let scope = 'map';
+  const paint = () => { $('#shu').textContent = url(scope, $('#shfrom')?.checked); };
+  paint();
+  if ($('#shscope')) $('#shscope').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; scope = b.dataset.v;
+    $('#shscope').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); paint(); };
+  if ($('#shfrom')) $('#shfrom').onchange = paint;
+  $('#shcp').onclick = async () => {
+    const t = $('#shu').textContent; let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch {
+      const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select();
+      ok = document.execCommand('copy'); ta.remove(); }
+    $('#shcp').textContent = ok ? '복사됨' : '복사 실패'; setTimeout(() => { if ($('#shcp')) $('#shcp').textContent = '복사'; }, 1600);
+  };
   setTimeout(() => document.addEventListener('click', function off(ev) {
     if (!el.contains(ev.target)) { el.remove(); document.removeEventListener('click', off); }
   }), 0);
-  el.onclick = async ev => {
+  el.onclick = ev => {
     ev.stopPropagation();          /* 안쪽 내용을 갈아 끼우면 바깥 닫기 손잡이가 '밖을 눌렀다'고 본다 */
     const b = ev.target.closest('[data-s]'); if (!b) return;
-    if (b.dataset.s === 'figjam') { el.remove(); const f = $('.figb'); if (f) f.click(); return; }
-    el.innerHTML = '<p>노션에 만드는 중…</p>';
-    try {
-      const r = await fetch('/notion', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id }) });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error || '실패');
-      el.innerHTML = `<a href="${j.url}" target="_blank" rel="noopener">노션에서 열기 · ${j.rows}줄</a>`;
-    } catch (e) {
-      el.innerHTML = `<p class="err">${esc(e.message)}</p>`;
-    }
+    el.remove(); shareTo(b.dataset.s, id, 0, one);
   };
 }
 
+
+
+
+/* 새 프로젝트 — 이름 · 팀원 초대(이름 + 이메일, 선택). 만들면 그 프로젝트 홈으로 간다 */
+function projectSheet() {
+  const me = (D.projects.find(x => x.me) || {}).me || '';
+  const box = $('#shbox');
+  const row = () => `<div class="inv"><input class="ivn" maxlength="12" placeholder="이름" autocomplete="off"><input class="ive" maxlength="80" type="email" placeholder="이메일 (선택)" autocomplete="off"><button type="button" class="x" data-rmv title="빼기">×</button></div>`;
+  box.innerHTML = `<div class="hd"><h3>새 프로젝트 추가</h3></div>
+    <p class="ds">프로젝트를 만들고 함께할 팀원을 초대해요. 팀원은 이 프로젝트의 ‘우리 팀’으로 묶여요.</p>
+    <p class="lb">프로젝트 이름</p><div class="add"><input id="pjname" maxlength="30" placeholder="예: 겨울 프로젝트" autocomplete="off"></div>
+    <p class="lb">팀원 초대</p><div class="invs" id="invs">${row()}</div>
+    <button class="more2" type="button" id="invadd">+ 팀원 더 추가</button>
+    <p class="msg" id="shmsg"></p>
+    <div class="btns"><button type="button" id="shno">취소</button><button type="button" class="pri" id="shgo" disabled>프로젝트 만들기</button></div>`;
+  $('#shdim').hidden = false; $('#pjname').focus();
+  $('#pjname').oninput = () => { $('#shgo').disabled = !$('#pjname').value.trim(); };
+  $('#invadd').onclick = () => { $('#invs').insertAdjacentHTML('beforeend', row()); $('#invs').lastElementChild.querySelector('input').focus(); };
+  $('#invs').onclick = e => { const x = e.target.closest('[data-rmv]'); if (x) { x.parentElement.remove(); if (!$('#invs').children.length) $('#invs').insertAdjacentHTML('beforeend', row()); } };
+  $('#shno').onclick = shClose;
+  $('#shgo').onclick = async () => {
+    const invites = [...$('#invs').children].map(r => ({ name: r.querySelector('.ivn').value.trim(), email: r.querySelector('.ive').value.trim() })).filter(i => i.name);
+    const bad = invites.find(i => i.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.email));
+    if (bad) { $('#shmsg').textContent = `${bad.name} 님의 이메일 형식을 확인해 주세요`; $('#shmsg').className = 'msg err'; return; }
+    $('#shgo').disabled = true;
+    try {
+      const body = { name: $('#pjname').value.trim(), me, invites };
+      let pid;
+      if (LOCALSRV) {
+        const r = await fetch('/projects', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const j = await r.json(); if (!r.ok) throw new Error(j.error || '만들지 못했어요'); pid = j.project.id;
+      } else {                                           /* 공개 주소 — 이 브라우저에만 */
+        pid = 'p' + Date.now(); const k = 'mn.projects'; store.set(k, [...(store.get(k) || []), { id: pid, name: body.name, meetings: [], fresh: true, me, teams: me ? [{ name: '우리 팀', members: [me, ...invites.map(i => i.name)] }] : [], invites }]);
+      }
+      shClose(); await boot0(); CUR = {}; go('#/p/' + pid);
+      const n = invites.length, mails = invites.filter(i => i.email).length;
+      mnToast(`‘${esc(body.name)}’ 프로젝트를 만들었어요${n ? ` · 팀원 ${n}명` : ''}${mails ? ` · 이메일 ${mails}건은 저장만 했어요(메일 발송은 아직 연결 전)` : ''}`, 5000);
+    } catch (e) { $('#shmsg').textContent = e.message; $('#shmsg').className = 'msg err'; $('#shgo').disabled = false; }
+  };
+}
+/* 팀 추가 — 팀 이름 · 파트(선택) · 팀원. 팀원은 프로젝트에 나온 사람에서 고르거나 이름을 적어 넣는다 */
+function teamSheet(p) {
+  const known = [...new Set([p.me, ...(p.teams || []).flatMap(t => t.members), ...Object.keys(p.avatars || {})].filter(Boolean))];
+  const pick = new Set();
+  const box = $('#shbox');
+  const chips = () => known.map(n => `<button type="button" class="tmc${pick.has(n) ? ' on' : ''}" data-n="${esc(n)}">${av(p, n, 22)}${esc(n)}</button>`).join('');
+  box.innerHTML = `<div class="hd"><h3>팀 추가</h3></div>
+    <p class="ds">팀을 만들면 팀원이 맡은 할 일과 진행 상황이 이 팀 묶음으로 모여요.</p>
+    <p class="lb">팀 이름</p><div class="add"><input id="tmname" maxlength="20" placeholder="예: Team BX" autocomplete="off"></div>
+    <p class="lb">파트 (선택)</p><div class="add"><input id="tmpart" maxlength="10" placeholder="예: BX — 파트 이름으로 맡긴 할 일도 이 팀으로 모여요" autocomplete="off"></div>
+    <p class="lb">팀원</p><div class="tmcs" id="tmcs">${chips()}</div>
+    <div class="add tmnew"><input id="tmnew" maxlength="12" placeholder="다른 사람 이름을 적고 Enter" autocomplete="off"></div>
+    <p class="msg" id="shmsg"></p>
+    <div class="btns"><button type="button" id="shno">취소</button><button type="button" class="pri" id="shgo" disabled>팀 추가</button></div>`;
+  $('#shdim').hidden = false; $('#tmname').focus();
+  const ok = () => { $('#shgo').disabled = !($('#tmname').value.trim() && pick.size); };
+  $('#tmname').oninput = ok;
+  $('#tmcs').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return;
+    pick.has(b.dataset.n) ? pick.delete(b.dataset.n) : pick.add(b.dataset.n); b.classList.toggle('on'); ok(); };
+  $('#tmnew').onkeydown = e => { if (e.key !== 'Enter' || e.isComposing) return; e.preventDefault();
+    const n = e.target.value.trim(); if (!n) return;
+    if (!known.includes(n)) known.push(n); pick.add(n); e.target.value = ''; $('#tmcs').innerHTML = chips(); ok(); };
+  $('#shno').onclick = shClose;
+  $('#shgo').onclick = async () => {
+    const team = { name: $('#tmname').value.trim(), part: $('#tmpart').value.trim(), members: [...pick] };
+    $('#shgo').disabled = true;
+    try {
+      if (LOCALSRV) {
+        const r = await fetch('/teams', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ project: p.id, ...team }) });
+        const j = await r.json(); if (!r.ok) throw new Error(j.error || '추가하지 못했어요');
+      } else {                                            /* 공개 주소 — 이 브라우저에만 둔다 */
+        const k = 'mn.teams.' + p.id; store.set(k, [...(store.get(k) || []), team]);
+      }
+      shClose();
+      store.set('mn.group.' + p.id + 'team', team.name);   /* 새 팀 묶음이 골라진 채로 */
+      await boot0(); CUR = {}; route();
+      mnToast(`‘${esc(team.name)}’ 팀을 추가했어요`, 3000);
+    } catch (e) { $('#shmsg').textContent = e.message; $('#shmsg').className = 'msg err'; ok(); }
+  };
+}
+/* 공유 창 — 보낼 곳을 고르고(없으면 그 자리에서 추가), 보내면 그 앱이 그 자리로 열린다.
+   토큰 · 웹훅 주소는 이 맥의 서버(.meetnote.json)에만 있고, 화면은 이름만 받는다 */
+const SHARE = {
+  figjam: { icon: 'figjam', title: 'FigJam 보드로 보내기', go: '보내고 Figma 열기' },
+  notion: { icon: 'notion', title: 'Notion 데이터베이스로 만들기', go: '만들고 Notion 열기' },
+  discord: { icon: 'discord', title: 'Discord 채널로 보내기', go: '보내고 Discord 열기' },
+};
+const shClose = () => { $('#shdim').hidden = true; };
+$('#shdim').onclick = e => { if (e.target.id === 'shdim') shClose(); };
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; document.querySelectorAll('.cmenu,.shmenu').forEach(x => x.remove()); if (!$('#shdim').hidden) shClose(); });
+async function shareTo(svc, id, pick = 0, one = null) {
+  const box = $('#shbox'), S = SHARE[svc];
+  if (!LOCALSRV) { mnToast('공유는 Iris 맥 앱이 켜진 컴퓨터에서 할 수 있어요'); return; }
+  let I;
+  try { I = await (await fetch('/integrations', { cache: 'no-store' })).json(); } catch { return mnToast('로컬 서버에 연결하지 못했어요'); }
+  const w = $('.map iframe')?.contentWindow;
+  const opt = (i, name, sub, rm) => `<label class="opt"><input type="radio" name="dst" value="${i}"${i === pick ? ' checked' : ''}><b>${esc(name)}${sub ? `<small>${esc(sub)}</small>` : ''}</b>${rm != null ? `<button class="x" type="button" data-rm="${esc(rm)}" title="목록에서 빼기">×</button>` : ''}</label>`;
+  let body = '', ready = true;
+  if (svc === 'figjam') {
+    const pack = w && w.figPack ? w.figPack(one ? one.no : 0) : null, n = pack ? pack.nodes.length : 0;
+    const bs = I.figjam.boards;
+    body = `<p class="ds">${one ? `Agenda ${one.no}의 ` : ''}플로우 맵 포스트잇 ${n}장을 고른 보드로 보내요. 보드가 Figma${I.figjam.app ? ' 앱' : ''}에서 열리면 Iris 플러그인이 저절로 켜져 그려요. 처음 한 번은 보드에서 <b>플러그인 › Iris</b>를 직접 켜 주세요 — 그다음부터는 자동이에요.</p>
+      <p class="lb">보낼 보드</p>
+      <div class="opts">${bs.length ? bs.map((b, i) => opt(i, b.name, /\/board\/new\b/.test(b.url) ? '⚠ ‘새 보드 만들기’ 링크라 열 때마다 새 보드가 생겨요 — ×로 빼고 보드의 공유 › 링크 복사 주소로 다시 추가해 주세요' : b.url.replace(/^https:\/\/(www\.)?/, ''), b.url)).join('') : '<div class="empty2">아직 등록한 보드가 없어요. 아래에 보드 주소를 붙여 넣어 주세요.</div>'}</div>
+      <div class="add" ${bs.length ? 'hidden' : ''}><input id="shurl" placeholder="https://www.figma.com/board/…" autocomplete="off"><input id="shname" placeholder="보드 이름 (선택)" autocomplete="off"><button type="button" id="shadd">보드 추가</button></div>
+      ${bs.length ? '<button class="more2" type="button" id="shmore">+ 다른 보드 추가</button>' : ''}`;
+    ready = bs.length > 0 && n > 0;
+  } else if (svc === 'notion') {
+    const N = I.notion;
+    body = `<p class="ds">${one ? `Agenda ${one.no} · ${esc(one.title)} 의 결론과 그 안건에서 나온 할 일을` : '이 회의의 논의 · 결론 · 할 일을'} 노션 데이터베이스 한 개로 만들어요. 다 만들면 Notion${N.app ? ' 앱' : ''}에서 바로 열려요.</p>
+      <p class="lb">만들 위치</p>
+      <div class="opts">${N.connected ? opt(0, N.title || '연결된 노션 페이지', N.pageUrl.replace('https://www.', ''), null) : '<div class="empty2">노션과 아직 연결하지 않았어요.</div>'}</div>
+      <div class="add" ${N.connected ? 'hidden' : ''}>${N.token ? '' : '<input id="shtok" placeholder="노션 내부 통합 토큰 (ntn_…)" autocomplete="off">'}<input id="shurl" placeholder="데이터베이스를 놓을 노션 페이지 주소" autocomplete="off"><button type="button" id="shadd">연결</button></div>
+      ${N.connected ? '<button class="more2" type="button" id="shmore">다른 페이지로 바꾸기</button>' : ''}`;
+    ready = N.connected;
+  } else {
+    const c = one || (w && w.curSec ? w.curSec() : null), chs = I.discord.channels;
+    body = `<p class="ds">${c ? `지금 보고 있는 <b>논의 ${c.no} · ${esc(c.title)}</b>` : '논의'}의 플로우 맵을 그림째 채널에 올려요. 보내면 Discord${I.discord.app ? ' 앱' : ''}이 그 채널로 열려요.</p>
+      <p class="lb">보낼 채널</p>
+      <div class="opts">${chs.length ? chs.map((h, i) => opt(i, h.name, '', i)).join('') : '<div class="empty2">아직 등록한 채널이 없어요. 채널 설정 › 연동 › 웹후크에서 만든 주소를 붙여 넣어 주세요.</div>'}</div>
+      <div class="add" ${chs.length ? 'hidden' : ''}><input id="shname" placeholder="채널 이름 (예: #회의록)" autocomplete="off"><input id="shurl" placeholder="https://discord.com/api/webhooks/…" autocomplete="off"><button type="button" id="shadd">채널 추가</button></div>
+      ${chs.length ? '<button class="more2" type="button" id="shmore">+ 다른 채널 추가</button>' : ''}`;
+    ready = chs.length > 0;
+  }
+  box.innerHTML = `<div class="hd"><img src="assets/brand/${S.icon}.svg" alt=""><h3>${S.title}</h3></div>${body}
+    <p class="msg" id="shmsg"></p><div class="btns"><button type="button" id="shno">취소</button><button type="button" class="pri" id="shgo"${ready ? '' : ' disabled'}>${S.go}</button></div>`;
+  $('#shdim').hidden = false;
+  const msg = (t, err) => { $('#shmsg').textContent = t; $('#shmsg').className = 'msg' + (err ? ' err' : ''); };
+  const edit = async b => {
+    const r = await fetch('/integrations', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service: svc, ...b }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || '실패'); return j;
+  };
+  $('#shno').onclick = shClose;
+  if ($('#shmore')) $('#shmore').onclick = () => { box.querySelector('.add').hidden = false; $('#shmore').remove(); (box.querySelector('.add input')).focus(); };
+  if ($('#shadd')) $('#shadd').onclick = async () => {
+    try {
+      const url = $('#shurl')?.value.trim(), name = $('#shname')?.value.trim(), token = $('#shtok')?.value.trim();
+      if (svc === 'notion') await edit({ page: url, token }); else await edit({ action: 'add', url, name });
+      const n = svc === 'figjam' ? (I.figjam.boards.filter(b => b.url !== url).length) : svc === 'discord' ? I.discord.channels.length : 0;
+      shareTo(svc, id, n, one);                            /* 방금 넣은 것이 골라진 채로 다시 그린다 */
+    } catch (e) { msg(e.message, true); }
+  };
+  box.querySelectorAll('[data-rm]').forEach(x => x.onclick = async e => {
+    e.preventDefault(); e.stopPropagation();
+    try { await edit(svc === 'figjam' ? { action: 'remove', url: x.dataset.rm } : { action: 'remove', i: +x.dataset.rm }); shareTo(svc, id, 0, one); } catch (er) { msg(er.message, true); }
+  });
+  $('#shgo').onclick = async () => {
+    const i = +(box.querySelector('input[name=dst]:checked')?.value || 0), go = $('#shgo');
+    go.disabled = true;
+    try {
+      if (svc === 'figjam') {
+        const pack = w.figPack(one ? one.no : 0); msg('보드로 보내는 중…');
+        const r = await fetch('/figjam', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...pack, board: I.figjam.boards[i].url }) });
+        if (!r.ok) throw new Error((await r.json()).error || '보내지 못했어요');
+        const j = await r.json().catch(() => ({}));
+        if (!j.auto) { shClose(); mnToast(`Figma에서 <b>${esc(I.figjam.boards[i].name)}</b> 보드를 열었어요 · 보드에서 <b>⌥⌘P</b>를 누르면 포스트잇 ${pack.nodes.length}장이 그려져요`, 9000); return; }
+        /* 창을 닫지 않고 진행을 보여 준다 — 보드 여는 중 → 플러그인 켜는 중 → 다 그림 */
+        const t0 = Date.now(), name = esc(I.figjam.boards[i].name);
+        const tick = async () => {
+          if ($('#shdim').hidden) return;                                    /* 사용자가 창을 닫았다 */
+          let st = {}; try { st = await (await fetch('/figjam/status', { cache: 'no-store' })).json(); } catch {}
+          if (st.drawn) { shClose(); mnToast(`<b>${name}</b> 보드에 포스트잇 ${pack.nodes.length}장을 그렸어요`, 4500); return; }
+          if (st.autorun === 'denied') { msg('자동 실행 권한이 없어요 — 시스템 설정 › 개인정보 보호 및 보안 › 손쉬운 사용에서 Python 을 켜 주세요. 지금은 보드에서 ⌥⌘P 를 누르면 그려져요', true); go.disabled = false; return; }
+          if (st.autorun === 'timeout' || Date.now() - t0 > 40000) { msg('플러그인이 켜지지 않았어요. 보드에서 ⌥⌘P(최근 플러그인 다시 실행)를 누르거나, 처음이면 플러그인 › 개발 › Iris 를 한 번 켜 주세요', true); go.disabled = false; return; }
+          msg(st.claimed ? `Iris 플러그인이 포스트잇을 그리는 중…` : !st.autorun ? `Figma에서 ${name} 보드를 여는 중…` : `Iris 플러그인을 켜는 중… (${st.autorun.replace('try', '')}번째)`);
+          setTimeout(tick, 1000);
+        };
+        tick(); return;
+      } else if (svc === 'notion') {
+        msg('노션에 만드는 중… (논의가 많으면 몇십 초 걸려요)');
+        const r = await fetch('/notion', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, no: one ? one.no : 0, open: true }) });
+        const j = await r.json(); if (!r.ok) throw new Error(j.error || '만들지 못했어요');
+        shClose(); mnToast(`노션에 ‘${esc(j.title || '')}’ ${j.rows}줄을 만들고 열었어요`, 5000);
+      } else {
+        const c = one || (w && w.curSec ? w.curSec() : null); msg('디스코드로 보내는 중…');
+        const r = await fetch('/discord', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, no: c ? c.no : 1, ch: i, open: true }) });
+        const j = await r.json(); if (!r.ok) throw new Error(j.error || '보내지 못했어요');
+        shClose(); mnToast(`디스코드 <b>${esc(I.discord.channels[i].name)}</b>에 올렸어요`, 4500);
+      }
+    } catch (e) { msg(e.message, true); go.disabled = false; }
+  };
+}
 /* FigJam 으로 보내기 — 맵(iframe)이 이미 계산해 둔 꾸러미를 그대로 꺼내 쓴다.
    같은 주소에서 띄운 화면이라 안쪽 함수를 바로 부를 수 있다 (그래야 누른 손길이 살아 있어 복사도 된다) */
 document.addEventListener('click', async e => {
@@ -1857,11 +2781,53 @@ addEventListener('message', e => {
   const d = e.data; if (!d || (!M && CUR.kind !== 'agenda')) return;
   if (d.mn === 'ev') { if (CUR.kind === 'agenda') agendaEv(d); else gotoEv(d); }
   if (d.mn === 'follow') follow(d.on);
+  if (d.mn === 'clash' && CUR.kind === 'meeting') clashDots(d.list);   /* 맵이 실제로 그린 대립으로 맞춘다 */
   if (d.mn === 'view' && d.open) (d.frames || []).forEach(no => utAct('zoom' + no, `플로우 맵에서 논의 ${no} 확대`));
   if (d.mn === 'rate') { FRATE = d.v; if (AU) AU.playbackRate = d.v; }
+  if (d.mn === 'cardmenu' && M) cardMenu(d);
+  if (d.mn === 'tap') document.querySelectorAll('.cmenu,.shmenu').forEach(x => x.remove());
+  if (d.mn === 'esc') document.querySelectorAll('.cmenu,.shmenu').forEach(x => x.remove());
   if (d.mn === 'seek' && FOLLOW) { if (AU && AU.duration) AU.currentTime = d.t; else FSKIP = d.t; }
 });
 
+
+
+/* 녹음 막대를 마이크 소리에 맞춰 — 앱 → 팝오버 → 서버(/live/level)로 온 크기를 0.1초마다 읽는다.
+   막대마다 반응 정도와 흔들림을 조금씩 달리해 말소리처럼 보이게 한다 */
+(() => {
+  const K = [.7, 1, .85, .6]; let cur = [0, 0, 0, 0], busy = false;
+  setInterval(async () => {
+    const lv = document.querySelector('.recbar .lv');
+    if (!lv || !document.body.classList.contains('rec') || busy) return;
+    busy = true;
+    try {
+      const r = await (await fetch('/live/level', { cache: 'no-store' })).json();
+      const live = r.age < 1.5;
+      lv.classList.toggle('idle', !live);
+      if (live) {
+        const v = Math.min(1, Math.pow(r.v / 100, .6));   /* 작은 소리도 보이게 */
+        [...lv.children].forEach((i, k) => {
+          const t = .18 + .82 * v * K[k] * (.75 + Math.random() * .5);
+          cur[k] = t > cur[k] ? t : cur[k] * .6 + t * .4;   /* 오를 땐 바로, 내릴 땐 천천히 */
+          i.style.transform = `scaleY(${Math.min(1, cur[k]).toFixed(2)})`;
+        });
+      } else [...lv.children].forEach(i => { i.style.transform = ''; });
+    } catch { lv.classList.add('idle'); }
+    busy = false;
+  }, 100);
+})();
+/* 플로우 맵 안건 카드의 ⋮ — 카드 바로 아래에 작은 메뉴. 지금은 '공유하기' 하나, 누르면 그 안건만 공유하는 창 */
+function cardMenu(d) {
+  document.querySelectorAll('.cmenu,.shmenu').forEach(x => x.remove());
+  const f = $('.map iframe').getBoundingClientRect(), x = f.left + d.x, y = f.top + d.y;
+  const m = document.createElement('div'); m.className = 'cmenu';
+  m.innerHTML = `<button type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 10V2.5M5 5.5l3-3 3 3M3 9v3.5A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>공유하기</button>`;
+  m.style.left = Math.max(12, x - 140) + 'px'; m.style.top = (y + 6) + 'px';
+  document.body.append(m);
+  m.firstChild.onclick = e => { e.stopPropagation(); m.remove(); shareMenu(M.m.id, { no: d.no, title: d.title }, { x, y }); };
+  setTimeout(() => document.addEventListener('click', function off(ev) {
+    if (!m.contains(ev.target)) { m.remove(); document.removeEventListener('click', off); } }), 0);
+}
 /* 실시간 따라가기 — 맵이 부르면 회의를 처음부터 틀고 시각을 넘겨 준다.
    음성이 없으면 가상 시계로 빠르게 흘린다 (8배속). */
 let FOLLOW = null, FRATE = 2, FSKIP = null;
@@ -1985,11 +2951,21 @@ function rects() {
    ① 창이 규격보다 크면 1.15 배에서 멈춘다 — 그 위로는 창을 넓혀도 글자가 더 커지지 않고 양옆 여백만 늘어난다
    ② 작으면 줄인다(0.5배까지)
    ③ 0.5 로도 안 담기는 창에서는 줄이기를 멈추고 세로로 흐르게 둔다(body.tight) — 잘리느니 스크롤한다 */
+/* 너비 구간 — ≥1152 데스크톱(규격 그대로 키운다) · 900–1151 노트북·가로 태블릿 · 600–899 세로 태블릿 · <600 모바일.
+   예전에는 어떤 창이든 1152 규격을 0.5배까지 줄여 담아서, 좁은 창에서는 글자가 7px 까지 쪼그라들고
+   아래 미디어 쿼리(좁은 화면 레이아웃)와 서로 싸웠다. 이제 1152 아래에서는 줄이지 않고 레이아웃이 바뀐다 */
 const fitShell = () => {
-  const fit = Math.min(innerWidth / 1152, innerHeight / 720);
-  const z = Math.max(.5, Math.min(1.15, fit));
+  const w = innerWidth, h = innerHeight;
+  /* 1440 아래에서는 키우지 않는다 — 1240 처럼 데스크톱 구간에 막 들어선 폭에서 메뉴 · 상단바 글자가 1.08배로
+     커졌다가 1151 아래에서 원래대로 돌아와, 폭이 바뀔 때 틀의 글자가 같이 커졌다 작아졌다 했다.
+     큰 모니터(1440 이상)에서만 1.15 배까지 천천히 키운다 */
+  /* 화면 전체를 키우지 않는다 — 맥북을 전체 화면(1512×982)으로 띄우면 1.05배로 커져 '화면 배율을 올린 것처럼'
+     글자 · 여백이 다 같이 부풀었다. 넓은 창에서는 같은 크기로 두고 남는 폭은 본문 최대 폭과 여백이 받는다 */
+  const z = 1;
   document.documentElement.style.setProperty('--zoom', z.toFixed(4));
-  document.body.classList.toggle('tight', fit < z - .001);
+  document.body.classList.toggle('tight', w > 900 && h / z < 600);   /* 너무 낮은 창은 세로로 흐르게 */
+  document.body.dataset.bp = w >= 1152 ? 'xl' : w > 900 ? 'lg' : w >= 600 ? 'md' : 'sm';
+  if (!document.body.classList.contains('tight')) document.scrollingElement.scrollTop = 0;   /* 틀이 밀려 있었으면 제자리로 */
 };
 fitShell();
 addEventListener('resize', fitShell);

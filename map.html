@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>Iris — 회의 전개 시각화</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/iris-ko.css">
 <style>
 :root{
   --bg:#f2f2f3; --panel:#fff; --line:#e3e3e6; --line2:#eeeef0;
@@ -11,7 +13,7 @@
   --blue:#2f6bdd; --green:#1c7a4e; --red:#c53f2d; --amber:#c07d22; --gray:#9aa0a8; --gold:#e2562a;
   --pink:#f2286b;                                   /* 맞선 의견 — 선명한 핑크 레드 */
   --rail:400px; --split:44%; --top:64px; --player:0px;
-  --font:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Segoe UI",sans-serif;
+  --font:IrisKo,-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -84,39 +86,39 @@ main{position:fixed;top:var(--top);right:0;bottom:var(--player);
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;height:26px;padding:0 10px;border-radius:99px;border:1px solid var(--line);
   font-size:11.5px;font-weight:700;color:var(--dim);white-space:nowrap}
-.chip b{font-weight:800;margin-left:4px;color:#aeb1b7}
+.chip b{font-weight:700;margin-left:4px;color:#aeb1b7}
 .chip.on{color:#fff;background:var(--ink);border-color:var(--ink)}
 .chip.on b{color:rgba(255,255,255,.6)}
 .chip.c-decision.on{background:var(--gold);border-color:var(--gold)}
 .chip.c-conditional.on{background:#e8873f;border-color:#e8873f}
 .chip.c-open.on{background:#6f747c;border-color:#6f747c}
 .chip.c-conflict.on{background:var(--red);border-color:var(--red)}
-.chip.c-fun.on{background:#7b5cd6;border-color:#7b5cd6}
+.chip.c-fun.on{background:#3182f6;border-color:#3182f6}
 .dlist{flex:1;overflow:auto;padding:2px 10px 16px;display:flex;flex-direction:column;gap:7px}
 .dc{padding:10px 12px;border-radius:12px;border:1px solid var(--line);cursor:pointer;background:var(--panel)}
 .dc:hover{border-color:#c9cbd1;box-shadow:0 2px 10px rgba(20,22,28,.07)}
-.dc .dk{font-size:9.5px;font-weight:800;letter-spacing:.07em;margin-bottom:4px}
-.dc h5{font-size:13px;font-weight:750;line-height:1.45;letter-spacing:-.01em}
+.dc .dk{font-size:9.5px;font-weight:700;letter-spacing:.07em;margin-bottom:4px}
+.dc h5{font-size:13px;font-weight:700;line-height:1.45;letter-spacing:-.01em}
 .dc .dm{margin-top:6px;font-size:11px;color:var(--dim)}
 .dc.k-decision{border-left:3px solid var(--gold)} .dc.k-decision .dk{color:var(--gold)}
 .dc.k-conditional{border-left:3px dashed var(--gold)} .dc.k-conditional .dk{color:#c9702f}
 .dc.k-open{border-left:3px dotted #9aa0a8} .dc.k-open .dk{color:#6f747c}
 .dc.k-conflict{border-left:3px dashed var(--red)} .dc.k-conflict .dk{color:var(--red)}
-.dc.k-fun{border-left:3px solid #7b5cd6} .dc.k-fun .dk{color:#7b5cd6}
+.dc.k-fun{border-left:3px solid #3182f6} .dc.k-fun .dk{color:#3182f6}
 .dc .vs{margin-top:6px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink2)}
 .dc .vs span{padding-left:12px;position:relative;line-height:1.45}
-.dc .vs b{font-weight:800;color:var(--blue);margin-right:3px}
+.dc .vs b{font-weight:700;color:var(--blue);margin-right:3px}
 .dc .vs span+span b{color:var(--red)}
 .dc .vs span:before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:2px;background:var(--blue)}
 .dc .vs span+span:before{background:var(--red)}
 .dc.k-fun .dk{display:flex;align-items:center;gap:6px}
 .dc.k-fun .rk{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:5px;
-  background:#7b5cd6;color:#fff;font-size:10px;font-weight:800;letter-spacing:0}
+  background:#3182f6;color:#fff;font-size:10px;font-weight:700;letter-spacing:0}
 .dc.k-fun .fq{margin-top:7px;padding-left:9px;border-left:2px solid #ded6f5;
   font-size:12px;line-height:1.5;color:#6b6f78}
 .dc.k-fun.top{border-color:#c9bcf0;background:#faf8ff}
 .empty{padding:24px 12px;text-align:center;font-size:12px;color:var(--dim)}
-.dc.edited h5:after{content:"수정됨";margin-left:6px;font-size:9.5px;font-weight:800;color:var(--dim);
+.dc.edited h5:after{content:"수정됨";margin-left:6px;font-size:9.5px;font-weight:700;color:var(--dim);
   vertical-align:2px;letter-spacing:.04em}
 .dc .hd{display:flex;align-items:flex-start;gap:6px}
 .dc .hd>div{flex:1;min-width:0}
@@ -158,7 +160,7 @@ main{position:fixed;top:var(--top);right:0;bottom:var(--player);
 /* 원문 */
 .srcbox{display:flex;flex-direction:column;min-height:0}
 .rhead{padding:10px 12px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:8px}
-.rhead h2{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--dim);white-space:nowrap}
+.rhead h2{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--dim);white-space:nowrap}
 .search{flex:1;display:flex;align-items:center;gap:6px;height:28px;padding:0 9px;border-radius:8px;background:#f3f3f5}
 .search input{width:100%;font-size:12.5px}
 .search input::placeholder{color:var(--dim)}
@@ -170,13 +172,13 @@ main{position:fixed;top:var(--top);right:0;bottom:var(--player);
 .seg:hover{background:#f8f8f9}
 .seg.src{box-shadow:inset 2px 0 0 var(--gold);background:#fefaf6}
 .seg.cur{background:#fafafb}
-.seg.fun{box-shadow:inset 2px 0 0 #7b5cd6}
-.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:750;color:#fff;background:var(--c)}
+.seg.fun{box-shadow:inset 2px 0 0 #3182f6}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:var(--c)}
 .seg-h{display:flex;align-items:baseline;gap:6px}
-.seg-h b{font-size:13.5px;font-weight:750}
+.seg-h b{font-size:13.5px;font-weight:700}
 .seg-h time{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
 .seg.cur .seg-h time{color:var(--ink)}
-.seg-h .fb{font-size:10.5px;font-weight:800;color:#7b5cd6}
+.seg-h .fb{font-size:10.5px;font-weight:700;color:#3182f6}
 .seg p{font-size:13.5px;line-height:1.62;color:var(--ink2);margin-top:3px}
 .seg mark{background:#ffe9a8;color:inherit;border-radius:3px}
 
@@ -187,7 +189,7 @@ main{position:fixed;top:var(--top);right:0;bottom:var(--player);
 @keyframes shimmer{to{background-position:-200% 0}}
 .w.lit{
   font-weight:650;
-  background-image:linear-gradient(100deg,#3f7ce8,#8b5cf6,#d9539b,#e8873f,#2f9e75,#3f7ce8);
+  background-image:linear-gradient(100deg,#3f7ce8,#3fa8e8,#d9539b,#e8873f,#2f9e75,#3f7ce8);
   background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;
@@ -197,7 +199,7 @@ main{position:fixed;top:var(--top);right:0;bottom:var(--player);
 @media (prefers-reduced-motion:reduce){.w.lit{animation:none}}
 
 /* AI 검색 — 이 맥의 구독으로 답한다 */
-.qai{height:28px;padding:0 9px;border-radius:8px;font-size:11.5px;font-weight:750;color:var(--ink2);border:1px solid var(--line);white-space:nowrap}
+.qai{height:28px;padding:0 9px;border-radius:8px;font-size:11.5px;font-weight:700;color:var(--ink2);border:1px solid var(--line);white-space:nowrap}
 .rhead.ai .qai{background:var(--ink);color:#fff;border-color:var(--ink)}
 .rhead.ai .search{background:#f1effa}
 .aians{margin:8px 10px 0;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
@@ -207,7 +209,7 @@ main{position:fixed;top:var(--top);right:0;bottom:var(--player);
 .aians .ax{cursor:pointer;padding:0 2px}
 .aians .at{margin:7px 0 2px;white-space:pre-wrap;color:var(--ink)}
 .aians .think{display:inline-block;margin-top:7px;font-weight:650;
-  background-image:linear-gradient(100deg,#3f7ce8,#8b5cf6,#d9539b,#e8873f,#2f9e75,#3f7ce8);background-size:200% 100%;
+  background-image:linear-gradient(100deg,#3f7ce8,#3fa8e8,#d9539b,#e8873f,#2f9e75,#3f7ce8);background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 1.6s linear infinite}
 .aians .ci{margin-top:7px;padding:6px 9px 6px 10px;border-left:2px solid var(--gold);border-radius:0 8px 8px 0;background:#fbf8f6;cursor:pointer;font-size:12px}
 .aians .ci:hover{background:#f6efe9}
@@ -219,7 +221,7 @@ main{position:fixed;top:var(--top);right:0;bottom:var(--player);
 .stage{position:relative;overflow:hidden;background:var(--bg);touch-action:none}
 body.view-cards .stage{display:none}
 .stage.grab{cursor:grabbing}
-#cv{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform;--eio:cubic-bezier(.32,.72,0,1);
+#cv{position:absolute;top:0;left:0;transform-origin:0 0;   /* will-change:transform 을 두면 판 전체가 한 장의 그림으로 굳어 확대 뒤 글자가 흐렸다(호버해야 다시 그려져 선명) */--eio:cubic-bezier(.32,.72,0,1);
   -webkit-user-select:none;user-select:none}   /* 판을 끌 때 글이 선택되지 않게 */
 #edges{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
 #edges path{fill:none;stroke-width:1.7px;opacity:0;transition:opacity .35s}
@@ -251,51 +253,92 @@ body.view-cards .stage{display:none}
 .frame.in{opacity:1}
 .fhead{position:absolute;left:20px;top:-13px;display:flex;align-items:center;gap:8px;
   padding:4px 12px;border-radius:99px;background:var(--panel);border:1px solid #dcdde1;white-space:nowrap}
-.fhead b{font-size:14px;font-weight:800;letter-spacing:-.01em}
-.fhead .no{font-size:10.5px;font-weight:800;color:var(--dim);letter-spacing:.06em}
-.fhead .pt{font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;background:#f0f0f2;color:#6d727a}
+.fhead b{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.fhead .no{font-size:10.5px;font-weight:700;color:var(--dim);letter-spacing:.06em}
+.fhead .pt{font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:#f0f0f2;color:#6d727a}
 .fhead time{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
 
 /* 멀리서 보면 안건 카드 한 장 — 피그마 379:8314.
-   피그마 수치는 49% 로 본 화면 px 이라, 보드 폭 ÷ 207.407 (--bz) 을 곱해 캔버스 px 로 옮긴다 */
+   피그마 수치는 100% 화면 px 이라, 보드 폭 ÷ 296 (--bz) 을 곱해 캔버스 px 로 옮긴다 */
 .fbig{--z:var(--bz,7);display:flex;opacity:0;transform:scale(.96);pointer-events:none;position:absolute;inset:0;flex-direction:column;justify-content:space-between;
-  align-items:flex-end;padding:calc(18.519px*var(--z));overflow:hidden}
-.fbig .g{display:flex;flex-direction:column;gap:calc(11.111px*var(--z));width:100%}
-.fbig .hg{display:flex;flex-direction:column;gap:calc(3.704px*var(--z));width:100%}
-.fbig .hd{display:flex;align-items:center;justify-content:space-between;gap:calc(8px*var(--z));width:100%}
-.fbig .n{display:flex;align-items:center;gap:calc(3px*var(--z));
-  font-size:calc(8px*var(--z));font-weight:600;letter-spacing:calc(-.0628px*var(--z));color:#222a2a}
-.fbig .n i{flex:none;width:calc(2.357px*var(--z));height:calc(2.357px*var(--z));border-radius:50%}
-.fbig .pts{display:flex;align-items:center;gap:calc(3.704px*var(--z))}
-/* 우측 상단 파트 꼬리표 — 그 안건에서 중점적으로 말한 파트 (모두·ID·UX·VD) */
-.fbig .pt{padding:calc(2.778px*var(--z)) calc(7.407px*var(--z));border-radius:99px;
-  font-size:calc(7.407px*var(--z));font-weight:600;line-height:1.4;letter-spacing:calc(-.1481px*var(--z))}
-.fbig .pt.all{background:radial-gradient(67.5% 67.6% at 50% 50%,#0e0d22 68.7%,#18243d 74.7%,#233c58 80.6%,#2d5473 86.6%,#386b8d 92.6%);color:#e2f0ff}
-.fbig .pt.id{padding-left:calc(9.259px*var(--z));background:radial-gradient(90.4% 128.1% at 50% 0%,#70c2f9 68.7%,#addeff 92.6%);color:#e2f0ff}
-.fbig .pt.ux{background:radial-gradient(70.5% 67.6% at 50% 47%,#b8a0eb 68.7%,#e1adff 92.6%);color:#fdf8d1}
-.fbig .pt.vd{background:radial-gradient(70.5% 67.6% at 50% 47%,#5fc9b4 68.7%,#a9ecdd 92.6%);color:#f1fffb}
-.fbig .t{width:73.2%;font-size:calc(14.815px*var(--z));font-weight:700;line-height:1.4;
-  letter-spacing:calc(-.4444px*var(--z));color:#2a2a2a}
-.fbig .s{width:100%;font-size:calc(9.259px*var(--z));font-weight:400;line-height:1.5;
-  letter-spacing:calc(-.1852px*var(--z));color:#525252}
+  padding:calc(20px*var(--z)) calc(28px*var(--z)) calc(24px*var(--z));overflow:hidden}
+/* 피그마 968:5501 — Agenda N ↕12 제목 ↕16 요약 · 아래 선(여백 20) ↕16 발언자 · 시간. 수치는 100% 화면 px, --z 로 캔버스 px 로 */
+.fbig .g{display:flex;flex-direction:column;gap:calc(12px*var(--z));width:100%}
+.fbig .c{display:flex;flex-direction:column;gap:calc(16px*var(--z))}
+.fbig .hd{display:flex;align-items:center;justify-content:space-between;gap:calc(12px*var(--z));width:100%}
+.fbig .n{font-size:calc(12px*var(--z));font-weight:500;line-height:1.45;letter-spacing:calc(-.24px*var(--z));color:#2d3b48}
+.fbig .hd .more{flex:none;width:calc(24px*var(--z));height:calc(24px*var(--z))}
+.fbig .t{width:100%;font-size:calc(20px*var(--z));font-weight:700;line-height:1.45;letter-spacing:calc(-.4px*var(--z));color:#050a0a}
+.fbig .s{width:100%;font-size:calc(14px*var(--z));font-weight:400;line-height:1.5;letter-spacing:calc(-.28px*var(--z));color:#5b5e61}
 .fbig .t,.fbig .s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.fbig time{font-size:calc(7.407px*var(--z));line-height:1.5;letter-spacing:calc(-.0436px*var(--z));color:#838383;
+.fbig .t{word-break:keep-all}
+/* 구분선은 아래 줄에 붙인다 — 제목이 한 줄인 카드에서 선이 가운데 떠 있지 않게 (요약 ↕20 선 ↕16 발언자) */
+.fbig .ft{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:calc(20px*var(--z));padding-top:calc(16px*var(--z));border-top:calc(1px*var(--z)) solid #dfdfdf}
+.fbig .spk{display:flex;align-items:center}
+.fbig .spk>*{width:calc(24px*var(--z));height:calc(24px*var(--z));border-radius:50%;object-fit:cover;flex:none;
+  box-shadow:0 0 0 calc(1px*var(--z)) #fff;display:grid;place-items:center;color:#fff;font-style:normal;font-size:calc(11px*var(--z));font-weight:600}
+.fbig .spk>*+*{margin-left:calc(-6px*var(--z))}
+.fbig time{font-size:calc(11px*var(--z));font-weight:500;line-height:1.45;letter-spacing:calc(-.22px*var(--z));color:#757575;
   font-variant-numeric:tabular-nums}
 #cv.lod .fbig{opacity:1;transform:none}
 #cv.lod .node{opacity:0!important;transform:scale(.97);pointer-events:none}
 .fhead{transition:opacity .3s}
 #cv.lod path,#cv.lod text{opacity:0!important}   /* 썸네일에서는 보드 안쪽 선을 모두 감춘다 */
-#cv.lod .frame{left:var(--lx)!important;width:calc(207.407px*var(--bz,7))!important;
-  height:calc(159.519px*var(--bz,7))!important;background:#fff;border:0;
-  border-radius:calc(18.519px*var(--bz,7));
-  box-shadow:0 calc(.727px*var(--bz,7)) calc(1.819px*var(--bz,7)) rgba(0,0,0,.12)}
+#cv.lod .frame{left:var(--lx)!important;top:var(--ly,1000px)!important;width:calc(296px*var(--bz,7))!important;
+  height:calc(257px*var(--bz,7))!important;background:#fff;border:0;
+  border-radius:calc(24px*var(--bz,7));
+  box-shadow:0 calc(1px*var(--bz,7)) calc(3px*var(--bz,7)) rgba(0,0,0,.10)}
 /* 썸네일 ↔ 펼친 보드 — 자리·크기를 끌고 다니면 글자까지 기어가 보인다.
    판은 색과 모서리만 녹이고, 속은 살짝 커지며 겹쳐 바뀐다 (첫 그림에는 걸지 않는다) */
 #cv.anim .frame{transition:background .34s var(--eio),box-shadow .34s var(--eio),
   border-radius .34s var(--eio),opacity .34s}
-#cv.anim .node{transition:opacity .26s cubic-bezier(.4,0,.2,1),transform .36s var(--eio),filter .18s}
+#cv.anim .node{transition:opacity .32s cubic-bezier(.4,0,.2,1),transform .5s cubic-bezier(.22,1,.36,1),filter .18s}
 #cv.anim .fbig{transition:opacity .26s cubic-bezier(.4,0,.2,1),transform .36s var(--eio)}
 #cv.anim .neck{transition:opacity .26s}
+/* 들여다보는 중간 단계 — 상자가 다 커질 때까지는 그 안건의 제목(쟁점 카드)만 서 있고,
+   나머지 카드와 선은 그 다음에 들어온다. 접을 때는 이 단계가 없다 — 한꺼번에 걷힌다 */
+#cv.opening .node{opacity:0!important;transform:translateY(14px)}
+#cv.opening .node.lead{opacity:1!important;transform:none}
+#cv.opening .hug{opacity:0}
+#cv.opening #edges{opacity:0}
+#edges{transition:opacity .3s cubic-bezier(.3,0,.2,1)}
+/* 대립 — 두 주장 카드 사이: 불꽃(번호) 위, 양방향 화살표는 카드 가운데 높이 */
+.clash{position:absolute;z-index:4;width:var(--gw);height:0;transform:translateX(-50%);pointer-events:none;
+  transition:opacity .3s cubic-bezier(.3,0,.2,1)}
+.clash .ar{position:absolute;left:50%;top:0;width:calc(var(--gw) * .76);height:auto;aspect-ratio:540/92;transform:translate(-50%,-50%)}
+.clash .fl{position:absolute;left:50%;bottom:10px;width:30px;height:40px;transform:translateX(-50%)}   /* 원본 비율 — 카드 폭의 약 0.09 */
+.clash .fl svg{display:block;width:100%;height:100%}
+.clash .fl{pointer-events:auto;cursor:default}
+/* 불꽃에 올리면 무엇이 갈렸는지 'A vs B'로 — 판 배율과 무관하게 화면에서 13px */
+.clash .vs{position:absolute;left:50%;bottom:calc(10px + 40px + 8px);transform:translateX(-50%) scale(calc(1/var(--vz,1)));transform-origin:50% 100%;
+  padding:7px 11px;border-radius:10px;background:#191f28;color:#fff;font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .15s}
+.clash:has(.fl:hover) .vs{opacity:1}
+.clash .fl b{position:absolute;left:0;right:0;top:61.5%;transform:translateY(-50%);text-align:center;font-size:14.5px;font-weight:700;line-height:1;color:#fff}
+#cv.lod .clash,#cv.opening .clash{opacity:0}
+#cv.lod.diving .frame:not(.aim),#cv.lod.diving .neck{opacity:0!important;transition:opacity .4s ease}   /* 흰 장 둘레에 배경만 남게 — 옆 카드 · 목은 걷는다 */   /* 들어가는 동안 나머지 카드는 물러난다 */
+#cv.lod.diving .frame.aim{z-index:4}
+.clash.ping .fl{animation:cping 1.2s cubic-bezier(.22,1,.36,1) 2}
+@keyframes cping{0%{filter:drop-shadow(0 0 0 rgba(239,71,87,0))}40%{filter:drop-shadow(0 0 10px rgba(239,71,87,.85));transform:translateX(-50%) scale(1.25)}100%{filter:drop-shadow(0 0 0 rgba(239,71,87,0));transform:translateX(-50%)}}
+/* 가리킨 썸네일 — 파란 테두리와 그림자로 '이 카드가 열린다'. 미리 보기 구간에서는 떠오르고 나머지는 물러난다 */
+#cv.lod .frame{cursor:pointer;transform-origin:50% 50%}   /* 돋보기 커서는 쓰지 않는다 */
+/* 위계: 쉼(그림자 1단) → 가리킴(그림자 2단, 테두리 없음) → 미리 보기(살짝 커짐 + 나머지 물러남) */
+#cv.lod .frame.aim{box-shadow:0 calc(4px*var(--bz,7)) calc(16px*var(--bz,7)) rgba(25,31,40,.10),
+  0 calc(1px*var(--bz,7)) calc(3px*var(--bz,7)) rgba(25,31,40,.06)}
+#cv.lod.pre .frame.aim{z-index:4;box-shadow:0 0 0 calc(36px*var(--pre,0)/var(--vz,.18)) #fff,
+  0 calc(8px/var(--vz,.18)) calc(30px/var(--vz,.18)) calc(36px*var(--pre,0)/var(--vz,.18)) rgba(25,31,40,.10)}
+#cv.lod.pre .frame:not(.aim){opacity:calc(1 - .5*var(--pre,0))}
+#cv.post .node,#cv.post .clash{opacity:calc(1 - .45*var(--post,0))}
+#cv.post .frame{opacity:calc(1 - .25*var(--post,0))}
+#cv.anim.lod .frame{transition:background .34s var(--eio),border-radius .34s var(--eio),
+  box-shadow .42s cubic-bezier(.65,0,.35,1),opacity .42s cubic-bezier(.65,0,.35,1),transform .42s cubic-bezier(.65,0,.35,1)}
+/* 미리 보기 중 — 손이 먼저 가도 대지는 천천히 따라온다(쫀득하게, 튕김 없이) */
+#cv.anim.lod.pre .frame{transition:background .34s var(--eio),border-radius .34s var(--eio),
+  box-shadow .75s cubic-bezier(.22,1,.36,1),opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+/* 손을 놓아 되돌아갈 때 — 같은 길을 오버슈트 없이 진득하게 */
+#cv.anim.lod.settle .frame{transition:background .34s var(--eio),border-radius .34s var(--eio),
+  box-shadow .62s cubic-bezier(.83,0,.17,1),opacity .62s cubic-bezier(.83,0,.17,1),transform .62s cubic-bezier(.83,0,.17,1)}
+#cv.lod .frame.aim{z-index:4}                        /* 넓어지는 대지는 양옆 카드를 잇는 선(목)보다 위 */
 
 .node{position:absolute;cursor:pointer;opacity:0;transform:scale(.94);
   transition:opacity .3s,transform .3s,filter .18s}
@@ -312,31 +355,31 @@ body.view-cards .stage{display:none}
 body.view-cards .cards{display:block}
 .cgrid{max-width:860px;margin:0 auto;display:grid;gap:12px}
 .cbrief{max-width:860px;margin:0 auto 10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.cbrief .lb{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.07em;color:var(--dim)}
-.cbrief .kd{font-size:10.5px;font-weight:800;letter-spacing:0;padding:2px 8px;border-radius:99px;background:var(--ink);color:#fff}
+.cbrief .lb{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.07em;color:var(--dim)}
+.cbrief .kd{font-size:10.5px;font-weight:700;letter-spacing:0;padding:2px 8px;border-radius:99px;background:var(--ink);color:#fff}
 .cbrief .kd+.kd{background:#ececed;color:var(--ink2)}
-.cbrief h2{margin-top:7px;font-size:16px;font-weight:780;line-height:1.55;letter-spacing:-.02em}
+.cbrief h2{margin-top:7px;font-size:16px;font-weight:700;line-height:1.55;letter-spacing:-.02em}
 .cbrief .fc{margin-top:11px;display:grid;gap:4px}
 .cbrief .fc button{display:flex;align-items:baseline;gap:8px;text-align:left;padding:6px 8px;border-radius:8px;font-size:12.5px;color:var(--ink);line-height:1.5}
 .cbrief .fc button:hover{background:#f1f1f3}
-.cbrief .fc b{font-size:10px;font-weight:800;color:var(--dim);letter-spacing:.04em;white-space:nowrap}
-.cbrief .fc i{margin-left:auto;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.05em;white-space:nowrap}
+.cbrief .fc b{font-size:10px;font-weight:700;color:var(--dim);letter-spacing:.04em;white-space:nowrap}
+.cbrief .fc i{margin-left:auto;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.05em;white-space:nowrap}
 .cbrief .fc i.decision{color:var(--gold)} .cbrief .fc i.conditional{color:#c07d22} .cbrief .fc i.open{color:#8d9299}
 .cbrief .mm{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--dim)}
 .cbrief .mm b{color:var(--ink2);font-weight:700}
 .ctodo{max-width:860px;margin:0 auto 10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
 .ctodo:empty{display:none}
-.ctodo .lb{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.07em;color:var(--dim)}
-.ctodo .lb b{font-weight:800;color:var(--ink2)}
+.ctodo .lb{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.07em;color:var(--dim)}
+.ctodo .lb b{font-weight:700;color:var(--ink2)}
 .ctodo ol{margin-top:9px;display:grid;gap:2px}
 .ctodo li{display:flex;align-items:baseline;gap:10px;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:13px;line-height:1.5}
 .ctodo li:hover{background:#f1f1f3}
 .ctodo li>span:first-child{flex:1;letter-spacing:-.01em}
-.ctodo li em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--dim);white-space:nowrap}
-.ctodo li .ow{font-size:11px;font-weight:750;color:var(--ink);background:#ececed;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.ctodo li em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--dim);white-space:nowrap}
+.ctodo li .ow{font-size:11px;font-weight:700;color:var(--ink);background:#ececed;border-radius:99px;padding:2px 9px;white-space:nowrap}
 .ctodo li .ow.none{color:var(--dim);background:transparent;border:1px dashed var(--line);font-weight:700}
 .cbar{max-width:860px;margin:0 auto 12px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
-.cbar b{color:var(--ink2);font-weight:750}
+.cbar b{color:var(--ink2);font-weight:700}
 .cbar button{margin-left:auto;height:28px;padding:0 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);
   font-size:12px;font-weight:650;color:var(--ink2)}
 .cbar button+button{margin-left:0}
@@ -367,18 +410,18 @@ body.view-cards .cards{display:block}
 .xp>ul{margin-top:0}
 @media (prefers-reduced-motion:reduce){.xp>summary .ar{transition:none}}
 .sc>header{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;margin-bottom:10px}
-.sc .no{font-size:10.5px;font-weight:800;color:var(--dim);letter-spacing:.06em}
-.sc h3{font-size:16px;font-weight:800;letter-spacing:-.02em}
-.sc .pt{font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;background:#f0f0f2;color:#6d727a}
+.sc .no{font-size:10.5px;font-weight:700;color:var(--dim);letter-spacing:.06em}
+.sc h3{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.sc .pt{font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:#f0f0f2;color:#6d727a}
 .sc>header time{margin-left:auto;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
 .sc .q{padding:9px 11px;border-radius:10px;background:var(--ink);color:#fff;cursor:pointer}
-.sc .q em{display:block;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.07em;color:rgba(255,255,255,.55);margin-bottom:3px}
-.sc .q b{font-size:13.5px;font-weight:750;line-height:1.45}
+.sc .q em{display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.07em;color:rgba(255,255,255,.55);margin-bottom:3px}
+.sc .q b{font-size:13.5px;font-weight:700;line-height:1.45}
 .sc ul{list-style:none;margin-top:9px}
 .sc li{position:relative;padding:6px 0 6px 13px;cursor:pointer;border-radius:8px}
 .sc li:hover{background:#f7f7f9}
 .sc li:before{content:"";position:absolute;left:2px;top:13px;width:6px;height:6px;border-radius:99px}
-.sc li>span{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;margin-bottom:2px}
+.sc li>span{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;margin-bottom:2px}
 .sc li>b{display:block;font-size:13px;font-weight:700;line-height:1.5}
 .sc li>i{display:block;font-style:normal;font-size:11px;color:var(--dim);margin-top:3px}
 .sc li ul{margin-top:2px;margin-left:9px;border-left:1px solid var(--line2);padding-left:7px}
@@ -390,10 +433,10 @@ body.view-cards .cards{display:block}
 .sc li.open:before{background:#9aa0a8} .sc li.open>span{color:#6f747c}
 .sc .cf{margin-top:9px;padding:8px 11px;border-radius:10px;border:1.5px dashed var(--red);
   font-size:12px;line-height:1.55;color:var(--ink2)}
-.sc .cf em{font-style:normal;font-weight:800;color:var(--red);font-size:10px;letter-spacing:.06em;display:block;margin-bottom:3px}
+.sc .cf em{font-style:normal;font-weight:700;color:var(--red);font-size:10px;letter-spacing:.06em;display:block;margin-bottom:3px}
 .sc .res{margin-top:10px;padding:10px 12px;border-radius:11px;cursor:pointer}
-.sc .res em{display:block;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.07em;margin-bottom:3px}
-.sc .res b{font-size:13.5px;font-weight:800;line-height:1.45}
+.sc .res em{display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.07em;margin-bottom:3px}
+.sc .res b{font-size:13.5px;font-weight:700;line-height:1.45}
 .sc .res.decision{background:var(--gold);color:#fff}
 .sc .res.decision em{color:rgba(255,255,255,.75)}
 .sc .res.conditional{border:2px dashed var(--gold);color:var(--gold)}
@@ -405,7 +448,7 @@ body.view-cards .cards{display:block}
 .legend b{font-weight:650}
 .legend i{display:inline-block;width:16px;height:0;border-top:2px solid;vertical-align:middle;margin-right:5px}
 .legend .sw{display:inline-block;width:9px;height:9px;border-radius:3px;vertical-align:middle;margin-right:5px}
-.zoom{position:absolute;right:16px;bottom:16px;z-index:6;display:flex;align-items:center;gap:2px;padding:4px;
+.zoom{position:absolute;right:16px;bottom:16px;z-index:8;display:flex;align-items:center;gap:2px;padding:4px;
   border-radius:11px;background:var(--panel);border:1px solid var(--line)}
 .zoom button{width:28px;height:28px;border-radius:7px;font-size:14px;color:var(--dim)}
 .zoom button:hover{background:#f2f2f4;color:var(--ink)}
@@ -415,7 +458,7 @@ body.view-cards .cards{display:block}
   text-align:center;padding:30px;gap:0}
 body.nomap .blank{display:grid}
 body.nomap .legend,body.nomap .zoom,body.nomap .lodtip{display:none}
-.blank b{font-size:15px;font-weight:800}
+.blank b{font-size:15px;font-weight:700}
 .blank p{margin-top:9px;font-size:13px;line-height:1.7;color:var(--dim)}
 .blank p.s{margin-top:11px;font-size:11.5px;color:#aeb1b7}
 .blank code{margin-top:16px;padding:9px 13px;border-radius:9px;background:var(--panel);
@@ -438,7 +481,7 @@ body.nomap .legend,body.nomap .zoom,body.nomap .lodtip{display:none}
 .sheet.on{display:grid}
 .sheet .box{width:min(460px,88vw);padding:22px;border-radius:16px;background:var(--panel);
   border:1px solid var(--line);box-shadow:0 12px 40px rgba(20,22,28,.28)}
-.sheet h3{font-size:16px;font-weight:800}
+.sheet h3{font-size:16px;font-weight:700}
 .sheet p{margin-top:8px;font-size:12.5px;line-height:1.7;color:var(--dim)}
 .sheet input{width:100%;margin-top:14px;height:36px;padding:0 11px;border-radius:9px;
   border:1px solid var(--line);font-size:13px}
@@ -463,11 +506,12 @@ body.making .legend{display:none}
 /* ---------- 드롭존 ---------- */
 .drop{position:fixed;inset:var(--top) 0 0 0;z-index:40;display:none;place-items:center;background:var(--bg)}
 body.idle .drop,.drop.over{display:grid}
+body.pending .drop:not(.over){display:none}
 .drop.over{background:#eaf0fd}
 .dz{width:min(580px,86vw);text-align:center;padding:44px 34px;border-radius:20px;
   border:1.5px dashed #c9cbd1;background:var(--panel)}
 .drop.over .dz{border-color:var(--blue)}
-.dz h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.dz h1{font-size:22px;font-weight:700;letter-spacing:-.02em}
 .dz .sub{margin-top:9px;font-size:13.5px;line-height:1.7;color:var(--dim)}
 .dz .btns{margin-top:22px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .dz .big{height:38px;padding:0 18px;border-radius:10px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700}
@@ -476,7 +520,7 @@ body.idle .drop,.drop.over{display:grid}
 .mlist button{display:flex;align-items:baseline;gap:9px;padding:10px 13px;border-radius:11px;
   border:1px solid var(--line);background:var(--panel)}
 .mlist button:hover{border-color:#c9cbd1;background:#fafafb}
-.mlist b{font-size:13.5px;font-weight:750}
+.mlist b{font-size:13.5px;font-weight:700}
 .mlist time{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
 .mlist i{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--dim)}
 .dz .note{margin-top:16px;font-size:11.5px;line-height:1.6;color:#a7aab1}
@@ -497,7 +541,7 @@ body.noaudio .player{display:none}
 .bar .rail2{position:absolute;left:0;right:0;height:4px;border-radius:99px;background:var(--line)}
 .bar .fill{position:absolute;left:0;height:4px;width:0;border-radius:99px;background:var(--ink)}
 .bar .mk{position:absolute;top:2px;width:8px;height:8px;margin-left:-4px;border-radius:99px;
-  background:#7b5cd6;border:1.5px solid #fff}
+  background:#3182f6;border:1.5px solid #fff}
 .tm{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
 .now{max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--dim)}
 
@@ -521,19 +565,15 @@ body.noaudio .player{display:none}
 
 /* =====================================================================
    새 홈(index.html)과 같은 디자인 언어 — 모바일 앱 컨셉
-   밝은 배경 · 테두리 대신 옅은 면과 그림자 · 알약형 버튼 · SF Pro +KR
+   밝은 배경 · 테두리 대신 옅은 면과 그림자 · 알약형 버튼 · Pretendard
    위의 규칙을 지우지 않고 여기서 덮는다
    ===================================================================== */
-@font-face{font-family:SFKR;font-weight:400;src:local("SF Pro +KR Display Regular"),local("SFProKR-Regular")}
-@font-face{font-family:SFKR;font-weight:500;src:local("SF Pro +KR Display Medium"),local("SFProKR-Medium")}
-@font-face{font-family:SFKR;font-weight:600;src:local("SF Pro +KR Display Semibold"),local("SFProKR-Semibold")}
-@font-face{font-family:SFKR;font-weight:700;src:local("SF Pro +KR Display Bold"),local("SFProKR-Bold")}
 :root{
   --bg:#fcfcfe; --panel:#fff; --line:#e4eaf2; --line2:#eef1f6; --card:#f2f5fa; --chip:#e4eaf2; --navy:#2d3b48;
   --ink:#050a0a; --ink2:#3b3b3b; --dim:#757575; --dim2:#a3a3a3; --dark:#222a2a;
-  --blue:#4b87e9; --green:#2f9e5b; --red:#e0443e; --amber:#d9892b; --violet:#8a6fd1; --gray:#8d9299; --gold:#4b87e9;
+  --blue:#4b87e9; --green:#2f9e5b; --red:#e0443e; --amber:#d9892b; --violet:#3182f6; --gray:#8d9299; --gold:#4b87e9;
   --soft:0 0 0 1px rgba(40,39,51,.05),0 4px 16px rgba(40,39,51,.06);
-  --font:SFKR,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,sans-serif;
+  --font:IrisKo,-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,system-ui,sans-serif;
 }
 body{letter-spacing:-.01em;word-break:keep-all}
 b,h2,h3,h4,h5{font-weight:600}
@@ -692,13 +732,41 @@ b,h2,h3,h4,h5{font-weight:600}
   box-shadow:0 0 0 2px rgba(40,39,51,.04),0 24px 60px rgba(40,39,51,.08)}
 .frame.grow{transition:transform .46s cubic-bezier(.34,1.2,.5,1),border-radius .46s cubic-bezier(.3,0,.2,1);transform:none;border-radius:64px}
 .frame.seed .fbig,.frame.seed .fhead{opacity:0}
-.fbig>*{opacity:0;transform:translateY(10px)}
-.frame.wrote .fbig>*{opacity:1;transform:none;transition:opacity .26s cubic-bezier(.3,0,.2,1),transform .26s cubic-bezier(.3,0,.2,1)}
+.fbig>*{opacity:0;transform:translateY(10px) scale(var(--lodf,1))}
+.frame.wrote .fbig>*{opacity:1;transform:scale(var(--lodf,1));transition:opacity .26s cubic-bezier(.3,0,.2,1),transform .26s cubic-bezier(.3,0,.2,1)}
+/* 글 덩어리는 왼쪽 위에, 시각은 오른쪽 아래에 박아 둔 채로 줄어든다 — 글자는 한 자도 다시 짜이지 않는다 */
+.fbig .g{transform-origin:0 0}
+.fbig time{transform-origin:100% 100%}
 .frame.wrote .fbig>*:nth-child(2){transition-delay:.06s}
 .frame.wrote .fbig>*:nth-child(3){transition-delay:.12s}
+/* 들여다보기 — 누른 안건 카드가 제자리에서 경계만 넓혀 화면을 채우고, 그 복판에 안건 이름이 선다.
+   다 차면 그 뒤에서 판이 펼쳐지고 이 흰 장은 걷힌다 (접을 때는 쓰지 않는다) */
+/* 손을 놓은 자리에서 한 번에 이어지게 — 카드 위로 곧바로 덮이고(0.18초), 한 곡선으로 감속하며 화면을 채운다 */
+.openx{--sw:cubic-bezier(.32,.72,0,1);position:absolute;z-index:7;display:grid;place-items:center;overflow:hidden;pointer-events:none;
+  background:#fff;box-shadow:0 10px 36px rgba(35,45,65,.18);opacity:0;
+  transition:left .72s var(--sw),top .72s var(--sw),width .72s var(--sw),height .72s var(--sw),
+    border-radius .72s var(--sw),box-shadow .72s var(--sw),opacity .18s cubic-bezier(.4,0,.2,1)}
+.openx.full{box-shadow:0 0 0 rgba(35,45,65,0);opacity:1}   /* 자리 · 크기 · 모서리는 openFlow 의 애니메이션이 정한다 */
+/* 피그마 975:6786 — 흰 장은 화면을 다 채우지 않고 둘레에 배경을 남긴다(모서리 20).
+   가운데에 Agenda N ↕21 제목 ↕36 한 줄 요약, 아래쪽에 하늘빛 번짐 */
+.openx::before{content:"";position:absolute;left:-2%;width:104%;height:104%;bottom:-21%;
+  background:url(assets/openglow.svg) center/100% 100% no-repeat;pointer-events:none}
+.openx .oxt{position:relative;display:flex;flex-direction:column;align-items:center;gap:36px;width:min(372px,80%);text-align:center;word-break:keep-all;
+  opacity:0;transform:translateY(8px) scale(.98);transition:opacity .4s cubic-bezier(.4,0,.2,1),transform .6s var(--sw)}
+.openx .oxt .hd{display:flex;flex-direction:column;gap:21px;width:100%}
+.openx .oxt i{font-style:normal;font-size:12px;font-weight:500;line-height:1.45;letter-spacing:-.24px;color:#2d3b48}
+.openx .oxt b{font-size:22px;font-weight:700;line-height:1.45;letter-spacing:-.44px;color:#000}
+.openx .oxt p{font-size:12px;font-weight:500;line-height:1.5;letter-spacing:-.24px;color:#5b5e61}
+.openx .oxt p:empty{display:none}
+.openx.say .oxt{opacity:1;transform:none}
+.openx.gone{opacity:0;transition:opacity .42s cubic-bezier(.4,0,.2,1)}
+.openx.gone .oxt{opacity:0;transform:translateY(-6px) scale(1.02);transition:opacity .3s,transform .5s var(--sw)}
 /* 카드에서 다음 카드로 내려가는 목과 방울 */
 .neck{position:absolute;height:calc(1px*var(--bz,7));border-radius:99px;background:#c0ceed;transform-origin:0 50%;transform:scaleX(0);transition:transform .3s cubic-bezier(.3,0,.2,1)}
 .neck.on{transform:scaleX(1)}
+.neck.v{height:auto;width:calc(1px*var(--bz,7));margin:0 0 0 -1px!important;transform-origin:50% 0;transform:scaleY(0)}
+.neck.v.on{transform:scaleY(1)}
+.neck.rev{transform-origin:100% 50%}
 .bud{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fff;
   box-shadow:0 0 0 3px rgba(40,39,51,.05),0 18px 40px rgba(40,39,51,.16);opacity:0}
 .bud.on{opacity:1;transition:transform .34s cubic-bezier(.3,0,.2,1),opacity .2s}
@@ -740,10 +808,9 @@ body.norail .rail,body.norail .rz-x{display:none}
    ===================================================================== */
 .node{width:320px;padding:18px 20px 20px;border:0;border-radius:20px;box-shadow:none;
   display:flex;align-items:center;gap:0;
-  background:radial-gradient(175.5px 71.1px at 145.2px 121.6px, #c5d1e8 3.37%, #dfe5f5 23.79%, #f5f8ff 100%);
-  background-size:100% 100%;
+  background:#fff;
   filter:drop-shadow(0 2px 5px rgba(0,0,0,.12));
-  font-family:SFKR,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,sans-serif}
+  font-family:IrisKo,-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,system-ui,sans-serif}
 .node:hover{box-shadow:none;filter:drop-shadow(0 6px 16px rgba(0,0,0,.2))}
 .node .tx{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
 .node .who{width:20px;height:20px;border-radius:50%;object-fit:cover;margin-bottom:8px;flex:none}
@@ -779,6 +846,9 @@ body.norail .rail,body.norail .rz-x{display:none}
 .frame{border:0;border-radius:41px;background:#e4eaf2;box-shadow:inset 0 0 0 1px #f0f0f0}
 .stage{background:linear-gradient(180deg,#f2f5fa 78.07%,#f2f1fb 100%)}
 /* 보드가 불투명하니 선은 보드 위, 카드는 선 위로 */
+/* 판으로 밀고 들어가는 연출이 넓은 캔버스를 통째로 키운다 — 캔버스를 자기 레이어에 고정하고 판의 그리기를 가둬,
+   그 순간 화면 다른 곳(원문 · 머리말)까지 다시 그려지며 깜빡이지 않게 */
+.stage{contain:layout paint;isolation:isolate}
 .frame{z-index:1} #edges{z-index:2} .neck,.hug{z-index:2} .node{z-index:3}
 /* 고른 카드 — 테두리 대신 카드가 눌린 것처럼 살짝 어두워진다 */
 .node.sel{filter:drop-shadow(0 1px 3px rgba(0,0,0,.14)) brightness(.93) saturate(1.06);transform:translateY(1px)}
@@ -821,13 +891,13 @@ body.following .followtip{display:none}
    카드 · 보드 — 피그마 219:11120 그대로.
    피그마는 49% 축척으로 그려졌다. 1/0.49 를 곱해 100% 치수로 옮긴다.
    =================================================================== */
-.node{width:320px;padding:24.8px;border-radius:33px;gap:8.3px;
-  background:radial-gradient(43.2% 64.5% at 49.8% 56.5%, #eaf0fb 3%, #f5f8ff 100%);
+.node{width:320px;padding:24.8px;border-radius:20px;gap:8.3px;
+  background:#fff;                      /* 주장 카드는 흰 카드 — 회청 그라디언트는 쓰지 않는다 */
   filter:drop-shadow(0 1.6px 4px rgba(0,0,0,.12))}
 .node:hover{filter:drop-shadow(0 4px 11px rgba(0,0,0,.18))}
 .node .who{width:33px;height:33px;margin:0}
 .node .tx{gap:8.3px}
-.node h4{font-size:20.6px;font-weight:600;line-height:1.4;letter-spacing:-.62px;color:#2a2a2a}
+.node h4{font-size:18px;font-weight:600;line-height:1.45;letter-spacing:-.4px;color:#2a2a2a}   /* 카드 글은 본문 역할 — 제목도 본문보다 한 단계만 크게 */
 .node p{font-size:16.5px;font-weight:400;line-height:1.5;letter-spacing:-.1px;color:#525252}
 .node .k{gap:6.2px;font-size:16.5px;font-weight:600;line-height:1.2;letter-spacing:-.13px}
 .node .k:before{width:4.9px;height:4.9px}
@@ -837,10 +907,13 @@ body.following .followtip{display:none}
 .node.issue .k{gap:4.9px}
 .node.issue h4{font-weight:500;line-height:1.4;letter-spacing:-.62px;color:#fff}
 
-.node.res{width:320px;padding:24.8px;border-radius:33px;gap:8.3px;box-shadow:none;
+.node.res{width:320px;padding:24.8px;border-radius:20px;gap:8.3px;box-shadow:none;
   background:radial-gradient(60% 60% at 50% 40%, #87d1ff 0%, #aedeff 49%, #d6ebff 98%);
   filter:drop-shadow(0 1.6px 4px rgba(0,0,0,.12))}
 .node.res .k{color:#1e6a98}
+.node.res .k:before{display:none}                     /* 점 대신 깃발 */
+.node.res .k .flag{width:1.15em;height:1.15em;flex:none;margin-right:3px}
+.node.res.undone .k .flag{color:#2a2a2a}              /* 미결은 검은 선 깃발 (피그마) */
 .node.res h4{font-size:20.6px;font-weight:600;line-height:1.4;letter-spacing:-.62px;color:#1e6a98}
 
 
@@ -857,18 +930,83 @@ body.following .followtip{display:none}
 /* 줌 표시 · 전체 보기 — 피그마 142:8620 / 142:8623 */
 body.embed .zoom{right:16px;top:16px;bottom:auto;gap:4px;height:auto;padding:0;
   border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
-body.embed .zoom #zin,body.embed .zoom #zout{display:none}
+/* ＋ − 는 숨기지 않는다 — UT 에서 9명 중 6명이 확대하는 방법을 못 찾았다 (휠은 화면을 옮기기만 한다) */
+body.embed .zoom #zin,body.embed .zoom #zout{display:grid;place-items:center;width:28.8px;min-width:0;height:28.8px;padding:0;
+  border-radius:99px;background-color:rgba(255,255,255,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  box-shadow:inset 0 0 0 1px #e2e2e2;font-size:14px;font-weight:500;line-height:1;color:#2d3b48}
+body.embed .zoom #zin:hover,body.embed .zoom #zout:hover{background-color:#fff}
+body.embed .zoom #zin{order:-2}body.embed .zoom #zout{order:-1}
 body.embed .zoom .lv,body.embed .zoom .fs{height:28.8px;border-radius:99px;
   background-color:rgba(255,255,255,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
   box-shadow:inset 0 0 0 1px #e2e2e2,0 0 12px rgba(255,255,255,.1);
   font-size:9.6px;font-weight:600;letter-spacing:-.08px;color:#2d3b48}
-body.embed .zoom .lv{display:inline-flex;align-items:center;gap:6px;width:auto;min-width:0;padding:0 12px}
-body.embed .zoom .lv:after{content:'';width:8.8px;height:4.8px;flex:none;
+body.embed .zoom .lv{display:inline-flex;align-items:center;gap:6px;width:auto;min-width:0;padding:0 10px;cursor:default;font-variant-numeric:tabular-nums;background-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;color:#8b95a1!important}
+body.embed .zoom .lv:after{display:none;content:'';width:8.8px;height:4.8px;flex:none;
   background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='11'%20height='6'%20viewBox='0%200%2011%206'%3E%3Cpath%20d='M1%201l4.5%204L10%201'%20fill='none'%20stroke='%232d3b48'%20stroke-width='1.3'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/8.8px 4.8px}
 body.embed .zoom .fs{width:28.8px;padding:0;
   background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='12'%20height='12'%20viewBox='0%200%2012%2012'%3E%3Cpath%20d='M7.4%201h3.6v3.6M11%201%207%205M4.6%2011H1V7.4M1%2011l4-4'%20fill='none'%20stroke='%232d3b48'%20stroke-width='1.25'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;
   background-position:center;background-size:9.6px 9.6px}
 body.embed .zoom .lv:hover,body.embed .zoom .fs:hover{background-color:#fff;color:#2d3b48}
+
+/* 지금 보는 안건 — 펼친 판에서는 안건 이름이 화면 밖으로 밀려난다.
+   UT 에서 확대한 9명 중 6명이 옆 안건을 읽고 끝냈다(심각도 4). 그래서 이름을 왼쪽 위에 붙여 둔다 */
+.nowsec{position:absolute;left:16px;top:16px;z-index:6;display:flex;align-items:center;gap:8px;
+  max-width:calc(100% - 200px);height:32px;padding:0 14px 0 6px;border-radius:99px;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:inset 0 0 0 1px #e2e2e2,0 2px 10px rgba(35,45,65,.06);
+  opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1);border:0;font:inherit;cursor:pointer}
+.nowsec.on{opacity:1;transform:none;pointer-events:auto}
+.nowsec:hover{background:#fff}
+.nowsec .cv{flex:none;margin-left:-2px;color:#757575;transition:transform .2s}
+.nowsec[aria-expanded=true] .cv{transform:rotate(180deg)}
+.nowsec i{flex:none;display:grid;place-items:center;height:22px;padding:0 8px;border-radius:99px;
+  background:#222a2a;color:#fff;font-style:normal;font-size:11px;font-weight:600;letter-spacing:-.1px}
+.nowsec b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:13px;font-weight:600;letter-spacing:-.3px;color:#2a2a2a}
+body.agendamap .nowsec{display:none}
+
+/* ---------- 플로우 맵 너비 구간 — iframe 폭이 곧 맵 폭이라 미디어 쿼리가 맵에 그대로 걸린다 ----------
+   ≥900 데스크톱 · 600–899 태블릿(원문이 접힌 좁은 노트북 포함) · <600 모바일 */
+@media (max-width:899px){
+  .followtip{max-width:min(340px,86vw)}
+  .nowsec{max-width:calc(100% - 180px)}
+}
+@media (max-width:599px){
+  .nowsec{left:10px;top:10px;max-width:calc(100% - 150px);height:30px}
+  .nowsec b{font-size:12.5px}
+  body.embed .zoom{right:10px;top:10px}
+  .followwrap{bottom:12px;width:calc(100% - 32px)}
+  .followwrap:before{width:120%;margin-left:-60%}
+  .zoomtip .follow{font-size:13px}
+  .followtip{font-size:12px;line-height:1.55}
+  .followwrap:not(.zoomtip) .followtip{display:none}    /* 좁으면 '실시간 확인하기' 설명은 버튼으로 충분하다 */
+}
+/* 손가락으로 쓰는 화면 — 누를 곳을 44px 로 */
+/* 줌 묶음 — 따로 떠 있던 동그라미 넷이 간격도 높이도 제각각이었다. 한 알약 안에 − 배율 ＋ | ⤢ 로 같은 칸에 세운다 */
+/* '실시간 확인하기' — 알약 단추가 아니라 안내문의 머리말이다('확대하여 자세히 보기'와 같은 꼴).
+   누르면 따라가기가 켜지는 기능은 살려 두되, 글자로만 보이게 한다 */
+.followwrap:not(.zoomtip) .follow{height:auto;padding:0;border-radius:0;overflow:visible;background:none;box-shadow:none;
+  font-size:clamp(12.5px,calc(8.2px*var(--uiz,1)),15px);font-weight:600;letter-spacing:-.2px;color:#5f6d7e;
+  text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .15s}
+.followwrap:not(.zoomtip) .follow:hover{background:none;text-decoration-color:currentColor}
+.followwrap:not(.zoomtip) .follow:after,.followwrap:not(.zoomtip) .follow:before{display:none}
+.followwrap:not(.zoomtip){gap:calc(5px*var(--uiz,1))}
+body.embed .zoom{display:flex;align-items:center;gap:0;height:36px;padding:0 4px;border-radius:99px;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:inset 0 0 0 1px #e5e8eb,0 2px 10px rgba(35,45,65,.06)}
+body.embed .zoom #zin,body.embed .zoom #zout,body.embed .zoom .fs,body.embed .zoom .lv{
+  display:grid;place-items:center;width:28px;min-width:0;height:28px;margin:0;padding:0;border-radius:99px;
+  background-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.embed .zoom #zin:hover,body.embed .zoom #zout:hover,body.embed .zoom .fs:hover{background-color:#f2f4f6!important}
+body.embed .zoom #zout{order:1}body.embed .zoom .lv{order:2;width:44px;font-size:11.5px;font-weight:600;color:#4e5968!important}
+body.embed .zoom #zin{order:3}
+body.embed .zoom .fs{order:5}
+body.embed .zoom:after{content:'';order:4;width:1px;height:16px;margin:0 4px;background:#e5e8eb}
+body.embed .zoom #zin,body.embed .zoom #zout{font-size:15px;font-weight:500;line-height:1;color:#333d4b}
+@media (pointer:coarse){
+  body.embed .zoom{height:44px}
+  body.embed .zoom #zin,body.embed .zoom #zout,body.embed .zoom .fs{width:36px;height:36px;font-size:18px}
+}
 
 /* 실시간 확인하기 — 보드 아래 가운데. 들어올 때 빛이 한 번 훑고 떠오른다 */
 .followwrap{position:absolute;left:50%;bottom:calc(16px*var(--uiz,1));z-index:6;transform:translateX(-50%);
@@ -878,10 +1016,12 @@ body.embed .zoom .lv:hover,body.embed .zoom .fs:hover{background-color:#fff;colo
   background:radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%);
   opacity:0;animation:fglow .9s cubic-bezier(.3,0,.2,1) .1s both}
 .follow{position:static;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
-  height:calc(32px*var(--uiz,1));padding:0 calc(14.4px*var(--uiz,1));border-radius:79.2px;overflow:hidden;
+  /* 창이 넓어져도 알약이 계속 불어나지 않게 — 설계 치수(32px/10px)에서 1.45배까지만 */
+  height:clamp(32px,calc(32px*var(--uiz,1)),46px);padding:0 clamp(14.4px,calc(14.4px*var(--uiz,1)),21px);
+  border-radius:79.2px;overflow:hidden;
   background:radial-gradient(133% 94% at 51% 95%, #d4dcee 0%, #edf2fc 12.9%, #fff 64.5%);
   backdrop-filter:none;box-shadow:0 8px 20.2px #c7c2c9;
-  font-size:calc(10px*var(--uiz,1));font-weight:600;letter-spacing:-.08px;color:#5b9bd6;
+  font-size:clamp(10px,calc(10px*var(--uiz,1)),14.5px);font-weight:600;letter-spacing:-.08px;color:#5b9bd6;
   pointer-events:auto;opacity:0;animation:frise .62s cubic-bezier(.22,1,.3,1) .18s both}
 .follow:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%);
@@ -890,16 +1030,59 @@ body.embed .zoom .lv:hover,body.embed .zoom .fs:hover{background-color:#fff;colo
 .follow.on{background:var(--dark);color:#fff}
 .follow.on:after{display:none}
 .follow.rate{position:absolute;left:calc(100% + 8px);top:0;padding:0 12px;animation:none;opacity:1}
-.followtip{max-width:calc(430px*var(--uiz,1));text-align:center;font-size:calc(10px*var(--uiz,1));font-weight:400;line-height:1.5;
-  letter-spacing:-.1px;color:#5b9bd6;
+ /* 안내문 — 누르는 것이 아니라 처음 온 사람에게 건네는 설명이다.
+    창을 키워도 본문만큼 커지지 않게 위를 막아 둔다(최대 13.5px) */
+.followtip{max-width:calc(392px*var(--uiz,1));text-align:center;
+  font-size:clamp(11.5px,calc(7.4px*var(--uiz,1)),13.5px);font-weight:400;line-height:1.65;
+  letter-spacing:-.1px;color:#8a97a8;
   opacity:0;animation:frise .62s cubic-bezier(.22,1,.3,1) .3s both}
 body.following .followtip,body.following .followwrap:before{display:none}
 .followwrap[hidden]{display:none}
+/* 첫 방문 예시 — 썸네일 셋 중 가운데로 손이 가서 누르면, 그 카드가 커지며 안의 흐름이 보인다 (4초 반복) */
+.zoomtip .demo{position:relative;width:132px;height:58px;margin-bottom:4px}
+/* 예시를 위에 쌓으면 판이 낮을 때 카드를 덮는다 — 예시는 왼쪽, 글은 오른쪽으로 한 줄에 */
+.zoomtip{display:grid!important;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:16px;row-gap:2px;align-items:center;text-align:left}
+.zoomtip[hidden]{display:none!important}
+.zoomtip .demo{grid-row:1/3;margin:0}
+.zoomtip .follow{justify-self:start;align-self:end}
+.zoomtip .followtip{text-align:left;align-self:start}
+.zoomtip .demo .c{position:absolute;top:17px;width:36px;height:26px;border-radius:6px;background:#fff;
+  box-shadow:0 1px 3px rgba(35,45,65,.14)}
+.zoomtip .demo .c1{left:4px}.zoomtip .demo .c2{left:48px;z-index:1;animation:dgrow 4s cubic-bezier(.32,.72,0,1) infinite}
+.zoomtip .demo .c3{left:92px}
+.zoomtip .demo .c1,.zoomtip .demo .c3{animation:dfade 4s cubic-bezier(.32,.72,0,1) infinite}
+.zoomtip .demo .c2 b{position:absolute;height:5px;border-radius:2px;background:#222a2a;opacity:0;animation:dnode 4s infinite}
+.zoomtip .demo .c2 b:nth-child(1){left:8%;top:14%;width:34%}
+.zoomtip .demo .c2 b:nth-child(2){left:8%;top:46%;width:24%;background:#c9d3e0}
+.zoomtip .demo .c2 b:nth-child(3){left:40%;top:46%;width:24%;background:#c9d3e0;animation-delay:.08s}
+.zoomtip .demo .hand{position:absolute;z-index:3;left:84px;top:44px;width:14px;height:14px;border-radius:50%;
+  background:rgba(49,130,246,.85);box-shadow:0 0 0 4px rgba(49,130,246,.2);animation:dhand 4s cubic-bezier(.32,.72,0,1) infinite}
+@keyframes dhand{0%{transform:translate(18px,10px);opacity:0}15%{opacity:1}30%{transform:translate(-18px,-14px)}
+  36%{transform:translate(-18px,-14px) scale(.75)}42%{transform:translate(-18px,-14px) scale(1);opacity:1}55%,100%{transform:translate(-18px,-14px);opacity:0}}
+@keyframes dgrow{0%,36%{left:48px;top:17px;width:36px;height:26px;box-shadow:0 1px 3px rgba(35,45,65,.14)}
+  40%{box-shadow:0 0 0 2px rgba(49,130,246,.55)}
+  58%,88%{left:0;top:0;width:132px;height:58px;box-shadow:0 2px 8px rgba(35,45,65,.12)}
+  100%{left:48px;top:17px;width:36px;height:26px}}
+@keyframes dfade{0%,40%{opacity:1}55%,88%{opacity:0}100%{opacity:1}}
+@keyframes dnode{0%,58%{opacity:0}66%,88%{opacity:1}96%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.zoomtip .demo *{animation:none!important}}
+/* 안내문이 카드 위에 그대로 얹혀 글자끼리 겹쳤다 — 흐림을 깐 반투명 흰 판 위에 올린다 */
+.followwrap{padding:10px 20px 11px;border-radius:16px;background:rgba(255,255,255,.72);
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:0 0 0 1px rgba(255,255,255,.6),0 6px 24px rgba(35,45,65,.08);max-width:calc(100% - 32px)}
+.followwrap:before{display:none}
+.followwrap .followtip{max-width:none}
 /* 첫 화면의 '확대하여 자세히 보기' — 피그마 379:11630. 떠올랐다가 3초 뒤 아래로 걷힌다 */
-.zoomtip .follow{pointer-events:none}
+/* '확대하여 자세히 보기' 는 눌리지 않는다 — 알약을 벗겨 안내문의 머리말로 둔다.
+   누를 수 있는 '실시간 확인하기' 와 한눈에 구분되어야 한다 */
+.zoomtip{gap:calc(5px*var(--uiz,1))}
+.zoomtip .follow{pointer-events:none;height:auto;padding:0;border-radius:0;overflow:visible;
+  background:none;box-shadow:none;
+  font-size:clamp(12.5px,calc(8.2px*var(--uiz,1)),15px);font-weight:600;letter-spacing:-.2px;color:#5f6d7e}
+.zoomtip .follow:after{display:none}
 .zoomtip.out{animation:tipdown .62s cubic-bezier(.4,0,.2,1) both}
 body.tipfirst .followwrap:not(.zoomtip),
-body:not(.showfollow) .followwrap:not(.zoomtip){display:none}
+body:not(.showfollow):not(.following) .followwrap:not(.zoomtip){display:none}
 @keyframes tipdown{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,28px)}}
 @keyframes fglow{from{opacity:0;transform:scaleX(.7)}to{opacity:.95;transform:none}}
 @keyframes frise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -913,14 +1096,10 @@ body.embed .lodtip{display:none}
 body.agendamap .followwrap,body.agendamap .lodtip,body.agendamap .livebar{display:none}
 /* 플로우 맵 판 바탕 — 피그마 383:12997 */
 body.embed,body.embed .stage{background-color:#f6f6f6;
-  background-image:radial-gradient(circle at center,rgba(217,217,217,.2) 1.25px,transparent 1.35px),
-    radial-gradient(116% 86% at 50% 97%,#f6f6f6 0%,#f3f7fe 97%);
-  background-repeat:repeat,no-repeat;background-size:8.25px 8.25px,100% 100%;background-position:0 0,0 0}
+  background-image:radial-gradient(116% 86% at 50% 97%,#f6f6f6 0%,#f3f7fe 97%);
+  background-repeat:no-repeat;background-size:100% 100%;background-position:0 0}
 /* 섹션 바닥 카드는 두지 않는다 — 섹션과 섹션 사이의 틈만 세로선으로 보인다 (피그마 94:1741) */
-body.embed #cv:not(.lod) .frame{background:none;box-shadow:none;overflow:visible}
-body.embed #cv:not(.lod) .frame:after{display:block;content:'';position:absolute;pointer-events:none;
-  left:calc(100% + (var(--fg,80px) - 7.4px)/2);top:-3000px;height:9000px;width:7.4px;background:#e3eaf4}
-body.embed .frame:last-of-type:after{display:none}
+/* 안건 하나는 큰 카드 한 장 — 그 안의 도식을 통째로 감싼다 (세로 칸막이선 방식은 되돌렸다) */
 
 /* 같은 열 아래로 내려가는 선 — 짧은 세로 점선 (발표 장표 19~21번 그리드) */
 #edges path.e-dash{stroke-dasharray:5 5}   /* 아래로 깊어지는 선만 점선 — 결론·전개는 실선 */
@@ -945,9 +1124,48 @@ body.embed .frame:last-of-type:after{display:none}
   border:0;border-radius:9px;background:none;color:#5a6472}
 .tbtn.icob:hover{background:#f1f3f7;color:var(--ink)}
 .tbtn.icob svg{display:block}   /* 레일 폭만큼 민다 — 뒤에 선언된 left:0 을 이기도록 맨 끝에 둔다 */
+
+/* 클릭 범위 — 보이는 크기는 그대로 두고, 투명한 범위로 최소 48×48px(머티리얼 터치 타깃)를 확보한다.
+   ::before 를 이미 쓰는 버튼(.follow,.rz,.rz-x,.rz-y)은 뺀다. :where 라 다른 규칙의 position 을 덮지 않는다 */
+:where(button,a[href],[role=button],[role=tab]):where(:not(.follow,.rz,.rz-x,.rz-y)){position:relative}
+:where(button,a[href],[role=button],[role=tab]):where(:not(.follow,.rz,.rz-x,.rz-y))::before{content:"";position:absolute;left:50%;top:50%;
+  width:max(100%,48px);height:max(100%,48px);transform:translate(-50%,-50%)}
+
+
+/* 논의 캡슐의 드롭다운 — 고르면 그 논의의 펼친 자리로 옮겨 간다 */
+.secmenu{position:absolute;left:16px;top:54px;z-index:9;width:min(420px,calc(100% - 32px));max-height:min(420px,calc(100% - 70px));overflow:auto;
+  padding:6px;border-radius:14px;background:#fff;box-shadow:0 10px 32px rgba(25,31,40,.14),0 0 0 1px rgba(25,31,40,.05)}
+.secmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:9px;background:none;
+  font:inherit;text-align:left;cursor:pointer}
+.secmenu button:hover{background:#f2f4f6}
+.secmenu button.on{background:#eef3fb}
+.secmenu i{flex:none;font-style:normal;font-size:11px;font-weight:600;color:#757575;min-width:38px}
+.secmenu b{flex:1;min-width:0;font-size:13px;font-weight:500;line-height:1.4;color:#2a2a2a;word-break:keep-all}
+.secmenu button.on b{font-weight:600}
+#cv.snap,#cv.snap *{transition:none!important}
+
+/* 안건 카드 배열 버튼 — 배율 알약과 같은 높이, 왼쪽 정렬. 확대하기 전(썸네일)에만 보인다 */
+.arr{position:absolute;left:16px;top:16px;z-index:8;opacity:0;pointer-events:none;transition:opacity .25s}
+.stage:has(#cv.lod) .arr{opacity:1;pointer-events:auto}
+.stage:has(.openx) .arr{opacity:0;pointer-events:none}
+body.agendamap .arr{display:none}
+#arrbtn{display:flex;align-items:center;gap:6px;height:28.8px;padding:0 12px;border:0;border-radius:79.2px;font:inherit;cursor:pointer;
+  background:rgba(255,255,255,.4);backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);box-shadow:inset 0 0 0 .8px #e2e2e2;color:#2d3b48}
+#arrbtn:hover{background:rgba(255,255,255,.75)}
+#arrbtn b{font-size:11.5px;font-weight:600;letter-spacing:-.1px}
+#arrbtn .cv{color:#757575;transition:transform .2s}
+#arrbtn[aria-expanded=true] .cv{transform:rotate(180deg)}
+.arrmenu{position:absolute;left:0;top:36px;width:150px;padding:5px;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(25,31,40,.14),0 0 0 1px rgba(25,31,40,.05)}
+.arrmenu button{display:flex;align-items:center;gap:9px;width:100%;height:34px;padding:0 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:12.5px;color:#2a2a2a;cursor:pointer}
+.arrmenu button:hover{background:#f2f4f6}
+.arrmenu svg{flex:none;color:#5b5e61}
+.arrmenu i{margin-left:auto;font-style:normal;color:#3182f6;opacity:0}
+.arrmenu button.on{font-weight:600} .arrmenu button.on i{opacity:1}
 </style>
 </head>
 <body class="idle noaudio">
+<script>/* 회의를 지정해 연 맵(?m=…)은 곧 그 회의가 뜬다 — 불러오는 사이에 '회의 파일을 놓으세요'가 번쩍이면 오류처럼 보였다 */
+{ const q0 = new URLSearchParams(location.search); if (q0.has('m') || q0.has('new')) document.body.classList.add('pending'); }</script>
 <script>{const q=new URLSearchParams(location.search); if(q.has('embed'))document.body.classList.add('embed'); if(q.has('norail'))document.body.classList.add('norail');}</script>
 <script>
 /* SNB — 회의록 웹과 같은 세 칸. 이 회의가 속한 프로젝트를 찾아 그쪽으로 보낸다 */
@@ -1041,15 +1259,18 @@ body.embed .frame:last-of-type:after{display:none}
       <div class="blog" id="blog"></div>
       <p class="s" id="bs"></p>
     </div>
+    <button type="button" class="nowsec" id="nowsec" aria-live="polite" aria-haspopup="listbox" aria-expanded="false"><i></i><b></b><svg class="cv" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="lodtip"><b>＋</b>카드를 확대하면 그 논의의 내용이 열립니다</div>
     <div class="livebar" id="livebar"></div>
-    <div class="followwrap zoomtip" id="zoomtip" hidden><div class="follow">확대하여 자세히 보기</div>
-      <p class="followtip">화면을 확대하면, 해당 안건의 회의 흐름을 자세히 확인할 수 있어요.<br>트랙 패드나 화면 비율을 조정해서 확대해 보세요.</p></div>
+    <div class="followwrap zoomtip" id="zoomtip" hidden>
+      <div class="demo" aria-hidden="true"><i class="c c1"></i><i class="c c2"><b></b><b></b><b></b></i><i class="c c3"></i><span class="hand"></span></div>
+      <div class="follow">확대하여 자세히 보기</div>
+      <p class="followtip" id="zoomhow">보고 싶은 안건 카드를 누르면 회의 흐름이 펼쳐져요.<br>트랙패드를 벌리거나 ⌘ + 스크롤, 오른쪽 위 ＋ 로도 확대할 수 있어요.</p></div>
     <div class="followwrap"><button class="follow" id="follow">실시간 확인하기</button>
       <p class="followtip">카드를 누르면 원문 음성을 함께 확인할 수 있어요.<br>회의의 가장 큰 흐름을 확인하고 싶다면, 화면을 축소해 보세요.</p></div>
     <button class="follow rate" id="frate" hidden>2×</button>
     <div class="zoom">
-      <button id="zin">＋</button><button class="lv" id="zlv" title="폭 맞춤">100%</button><button id="zout">−</button>
+      <button id="zin">＋</button><span class="lv" id="zlv" aria-label="배율">100%</span><button id="zout">−</button>
       <button class="fs" id="zfs" title="전체 보기"></button>
     </div>
   </section>
@@ -1123,6 +1344,8 @@ const NOCACHE = { cache: 'no-cache' };
 const au = $('#au');
 let TRANS = [], SEGN = [], NODES = [], EDGES = [], FRAMES = [], REVEAL = [], FUN = [], MAP = null;
 let bounds = { x0: 0, y0: 0, w: 1, h: 1 };
+/* 사진이 없는 사람 중 색이 정해진 사람 — 원본 UI(피그마)의 Yebin 은 핑크 'Y' */
+const AVFIX = { Yebin: '#ef86da' };
 let view = { x: 0, y: 0, z: .8 }, curSeg = -1, curLine = '', audioOK = false, avatar = {}, selected = null;
 
 const KIND_KO = { issue: '쟁점', position: '주장', pro: '근거·동의', con: '반론', concern: '우려',
@@ -1321,7 +1544,7 @@ const SCHEMA = {
           title: { type: 'string' }, part: { type: 'string' },
           t: { type: 'string' }, t1: { type: 'string' },
           nodes: { type: 'array', items: NODE_S },
-          conflicts: { type: 'array', items: { type: 'array', items: { type: 'string' }, minItems: 2, maxItems: 2 } },
+          conflicts: { type: 'array', items: { type: 'array', items: { type: 'string' }, minItems: 3, maxItems: 3 } },   /* [주장 a, 주장 b, '갈린 점 vs 갈린 점'] */
           resolution: {
             type: 'object', additionalProperties: false,
             required: ['kind', 'title', 'who', 't', 'at', 'from'],
@@ -1495,7 +1718,7 @@ function tidy(raw, segs, meta) {
       r.from = (r.from || []).filter(x => by[x]);
       if (!r.from.length) r.from = nodes.filter(n => n.kind !== 'issue').map(n => n.id).slice(0, 3) || [root];
     }
-    const conflicts = (sec.conflicts || []).filter(c => c.length === 2 && by[c[0]] && by[c[1]] && c[0] !== c[1]);
+    const conflicts = (sec.conflicts || []).filter(c => c.length >= 2 && by[c[0]] && by[c[1]] && c[0] !== c[1]);
     const t1 = Math.max(...nodes.concat([r]).map(n => secs(n.at[1])));
     out.push({ title: sec.title, part: sec.part || 'TEAM', t: mmss(snap(sec.t, 0)), t1: mmss(t1),
       nodes, conflicts, resolution: r });
@@ -1561,8 +1784,9 @@ function auditMap(m, segs) {
     if (r.kind === 'decision') dec++;
     if (!(r.from || []).length) v.push(`${tag} 결론에 수렴한 노드(from)가 비었다`);
     (sec.conflicts || []).forEach(pr => {
-      const [a, b] = pr.map(x => nodes.find(n => n.id === x));
+      const [a, b] = pr.slice(0, 2).map(x => nodes.find(n => n.id === x));
       if (!a || !b) return v.push(`${tag} 대립이 없는 노드를 가리킨다`);
+      if (!/\S\s+vs\s+\S/.test(pr[2] || '')) v.push(`${tag} 대립의 세 번째 칸에 갈린 점을 'A vs B'로 적어야 한다`);
       if (a.who === b.who) v.push(`${tag} 대립인데 말한 사람이 같다(${a.who}). 대립이 아니다`);
       if (!(a.kind === 'position' && b.kind === 'position')) v.push(`${tag} 대립은 주장끼리만 맺는다`);
     });
@@ -1683,7 +1907,7 @@ function build(map) {
     all.forEach(n => { if (n.res) n.row = deep + 1; });
     /* 논의가 오래 머문 말 = 근거·조건·우려가 많이 붙은 말. 두 칸을 쓰고 설명을 자르지 않는다 */
     all.forEach(n => {
-      n.span = !n.res && n.kind !== 'issue' && ((n.wk || 0) >= 3 || (n.why || '').length >= 100) ? 2 : 1;
+      n.span = !n.res && n.kind !== 'issue' && (n.wk || 0) >= 5 ? 2 : 1;   /* 근거·조건·우려가 다섯 개 이상(보통은 1~2개) 붙은 말만 — 설명 길이로는 넓히지 않는다(폭이 제각각이면 혼란스럽다) */
     });
     const nextCol = {};
     let far = 0;
@@ -1768,7 +1992,8 @@ function build(map) {
 /* 카드 폭은 피그마 그대로 한 가지. 열 개수는 논의마다 다르다 */
 /* 피그마 379:7814 의 카드 155px 기준을 320px 로 옮긴 값 (×2.065) —
    카드 사이 29.4→61, 판 안쪽 19.5→40. 머리말 칩을 뺐으니 위 여백(HEAD)도 없다 */
-const CWv = 320, PAD = 40, HEAD = 0, GAPX = 61, GAPY = 120, ROWH = 150;
+const CWv = 320, PAD = 40, HEAD = 0, GAPX = 94,   /* 카드 사이 — 피그마 원본처럼 카드 폭의 약 0.29 (대립 불꽃·화살표가 숨 쉴 자리) */
+  GAPY = 120, ROWH = 150;
 const colX = c => PAD + c * (CWv + GAPX);
 function layout(g) {
   /* 카드 높이는 글 줄 수마다 달라 render() 뒤에 다시 잰다. 여기선 어림으로 자리만 잡는다 */
@@ -1784,23 +2009,23 @@ function layout(g) {
   const W = Math.max(...g.frames.map(f => f.w)), FG = fgap(W);
   let x = 0, lx = 0;
   g.frames.forEach(f => {
-    f.x = x; f.lx = lx; f.y = 0;
+    f.x = x; f.lx = lx; f.ly = 0; f.y = 0;
     f.nodes.forEach(n => { n.x = x + colX(n.col); n.y = PAD + HEAD + n.row * ROWH; });
     x += f.w + FG;
     lx += W + FG;
   });
   LODW = W;
-  cv.style.setProperty('--bz', (W / 207.407).toFixed(4));
+  cv.style.setProperty('--bz', (W / 296).toFixed(4));
   const pad = edge(W);
   bounds = { x0: OX - pad, y0: OY - 26, w: Math.max(x, lx) - FG + pad * 2,
     h: Math.max(...g.frames.map(f => f.h), cardH(W)) + 52 };
 }
-/* 멀리서 보는 안건 카드 한 장 = 피그마 207.407 × 159.519, 카드 사이 틈 25.97,
+/* 멀리서 보는 안건 카드 한 장 = 피그마 968:5499 의 296 × 231, 카드 사이 틈 24,
    판 가장자리에서 첫 카드까지 37 (383:13337 측정선) */
 let LODW = 1400;                 /* 썸네일 안건 카드의 폭 — 가장 넓은 논의 기준 */
-const cardH = W => W * (159.519 / 207.407);
-const fgap = W => Math.round(W * (25.97 / 207.407));
-const edge = W => Math.round(W * (37 / 207.407));
+const cardH = W => W * (257 / 296);          /* 피그마 968:5501 상위 카드 296 × 257 (요약 14px 두 줄) */
+const fgap = W => Math.round(W * (36 / 296));   /* 카드 사이 — 100% 화면에서 약 25px */
+const edge = W => Math.round(W * (40 / 296));
 
 /* ================= 5. 그리기 ================= */
 /* 선은 두 가지 뜻만 갖는다 — 시간순으로 이어지는 흐름, 그리고 맞선 의견(반론) */
@@ -1833,6 +2058,10 @@ function defs() {
   }));
   return d;
 }
+/* 결론 · 미결 카드 머리의 깃발 (피그마 UX 76:12351 CARD STATE) — 결론은 채운 깃발, 미결은 선만 */
+const flagSVG = open => `<svg class="flag" viewBox="0 0 24 24" aria-hidden="true">`   /* 피그마 원본 비율 — 수평 윗변, 둥근 오른끝, 깃대 중간으로 내려오는 대각선 */
+  + `<path d="M1.6 1.6H18.2A3.2 3.2 0 0 1 20.6 6.9L10.4 15.6Z" fill="${open ? 'none' : 'currentColor'}" stroke="currentColor" stroke-width="${open ? 1.7 : 1}" stroke-linejoin="round"/>`
+  + `<path d="M1.6 1.6L13.6 22.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 function render(g) {
   const cv = $('#cv'), sv = $('#edges');
   [...cv.children].forEach(c => { if (c !== sv) c.remove(); });
@@ -1851,15 +2080,15 @@ function render(g) {
     const d = el('div', 'frame');
     d.style.cssText = `left:${f.x + OX}px;top:${f.y + OY}px;width:${f.w}px;height:${f.h}px;--c:${TAGC[(f.sec.no - 1) % TAGC.length]}`;
     const s = f.sec, rk = f.res ? f.res.kind : 'open';
-    const pts = partsOf(s).map(x => `<b class="pt ${PARTCLS[x]}">${x}</b>`).join('');
-    /* 머리말 칩은 두지 않는다 — 검정 쟁점 카드의 제목과 같은 말이다 */
+    /* 피그마 968:5501 — 위: Agenda N · ⋮ / 제목 / 요약 (아래 선) · 아래: 주요 발언자 프로필 · 시간 */
+    const cnt = {}; f.nodes.forEach(n => whoList(n).forEach(w => { cnt[w] = (cnt[w] || 0) + (w === n.who ? 2 : 1); }));
+    const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 3);
     d.append(el('div', 'fbig',
-      `<div class="g"><div class="hg">`
-      + `<div class="hd"><span class="n"><i style="background:${RESDOT[rk]}"></i>${esc(s.when || '안건 ' + s.no)}</span>`
-      + `<span class="pts">${pts}</span></div>`
-      + `<div class="t">${esc(s.title)}</div></div>`
-      + `<div class="s">${esc(f.res ? (f.res.kind === 'open' ? '미결 · ' : '') + f.res.title : '결론이 나지 않았다')}</div></div>`
-      + `<time>${esc(s.tx || s.t + ' - ' + s.t1)}</time>`));
+      `<div class="g">`
+      + `<div class="hd"><span class="n">Agenda ${s.no}</span><img class="more" src="assets/kebab.svg" alt=""></div>`
+      + `<div class="c"><div class="t">${esc(s.title)}</div>`
+      + `<div class="s">${esc(f.res ? (f.res.kind === 'open' ? '미결 · ' : '') + f.res.title : '결론이 나지 않았다')}</div></div></div>`
+      + `<div class="ft"><span class="spk" title="이 안건에서 주로 말한 사람">${top.map(faceOf).join('')}</span><time>${esc(s.tx || s.t + ' - ' + s.t1)}</time></div>`));
     f.dom = d; cv.append(d);
   });
 
@@ -1873,7 +2102,7 @@ function render(g) {
     /* 쟁점 카드의 글은 안건 이름과 같아야 한다 — 썸네일·목록·요약이 모두 이 이름을 쓴다 */
     const ttl = n.kind === 'issue' ? (n.sec.title || n.title) : n.title;
     d.innerHTML = head
-      ? `<div class="k">${head}</div><h4>${esc(ttl)}</h4>`
+      ? `<div class="k">${n.res ? flagSVG(n.kind === 'open') : ''}${head}</div><h4>${esc(ttl)}</h4>`
       : whoHTML(n)
         + `<div class="tx"><h4>${esc(n.title)}</h4>${why ? `<p>${esc(why)}</p>` : ''}</div>`;
     d.onclick = () => selectNode(n);
@@ -1924,7 +2153,7 @@ function render(g) {
   });
   /* 보드 폭이 정해졌으니 썸네일 크기와 가로 자리를 다시 잡는다 */
   LODW = Math.max(...g.frames.map(f => f.w));
-  cv.style.setProperty('--bz', (LODW / 207.407).toFixed(4));
+  cv.style.setProperty('--bz', (LODW / 296).toFixed(4));
   const FG0 = fgap(LODW), pad0 = edge(LODW);
   cv.style.setProperty('--fg', FG0 + 'px');
   let ax = 0, al = 0;
@@ -1939,14 +2168,41 @@ function render(g) {
   bounds = { x0: OX - pad0, y0: OY - 26, w: Math.max(ax, al) - FG0 + pad0 * 2,
     h: Math.max(...g.frames.map(f => f.h), cardH(LODW)) + 52 };
 
-  g.frames.forEach((f, i) => {                 /* 카드와 카드를 잇는 목 — 썸네일일 때만 보이므로 그 자리 기준 */
-    if (i === 0) return;
-    const prev = g.frames[i - 1];
-    const x0 = prev.lx + OX + LODW, y = OY + cardH(LODW) / 2;
-    const nk = el('div', 'neck');
-    nk.style.cssText = `left:${x0}px;top:${y}px;width:${f.lx + OX - x0}px;margin-top:-1px`;
-    f.neck = nk; cv.append(nk);
+  /* 대립 표시 (피그마 813:4657) — 같은 안건 아래 나란히 선 주장 둘을 다른 사람이 말했으면 서로 다른 주장이다.
+     두 카드 사이 빈 칸에 파란 불꽃(번호)과 양방향 하늘색 화살표를 둔다.
+     번호는 회의 처음부터 끝으로 — 먼저 나온 대립이 1 */
+  const clashes = [];
+  g.frames.forEach(f => {
+    const sec = f.sec, said = new Map((sec.conflicts || []).map(c => [c.slice(0, 2).sort().join('|'), c[2] || '']));
+    const row1 = f.nodes.filter(n => n.kind === 'position' && n.p && n.p.kind === 'issue').sort((a, b) => a.col - b.col);
+    sec.conflictPairs = [];
+    row1.forEach((a, i) => {
+      const b = row1[i + 1]; if (!b || b.col !== a.col + (a.span || 1) || b.row !== a.row) return;
+      /* 회의 정리에서 '정말 갈렸다'고 적은 쌍만 — 말한 사람이 다르다는 것만으로는 대립이 아니다
+         (같은 안건에 서로 다른 할 일을 낸 것까지 불꽃이 붙었다) */
+      if (!said.has([a.id, b.id].sort().join('|'))) return;
+      sec.conflictPairs.push([a, b]);
+      clashes.push({ a, b, t: Math.min(secs(a.t), secs(b.t)), vs: said.get([a.id, b.id].sort().join('|')) || `${a.title} vs ${b.title}` });
+    });
   });
+  try { parent !== window && parent.postMessage({ mn: 'clash', list: clashes.slice().sort((x, y) => x.t - y.t)
+    .map((c, i) => ({ n: i + 1, a: secs(c.a.t), b: secs(c.b.t), who: c.a.who + ' ↔ ' + c.b.who, vs: c.vs, no: c.a.sec.no })) }, '*'); } catch {}
+  const CLASH = new Set(clashes.flatMap(c => [c.a.id + '|' + c.b.id, c.b.id + '|' + c.a.id]));
+  clashes.sort((x, y) => x.t - y.t).forEach((c, i) => {
+    c.a.sec.clashNo = Object.assign(c.a.sec.clashNo || {}, { [c.a.id + '|' + c.b.id]: i + 1 });   /* FigJam 으로 보낼 때 같은 번호를 쓴다 */
+    const ax1 = c.a.x + OX + c.a.dom.offsetWidth, bx0 = c.b.x + OX;
+    const cy = c.a.y + OY + Math.min(c.a.dom.offsetHeight, c.b.dom.offsetHeight) / 2;
+    /* 피그마 UX 363:573 — 단색 하늘색 불꽃(원형 바닥 + 왼쪽 큰 불길 · 오른쪽 작은 불길), 원 가운데 흰 번호, 굵은 화살촉 */
+    const d = el('div', 'clash', `<span class="fl"><svg viewBox="0 0 210 280" aria-hidden="true">`
+      + `<path fill="#ef4757" d="M87 2C121 24 147 66 149 120C158 110 166 99 172 88C196 108 210 138 210 172A105 105 0 0 1 0 172C0 128 24 97 55 77C80 60 90 34 87 2Z"/></svg><b>${i + 1}</b></span>`
+      + `<svg class="ar" viewBox="0 0 540 92" aria-hidden="true"><path fill="#f6b0b6" d="M0 46L78 0V39H462V0L540 46L462 92V53H78V92Z"/></svg>`
+      + `<span class="vs" role="tooltip">${esc(c.vs)}</span>`);
+    d.querySelector('.fl').setAttribute('aria-label', `대립 ${i + 1} · ${c.vs}`);
+    d.style.cssText = `left:${(ax1 + bx0) / 2}px;top:${cy}px;--gw:${bx0 - ax1}px`;
+    cv.append(d);
+  });
+
+  arrange(g.frames);                           /* 썸네일 배열(가로 · 세로 · 지그재그)과 카드를 잇는 목 */
 
   /* 선 규칙 (하나뿐)
      · 선은 두 카드와 정확히 맞닿는다 — 허공에서 시작하거나 끝나지 않는다
@@ -1962,6 +2218,7 @@ function render(g) {
   const hitsH = (y, x0, x1, A, B) => BOXES.some(q => q.n !== A && q.n !== B
     && y > q.y0 - 2 && y < q.y1 + 2 && Math.min(x0, x1) < q.x1 - 2 && Math.max(x0, x1) > q.x0 + 2);
 
+  g.edges = g.edges.filter(e => !CLASH.has(e.a.id + '|' + e.b.id));   /* 대립 화살표와 겹치는 선은 그리지 않는다 */
   g.edges.forEach(e => {
     const A = e.a, B = e.b, R = 16;
     const a = box(A), b = box(B);
@@ -2184,7 +2441,7 @@ function paintNode(n) {
   const p0 = n.dom.querySelector('p');
   if (p0 && n.whyAll && n.whyAll !== n.why) p0.textContent = n.dom.classList.contains('sel') ? n.whyAll : n.why;
   const k = n.dom.querySelector('.k');
-  if (k) k.textContent = n.kind === 'issue' ? '쟁점' : n.kind === 'open' ? '미결' : '결론';
+  if (k) k.innerHTML = n.kind === 'issue' ? '쟁점' : (n.res ? flagSVG(n.kind === 'open') : '') + (n.kind === 'open' ? '미결' : '결론');
   n.dom.querySelector('h4').textContent = n.kind === 'issue' ? (n.sec.title || n.title) : n.title;
 }
 const note = k => (LOCAL.notes[k] = LOCAL.notes[k] || { rx: {}, cs: [] });
@@ -2429,15 +2686,47 @@ function followStop() {
   document.body.classList.remove('following');
   const t = $('#think'); if (t) t.classList.remove('on');
   $('#follow').classList.remove('on');
-  $('#follow').textContent = '▶ 실시간 따라가기';
+  $('#follow').textContent = '실시간 확인하기';
   $('#frate').hidden = true;
 }
 /* 부모(회의 페이지)가 넘겨 주는 재생 시각 */
 addEventListener('message', e => {
   const d = e.data || {};
+  if (d.mn === 'files' && Array.isArray(d.files)) {   /* 홈 '새 회의록 추가하기' 가 고른 파일 */
+    NEWPROJ = d.project || ''; take(d.files); return;
+  }
+  if (d.mn === 'clashgo') {                            /* 재생바의 대립 점 — 그 불꽃을 화면 가운데로 */
+    const el = cv.querySelectorAll('.clash')[d.n - 1]; if (!el) return;
+    const center = () => {
+      const r = vp.getBoundingClientRect(), y = parseFloat(el.style.top);
+      let x = parseFloat(el.style.left);
+      view.z = Math.max(view.z, OPENZ);
+      if (r.width < 600) {                         /* 좁으면 불꽃 대신 왼쪽 주장 카드를 통째로 — 가운데를 잡으면 두 카드가 반씩 잘린다 */
+        view.z = Math.min(zLimit()[1], (r.width - 40) / CWv);
+        x -= parseFloat(el.style.getPropertyValue('--gw')) / 2 + CWv / 2;
+      }
+      view.x = r.width / 2 - x * view.z; view.y = r.height * (r.width < 600 ? .7 : .5) - y * view.z;   /* 좁으면 위쪽 버튼에 쟁점 카드가 깔리지 않게 조금 아래로 */
+      cv.style.transition = 'transform .6s cubic-bezier(.3,0,.2,1)';
+      apply(); setTimeout(() => { cv.style.transition = ''; }, 640);
+      el.classList.remove('ping'); void el.offsetWidth; el.classList.add('ping');   /* 어느 불꽃인지 한 번 맥박 */
+    };
+    if (cv.classList.contains('lod')) {                /* 접혀 있으면 그 안건부터 열고, 흰 장이 걷힌 뒤에 맞춘다 */
+      window.postMessage({ mn: 'peek', no: d.no }, '*');
+      let n = 0; const wait = setInterval(() => {
+        if ((!cv.classList.contains('lod') && !vp.querySelector('.openx')) || ++n > 40) { clearInterval(wait); setTimeout(center, 120); }
+      }, 100);
+    }
+    else center();
+    return;
+  }
   if (d.mn === 'peek') {                               /* 요약의 '들여다 보기' — 그 논의로 */
     const f = FRAMES.find(x => x.sec.no === d.no);
-    if (f) {
+    if (f && cv.classList.contains('lod') && f.dom) {   /* 썸네일 화면 — 그 카드를 가리켜 연다. 손이 마지막에 있던 자리로 고르면 옆 안건이 열렸다 */
+      const r = vp.getBoundingClientRect(), fr = f.dom.getBoundingClientRect();
+      AIM = { x: fr.left - r.left + fr.width / 2, y: fr.top - r.top + fr.height / 2 };
+      WANT = f;
+      zoomAt(AIM.x, AIM.y, READZ);
+    } else if (f) {
       const r = vp.getBoundingClientRect();
       /* 안건별은 들어올 때와 같은 50% 로 맞춘다 — 눌렀다고 갑자기 들이닥치지 않게 */
       view.z = AGENDA ? Math.max(.3, Math.min(.5, (r.width - 72) / f.w))
@@ -2616,11 +2905,12 @@ function showEvidence(ev, who, near) {
 function whoList(n) { return [...new Set([n.who, ...(n.with || [])].filter(Boolean))]; }
 /* '발화자 3' 처럼 번호로 불리는 사람은 번호를, 이름이 있으면 머리글자를 보여 준다 */
 const inic = n => (/\d$/.test(n) ? String(n).slice(-1) : [...String(n || '?')][0]);
+const faceOf = w => AV[w]
+  ? `<img src="${AV[w]}" alt="" title="${esc(w)}" data-who="${esc(w)}">`
+  : `<i class="noav" title="${esc(w)}" data-who="${esc(w)}" style="background:${avatar[w] || '#5f6b7a'}">${esc(inic(w))}</i>`;
 function whoHTML(n) {
   const ws = whoList(n); if (!ws.length) return '';
-  const face = w => AV[w]
-    ? `<img src="${AV[w]}" alt="" title="${esc(w)}" data-who="${esc(w)}">`
-    : `<i class="noav" title="${esc(w)}" data-who="${esc(w)}" style="background:${avatar[w] || '#5f6b7a'}">${esc(inic(w))}</i>`;
+  const face = faceOf;
   const name = ws.length <= 2 ? ws.join(' · ') : `${ws[0]} · ${ws[1]} 외 ${ws.length - 2}명`;
   return `<div class="whos"><span class="avs">${ws.slice(0, 3).map(face).join('')}</span><b>${esc(name)}</b></div>`;
 }
@@ -2712,32 +3002,164 @@ function tellView() {
     const deep = view.z >= LOD && on.length > 0;
     if (!deep) { clearTimeout(FOLT); FOLT = 0; document.body.classList.remove('showfollow'); }
     else if (!FOLT && !document.body.classList.contains('showfollow')) {
-      FOLT = setTimeout(() => { FOLT = 0; document.body.classList.add('showfollow'); }, 3000);
+      let seen = false; try { seen = !!localStorage.getItem('mn.tip.follow'); } catch {}
+      if (!seen) FOLT = setTimeout(() => { FOLT = 0;
+        document.body.classList.add('showfollow');
+        try { localStorage.setItem('mn.tip.follow', '1'); } catch {}
+        setTimeout(() => document.body.classList.remove('showfollow'), 6000);   /* 읽을 만큼 두고 걷는다 */
+      }, 2500);
     }
   }, 250);
 }
 
 /* 보드 밖은 무한히 열려 있지 않다 — 줌은 썸네일 폭맞춤 ~ 1.1배, 화면은 보드를 벗어나지 않는다 */
+const MAXREAD = 16 / 16.5;         /* 카드 본문 16.5px 이 화면에서 16px(머티리얼 Body L) 넘지 않게 — 제목 18px → 17.5px */
 function zLimit() {
-  if (AGENDA) return [.14, 1.1];        /* 안건별 — 접히는 단계가 없으니 글이 뭉개지는 선에서 멈춘다 */
+  if (AGENDA) return [.14, MAXREAD];        /* 안건별 — 접히는 단계가 없으니 글이 뭉개지는 선에서 멈춘다 */
   const r = vp.getBoundingClientRect();
-  const card = 207.407 / LODW;   /* 피그마 383:13004 — 가장 축소했을 때 안건 카드는 207.4px */
-  return [Math.max(.03, Math.min(card, LOD - .02)), 1.1];
+  const card = 207.407 / LODW;   /* 100% 화면에서 안건 카드는 207px — 예전 썸네일 크기. 카드 안 비례는 피그마 968:5501(296 폭) 그대로 0.7배 */
+  return [Math.max(.03, Math.min(card, LOD - .02)), MAXREAD];
 }
 function clampView() {
   const r = vp.getBoundingClientRect();
   const w = bounds.w * view.z, h = bounds.h * view.z, bx = bounds.x0 * view.z, by = bounds.y0 * view.z;
+  if (cv.classList.contains('lod') && FRAMES.length) {
+    /* 안건 카드 화면 — 줄 전체를 가운데에 묶어 두면, 세부를 보다 축소했을 때 그 카드가 가운데로 오지 못했다.
+       첫 카드부터 마지막 카드까지 어느 카드든 화면 한가운데에 놓일 수 있는 만큼만 움직이게 한다 */
+    const mx = FRAMES.map(f => (f.lx + OX + LODW / 2) * view.z), my = FRAMES.map(f => (f.ly + OY + cardH(LODW) / 2) * view.z);
+    view.x = Math.min(r.width / 2 - Math.min(...mx), Math.max(r.width / 2 - Math.max(...mx), view.x));
+    /* 세로 · 지그재그 — 위아래로도 첫 줄 ~ 끝 줄 카드가 화면 가운데까지 올 수 있게 */
+    if (ARR !== 'h') { view.y = Math.min(r.height / 2 - Math.min(...my), Math.max(r.height / 2 - Math.max(...my), view.y)); return; }
+  } else
   view.x = w <= r.width ? (r.width - w) / 2 - bx
     : Math.min(-bx, Math.max(r.width - w - bx, view.x));
   const slack = r.height * 0.3;        /* 판이 화면보다 커도 위아래로 같은 만큼 움직일 수 있게 */
   view.y = h <= r.height ? (r.height - h) / 2 - by
     : Math.min(-by + slack, Math.max(r.height - h - by - slack, view.y));
 }
+/* 들여다보기 — 안건 카드를 열 때만 거치는 중간 단계.
+   ① 상자가 커지는 동안 그 안건의 제목(쟁점 카드)만 서 있고 ② 나머지 카드가 왼쪽부터 차례로 들어온다.
+   접을 때는 부르지 않는다 — 되돌아 나오는 길에 단계를 두면 느리게만 느껴진다. */
+let OPENT = 0;
+function openClear() {
+  clearTimeout(OPENT); OPENT = 0;
+  cv.classList.remove('opening');
+  NODES.forEach(n => { if (n.dom) { n.dom.classList.remove('lead'); n.dom.style.transitionDelay = ''; } });
+}
+function openStage(f) {
+  openClear();
+  if (!f || !f.nodes || !f.nodes.length) return;
+  /* 앱이 로딩을 마치고 부품을 띄우듯 — 왼쪽 위 카드부터 오른쪽 아래 카드까지 빠르게 이어서 살짝 올라오며 들어온다.
+     순서는 (가로 + 세로) 자리, 전체 퍼짐은 0.32초 안. 선과 묶음 테두리는 카드가 거의 다 든 뒤에 옅게 */
+  const ns = f.nodes.filter(n => n.dom), xs = ns.map(n => n.x), ys = ns.map(n => n.y);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), W = Math.max(1, Math.max(...xs) - x0), H = Math.max(1, Math.max(...ys) - y0);
+  const ease = 'cubic-bezier(.22,1,.36,1)', base = 120;   /* 흰 장이 걷히기 시작한 뒤 */
+  ns.forEach(n => {
+    const k = ((n.x - x0) / W * .62 + (n.y - y0) / H * .38);
+    n.dom.animate([{ opacity: 0, transform: 'translate(-10px,16px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 460, delay: base + k * 320, easing: ease, fill: 'backwards' });
+  });
+  const ed = $('#edges'), late = { duration: 380, delay: base + 300, easing: 'ease-out', fill: 'backwards' };
+  if (ed) ed.animate([{ opacity: 0 }, { opacity: 1 }], late);
+  cv.querySelectorAll('.hug').forEach(h => h.animate([{ opacity: 0 }, { opacity: 1 }], late));
+}
+/* 안건 카드 → 펼친 판 사이의 한 호흡. 카드가 제자리에서 화면을 채우고 이름을 보여 준 뒤에 들어간다 */
+let MOVT = 0;
+let OPENGO = false, OPENF = null, OVT = [], LODV = null, OPENZ = .6, LASTF = null, FOLD = null;
+const READZ = 15.5 / 20.6;
+const MINREAD = 11 / 16.5;         /* 카드 속 가장 작은 글자(본문 16.5px)가 화면에서 11px — 제목 18px 은 12px */           /* 펼친 판의 기본 배율 — 카드 제목이 화면에서 15.5px 으로 찍힌다 */
+let AIM = null, WANT = null;   /* WANT: 어느 논의를 열지 이미 정해진 경우(들여다 보기 · 대립 점) — 손 위치로 고르지 않는다 */                      /* 손짓이 가리킨 화면 자리 — 어느 안건을 여는지 여기서 갈린다 */
+vp.addEventListener('pointermove', e => { const r = vp.getBoundingClientRect(); AIM = { x: e.clientX - r.left, y: e.clientY - r.top }; }, { passive: true });
+function openFlow(f) {
+  if (vp.querySelector('.openx') || !f || !f.dom) return;
+  const r = vp.getBoundingClientRect(), f0 = f.dom.getBoundingClientRect();
+  const sp = SPREAD * PREP;                                      /* 미리 보기에서 넓혀 둔 대지만큼 */
+  const fr = { left: f0.left - sp, top: f0.top - sp, width: f0.width + sp * 2, height: f0.height + sp * 2 };
+  const ov = el('div', 'openx', '<div class="oxt"><div class="hd"><i></i><b></b></div><p></p></div>');
+  OPENF = f;                                                     /* 흰 장이 걷히면 들어갈 논의 */
+  ov.querySelector('.oxt i').textContent = 'Agenda ' + f.sec.no;
+  ov.querySelector('.oxt b').textContent = f.sec.title;
+  ov.querySelector('.oxt p').textContent = f.sec.gist || '';     /* 논의 한 줄 — ibis.py --gist 가 채운다 */
+  ov.style.cssText = `left:${fr.left - r.left}px;top:${fr.top - r.top}px;width:${fr.width}px;height:${fr.height}px;`
+    /* 카드 모서리는 캔버스 px 로 적혀 있다 — 화면 px 로 옮겨야 같은 모서리로 출발한다 */
+    + `border-radius:${(parseFloat(getComputedStyle(f.dom).borderRadius) || 0) * (f0.width / (f.dom.offsetWidth || f0.width))}px`;
+  vp.append(ov);
+  /* 카드 자체가 대지로 번지듯 — 처음엔 모서리 둥근 카드 모양 그대로 천천히 부풀고(가속),
+     화면 가장자리에 닿기 직전에서야 모서리가 펴지며 꽉 찬다(감속). 크기 · 모서리 · 그림자를 한 곡선에 */
+  const R0 = (parseFloat(getComputedStyle(f.dom).borderRadius) || 0) * (f0.width / (f.dom.offsetWidth || f0.width));   /* 화면에 보이는 모서리 그대로 */
+  const a0 = { left: ov.style.left, top: ov.style.top, width: ov.style.width, height: ov.style.height };
+  ov.style.transition = 'none'; ov.classList.add('full');
+  /* 둘레에 남길 배경 — 피그마 960×566 판에 877×519 장(좌우 4.3% · 위아래 4.2%) */
+  const ix = Math.round(r.width * .043), iy = Math.round(r.height * .042), fw = r.width - ix * 2, fh = r.height - iy * 2;
+  Object.assign(ov.style, { left: ix + 'px', top: iy + 'px', width: fw + 'px', height: fh + 'px', borderRadius: '20px' });
+  ov.animate([
+    { ...a0, borderRadius: R0 + 'px', boxShadow: '0 10px 36px rgba(35,45,65,.18)', opacity: 0 },
+    { opacity: 1, offset: .1 },
+    { borderRadius: Math.max(R0, 24) + 'px', boxShadow: '0 18px 60px rgba(35,45,65,.14)', offset: .72 },
+    { left: ix + 'px', top: iy + 'px', width: fw + 'px', height: fh + 'px', borderRadius: '20px', boxShadow: '0 0 0 rgba(35,45,65,0)', opacity: 1 },
+  ], { duration: 900, easing: 'cubic-bezier(.6,0,.2,1)' });
+  setTimeout(() => { ov.style.transition = ''; }, 920);   /* 걷힐 때(.gone) 투명도 전환은 다시 살린다 */
+  /* 같은 동안 판은 그 카드 쪽으로 밀고 들어간다 — 자리를 바꾸는 게 아니라 눈이 다가가는 것이다.
+     view.* 는 그대로 두고 화면에 보이는 모습만 당긴다 (흰 장이 걷힐 때 apply 가 제자리로 돌려놓는다) */
+  /* 캔버스 전체(가로 3만 px 넘는 판)를 키우면 그 순간 브라우저가 화면을 다시 그리지 못해 원문 · 머리말까지 깜빡였다.
+     고른 안건 카드 하나만 다가오고 나머지는 물러나게 한다 — 같은 '들어가는' 느낌, 그리는 양은 카드 한 장 */
+  /* 카드를 따로 키우면 흰 장과 두 겹으로 움직여 덜컥였다 — 움직임은 흰 장 하나에 맡기고, 나머지 카드만 물러난다 */
+  cv.classList.add('diving');
+  const enter = () => {
+    OVT.forEach(clearTimeout); OVT = [];
+    vp.removeEventListener('wheel', enter); vp.removeEventListener('pointerdown', enter);
+    cv.style.transition = '';
+    cv.classList.remove('diving');
+    const zl = $('#zlv'), z0 = parseInt(zl.textContent) || 100;
+    OPENGO = true; view.z = 99; apply(); OPENGO = false; OPENF = null;   /* 흰 장 뒤에서 판을 펼쳐 둔다 */
+    /* 배율 숫자도 카메라와 같이 — 100% 에서 펼친 배율까지 같은 0.9초 동안 올라간다 */
+    const z1 = parseInt(zl.textContent) || z0, tz = performance.now();
+    let shown = zl.textContent = z0 + '%';
+    (function count(now) {
+      if (zl.textContent !== shown) return;                    /* 그사이 손으로 배율을 바꿨으면 그 숫자를 따른다 */
+      const k = Math.max(0, Math.min(1, (now - tz) / 900)), e = 1 - Math.pow(1 - k, 3);   /* rAF 시각이 시작보다 조금 이를 수 있다 */
+      shown = zl.textContent = Math.round(z0 + (z1 - z0) * e) + '%';
+      if (k < 1) requestAnimationFrame(count);
+    })(tz);
+    /* 흰 장이 걷히는 동안 판이 조금 더 다가오며 자리를 잡는다 — 들어가던 움직임이 끊기지 않고 이어진다 */
+    /* 이름이 걷히면 화면 한가운데를 향해 카메라가 다가가듯 — 판이 가운데에서 커지며 자리를 잡는다.
+       CSS transition 으로 걸면 그사이 다른 위치 갱신(apply)이 끼어들어 판이 좌우로 흔들렸다.
+       Web Animations 는 인라인 transform 이 바뀌어도 끝날 때까지 이 움직임을 지킨다 */
+    /* 줌의 중심은 화면 가운데가 아니라 '보이는 논의'의 가운데 — 논의가 화면 한쪽에 치우쳐 있으면
+       화면 가운데를 축으로 키울 때 판이 옆으로 흘러가 보였다. 논의 자체가 제자리에서 39% → 50% 처럼 커진다 */
+    const to = cv.style.transform, rr = vp.getBoundingClientRect();
+    const xs = f.nodes.map(n => n.x), ys = f.nodes.map(n => n.y);
+    const x0 = Math.min(...xs) + OX, y0 = Math.min(...ys) + OY;
+    const x1 = Math.max(...xs) + CWv + OX, y1 = Math.max(...f.nodes.map(n => n.y + (n.h || ROWH))) + OY;
+    const sx = v => v * view.z + view.x, sy = v => v * view.z + view.y;
+    const mx = (Math.max(0, sx(x0)) + Math.min(rr.width, sx(x1))) / 2, my = (Math.max(0, sy(y0)) + Math.min(rr.height, sy(y1))) / 2;
+    cv.style.transition = '';
+    /* 시작 · 끝을 같은 꼴의 식으로 — 꼴이 다르면 브라우저가 행렬로 섞어 크기와 위치가 따로 움직여 판이 옆으로 흘렀다 */
+    const at = k => `translate(${mx}px,${my}px) scale(${k}) translate(${-mx}px,${-my}px) ${to}`;
+    cv.animate([{ transform: at(.82) }, { transform: at(1) }], { duration: 1000, easing: 'cubic-bezier(.22,1,.36,1)' });   /* 전체가 살짝 줌인 — 525% → 641% 처럼 */
+    ov.classList.add('gone');
+    setTimeout(() => ov.remove(), 480);
+  };
+  OVT = [setTimeout(() => ov.classList.add('say'), 560),          /* 거의 다 찰 무렵 이름 */
+         setTimeout(enter, 1050),
+         /* 기다리기 싫으면 눌러서 바로. 손가락을 떼기 전에 걷히지 않게 조금 뒤에 받는다 */
+         setTimeout(() => vp.addEventListener('pointerdown', enter, { once: true }), 700)];
+}
 function apply() {
   const [lo, hi] = zLimit();
   const was = cv.classList.contains('lod');
   view.z = Math.min(hi, Math.max(lo, view.z));
-  const now = !AGENDA && view.z < LOD;        /* 안건별은 접지 않는다 — 상위 카드가 따로 없다 */
+  /* 문턱은 서 있는 쪽에 따라 다르다 — 들어갈 때는 조금만 키워도, 나올 때는 조금만 줄여도 넘어간다.
+     (하나로 같이 쓰면 되돌아 나오는 데 배율을 네 배나 줄여야 했다) */
+  /* 들어가는 문턱 — 조금 키웠다고 바로 넘어가지 않는다. lo ~ lo×1.35 는 '미리 보기' 구간:
+     가리킨 카드가 살짝 떠오르고 나머지가 물러난다. 손을 떼면 반 넘게 왔을 때만 들어가고, 아니면 제자리로 튕겨 돌아간다 */
+  const PRE = lo * 1.25;
+  /* 나오는 쪽도 같은 결 — 펼친 배율에서 30% 줄일 때까지는 '접힐 듯한' 미리 보기, 그 아래에서 접힌다.
+     손을 멈추면 반 넘게 왔을 때만 접고, 아니면 펼친 배율로 되돌아간다 */
+  /* 펼친 배율의 65% 까지는 자유 구간 — 살짝 줄여 둘러보는 동안은 아무 일도 없다. 그 아래 50% 까지가 '접힐 듯한' 미리 보기 */
+  const FREE = OPENZ * .65, OUT = OPENZ * .5;
+  const LODT = was ? PRE : OUT;
+  let now = !AGENDA && view.z < LODT;        /* 안건별은 접지 않는다 — 상위 카드가 따로 없다 */
   /* 썸네일 자리와 펼친 자리가 다르다 — 넘어가는 순간 '보고 있던 것'을 같은 자리에 되놓는다.
      안건 카드를 가운데 두고 확대했으면, 펼쳐진 뒤에도 그 논의의 쟁점 카드가 가운데에 있어야
      이어서 읽힌다. 보드 한가운데를 잡으면 카드가 옆으로 달아나 어디를 보던 중인지 놓친다 */
@@ -2746,7 +3168,7 @@ function apply() {
     /* 지금 화면에 가장 많이 들어와 있는 논의가 '보고 있던 것'이다.
        복판과의 거리로 고르면 판 끝에 붙어 있을 때 옆 논의를 집어 엉뚱한 데로 날아간다 */
     const box = (f, lod) => {
-      if (lod) return [f.lx + OX, OY, LODW, cardH(LODW)];
+      if (lod) return [f.lx + OX, f.ly + OY, LODW, cardH(LODW)];
       const xs = f.nodes.map(n => n.x), ys = f.nodes.map(n => n.y);
       const x0 = Math.min(...xs), y0 = Math.min(...ys);
       return [x0 + OX, y0 + OY, Math.max(...xs) + CWv - x0,
@@ -2759,34 +3181,278 @@ function apply() {
     };
     let best = FRAMES[0], bs = -1;
     FRAMES.forEach(f => { const v = seen(box(f, was)); if (v > bs) { bs = v; best = f; } });
-    /* 펼치는 쪽으로 넘어갈 때는 그 논의가 화면을 채우게 배율까지 잡아 준다 —
-       누른 안건 카드가 그 자리에서 커져 하위 카드가 한눈에 들어오는 꼴 */
-    const [bx, by, bw, bh] = box(best, now);
-    if (!now) {                                   /* 펼치는 쪽 — 그 논의가 화면을 채우게 배율까지 잡는다 */
-      const fitZ = Math.min((r.width - 56) / bw, (r.height - 56) / bh);
-      /* 펼칠 때는 늘 같은 거리에서 연다 — 휠을 아무리 굴려도 논의 하나가 통째로 들어오는
-         자리에 멈춘다 (피그마 94:1519 의 49%). 굴린 만큼 따라가면 카드가 눈앞에 들이닥친다 */
-      view.z = Math.min(hi, Math.min(fitZ, LOD * 2.05));
+    /* 접을 때 — 줄이는 도중 이웃 논의가 화면에 더 넓게 들어와도, 방금까지 보던 논의가 아직 보이면 그 카드로 돌아간다 */
+    if (!was && LASTF && FRAMES.includes(LASTF) && seen(box(LASTF, false)) >= bs * .3) best = LASTF;   /* 다른 논의로 옮겨 가 보고 있었다면 그쪽 */
+    /* 썸네일은 한 줄로 다 보인다 — 넓이로 고르면 늘 첫 장이 이긴다. 손이 가리킨 카드를 연다 */
+    if (was) {
+      const p = AIM || { x: cx, y: cy };
+      let bd = Infinity;
+      FRAMES.forEach(f => {
+        const [x, y, w, h] = box(f, true);
+        const L = x * view.z + view.x, T = y * view.z + view.y;
+        const dx = Math.max(L - p.x, 0, p.x - (L + w * view.z));      /* 카드 안이면 0 */
+        const dy = Math.max(T - p.y, 0, p.y - (T + h * view.z));
+        const d = Math.hypot(dx, dy);
+        if (d < bd) { bd = d; best = f; }
+      });
     }
-    /* 화면에 다 들어오면 가운데, 넘치면 첫 카드(쟁점)부터 보이게 왼쪽·위 맞춤 —
-       가운데를 맞추면 정작 읽기 시작할 카드가 화면 밖으로 밀려난다 */
-    const tx = bw * view.z <= r.width - 56 ? bx + bw / 2 : bx + (cx - 28) / view.z;
-    const ty = bh * view.z <= r.height - 56 ? by + bh / 2 : by + (cy - 28) / view.z;
-    view.x = cx - tx * view.z;
-    view.y = cy - ty * view.z;
+    if (was && WANT) { best = WANT; WANT = null; }
+    if (OPENGO && OPENF) best = OPENF;            /* 연출에서 고른 논의 — 그 사이 배율이 바뀌어 다시 고르면 엉뚱한 데로 간다 */
+    if (!now && !OPENGO) {
+      /* 펼치는 길은 연출을 거친다. 카드는 한 톨도 움직이지 않는다 — 키우기 직전의 자리로 되돌려 두고,
+         경계가 넓어지는 일은 그 위에 깔리는 흰 장이 맡는다 */
+      openFlow(best);
+      now = true;
+      /* 화면은 쉬던 자리에 머물러 있었다 — 그 자리에서 들어간다 */
+      if (LODV) { view.x = LODV.x; view.y = LODV.y; view.z = LODV.z; }
+    } else {
+      /* 펼치는 쪽으로 넘어갈 때는 그 논의가 화면을 채우게 배율까지 잡아 준다 —
+         누른 안건 카드가 그 자리에서 커져 하위 카드가 한눈에 들어오는 꼴 */
+      const [bx, by, bw, bh] = box(best, now);
+      if (!now) {                                   /* 펼치는 쪽 — 그 논의가 화면을 채우게 배율까지 잡는다 */
+        const fitZ = Math.min((r.width - 56) / bw, (r.height - 56) / bh);
+        /* 펼칠 때는 늘 같은 거리에서 연다 — 휠을 아무리 굴려도 논의 하나가 통째로 들어오는
+           자리에 멈춘다 (피그마 94:1519 의 49%). 굴린 만큼 따라가면 카드가 눈앞에 들이닥친다 */
+        /* 펼친 판의 기본 배율은 '읽히는 크기'로 잡는다 — 카드 제목 20.6px 이 화면에서 15.5px 으로 찍힌다.
+           다 들어오게만 맞추면 10px 까지 쪼그라들어 글이 읽히지 않았다. 넘치는 쪽은 밀어서 본다 */
+        /* 논의 하나가 통째로 들어오는 배율 — 흐름이 먼저 보여야 한다. 다만 카드 제목이 화면에서
+           9px 아래로는 내려가지 않게(.44), 썸네일 글자보다 크게 튀지 않게(.62) 묶는다 */
+        /* 펼친 직후에는 논의 하나의 흐름 전체가 한 화면에 들어오게 — 읽을 때는 거기서 키운다 */
+        /* 펼친 직후 배율 — 카드 안 가장 작은 글자(14px)가 화면에서 11px(머티리얼 최소 Label S) 아래로 내려가지 않게.
+           논의가 길면 한 화면에 다 들어오지 않아도 된다(쟁점 카드부터 보이고, 밀어서 본다) */
+        view.z = Math.min(hi, Math.max(MINREAD, fitZ, lo * 1.6));
+        /* 좁은 판(모바일)에서는 논의 전체를 담으면 글이 뭉개지고, .44 로 두면 카드가 양쪽에서 잘린다 — 카드 한 장이 통째로 들어오게 */
+        if (r.width < 600) view.z = Math.min(hi, (r.width - 40) / CWv);
+        OPENZ = view.z;
+        LASTF = best;                               /* 접을 때 이 카드로 돌아온다 */
+        openStage(best);                            /* 제목 먼저, 속은 그 다음 */
+      } else {                                      /* 접는 길 — 중간 단계 없이 썸네일 한 줄로 */
+        openClear();
+        view.z = lo;                                /* 가장 멀리 — 안건 카드가 한 줄로 다 보이는 자리 */
+        FOLD = best;                                /* 아래에서 이 카드를 화면 가운데로 줄여 들인다 */
+      }
+      /* 화면에 다 들어오면 가운데, 넘치면 첫 카드(쟁점)부터 보이게 왼쪽·위 맞춤 —
+         가운데를 맞추면 정작 읽기 시작할 카드가 화면 밖으로 밀려난다 */
+      const tx = bw * view.z <= r.width - 56 ? bx + bw / 2 : bx + (cx - 28) / view.z;   /* 다 들어오면 가운데, 넘치면 쟁점 카드부터 */
+      const top = r.width < 600 ? 64 : 28;          /* 좁은 판은 위쪽에 배율 버튼이 걸쳐 있다 — 그 아래부터 */
+      const ty = bh * view.z <= r.height - 56 ? by + bh / 2 : by + (cy - top) / view.z;
+      view.x = cx - tx * view.z;
+      view.y = cy - ty * view.z;
+    }
   }
+  /* 접히는 순간 — 펼친 카드가 서서히 사라지고 썸네일이 서서히 그려지는 사이의 반쯤 그려진 모습이 깨져 보였다.
+     그 한 장면은 전환 없이 단번에 갈아 끼우고, 움직임은 아래 FOLD(제 카드로 줄어들어 들어가는 줌) 하나에 맡긴다 */
+  if (!was && now) { cv.classList.add('snap'); requestAnimationFrame(() => requestAnimationFrame(() => cv.classList.remove('snap'))); }
   cv.classList.toggle('lod', now);
   clampView();
-  cv.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`;
-  const dp = (8.25 * view.z).toFixed(2) + 'px';
-  vp.style.backgroundSize = dp + ' ' + dp + ',100% 100%';
-  vp.style.backgroundPosition = `${view.x}px ${view.y}px,0 0`;
-  $('#zlv').textContent = (now ? 100 : Math.round(view.z * 100)) + '%';   /* 안건 카드 화면이 기준 100% — 피그마 142:8621 */
+  const busy = !!vp.querySelector('.openx');
+  /* 키우려는 기색만 보여도(첫 핀치 한 번) 대지가 절반쯤까지 천천히 넓어지기 시작한다 — 그다음은 손 따라 */
+  const pre = now && !busy && view.z > lo * 1.002 ? Math.max(.45, Math.min(1, (view.z - lo) / (PRE - lo))) : 0;
+  const post = !now && !AGENDA && !busy ? Math.max(0, Math.min(1, (FREE - view.z) / (FREE - OUT))) : 0;
+  preview(pre);
+  backview(post);
+  /* 썸네일로 쉬고 있던 자리 — 펼치는 연출 중(흰 장)이나 미리 보기 중의 배율을 적어 두면,
+     접을 때 그 큰 배율로 돌아가 썸네일이 화면을 덮었다 */
+  if (now && !busy && view.z <= lo * 1.01) LODV = { x: view.x, y: view.y, z: view.z };
+  /* 미리 보기 중에는 판을 움직이지 않는다 — 글자 크기와 자리는 그대로, 가리킨 카드의 흰 대지만 넓어진다.
+     배율(view.z)은 문턱을 재는 데만 쓰고, 화면은 쉬던 자리로 그린다 */
+  const shown = pre > 0 && LODV ? LODV : view;
+  cv.style.transform = `translate(${shown.x}px,${shown.y}px) scale(${shown.z})`;
+  /* will-change 로 판을 한 장의 그림으로 굳히면, 가로 수만 px 판이라 타일을 다 못 그려 축소할 때 카드가 반쯤 비어 보였다 — 쓰지 않는다 */
+  if (FOLD) {
+    /* 접힐 때 — 방금 보던 논의가 화면 가운데의 제 안건 카드로 줄어들어 들어가듯.
+       카드 가운데를 축으로 1.35배에서 1배로 (시작 · 끝 같은 꼴의 식이라 옆으로 흐르지 않는다) */
+    const r = vp.getBoundingClientRect(), f = FOLD; FOLD = null;
+    const mx = (f.lx + OX + LODW / 2) * view.z + view.x, my = (f.ly + OY + cardH(LODW) / 2) * view.z + view.y;
+    const to = cv.style.transform, at = k => `translate(${mx}px,${my}px) scale(${k}) translate(${-mx}px,${-my}px) ${to}`;
+    cv.getAnimations().forEach(a => a.cancel());
+    cv.animate([{ transform: at(1.35), opacity: .6 }, { transform: at(1), opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+  /* 배율 표시는 피그마처럼 한 줄의 눈금 — 안건 카드 화면(가장 멀리, lo)이 100%, 다가갈수록 커진다.
+     (예전에는 썸네일만 100% 로 박고 펼친 뒤에는 실제 배율 47% 를 보여 줘, 확대했는데 숫자가 줄었다) */
+  $('#zlv').textContent = Math.round(view.z / lo * 100) + '%';
+  /* 썸네일을 키우는 동안 글자는 제자리 — 화면에 찍히는 크기를 묶어 두면 상자만 커지는 것으로 보인다.
+     기준은 가장 멀리 있을 때(lo). 거기서는 피그마 치수 그대로고, 다가갈수록 글자만 작아져 상자가 커 보인다 */
+  cv.style.setProperty('--lodf', Math.max(.5, Math.min(1, lo / shown.z)).toFixed(3));
+  cv.style.setProperty('--vz', shown.z.toFixed(4));   /* 화면 px → 캔버스 px */
   /* 멀어질수록 글자를 키워, 화면에 찍히는 크기가 13px 언저리로 남게 한다 */
   cv.style.setProperty('--fz', Math.max(16, Math.min(26, 13 / view.z)).toFixed(1) + 'px');
   if (TIPZ && view.z > TIPZ * 1.08) { TIPZ = 0; tipGone(); }    /* 8% 넘게 키우면 안내를 걷는다 */
+  nowSec(now);
   tellView();
 }
+
+/* 홈의 공유(디스코드)가 '지금 보고 있는 논의'를 묻는다 — 화면을 가장 많이 차지한 논의 번호 */
+window.curSecNo = () => {
+  if (!FRAMES.length) return 0;
+  const r = vp.getBoundingClientRect(); let best = FRAMES[0], bs = -1;
+  FRAMES.forEach(f => { const x0 = (f.x + OX) * view.z + view.x, y0 = (f.y + OY) * view.z + view.y;
+    const v = Math.max(0, Math.min(x0 + f.w * view.z, r.width) - Math.max(x0, 0)) * Math.max(0, Math.min(y0 + f.h * view.z, r.height) - Math.max(y0, 0));
+    if (v > bs) { bs = v; best = f; } });
+  return best.sec.no;
+};
+window.curSec = () => { const no = window.curSecNo(), f = FRAMES.find(x => x.sec.no === no); return f ? { no, title: f.sec.title } : null; };
+/* 화면을 가장 많이 차지한 논의의 이름을 위에 붙인다. 썸네일 화면에서는 카드에 이름이 다 보이니 걷는다 */
+function nowSec(lod) {
+  const tag = $('#nowsec'); if (!tag) return;
+  if (lod || AGENDA || !FRAMES.length) { tag.classList.remove('on'); return; }
+  const r = vp.getBoundingClientRect();
+  let best = null, bs = 0;
+  FRAMES.forEach(f => {
+    const x0 = (f.x + OX) * view.z + view.x, y0 = (f.y + OY) * view.z + view.y;
+    const v = Math.max(0, Math.min(x0 + f.w * view.z, r.width) - Math.max(x0, 0))
+            * Math.max(0, Math.min(y0 + f.h * view.z, r.height) - Math.max(y0, 0));
+    if (v > bs) { bs = v; best = f; }
+  });
+  if (!best) { tag.classList.remove('on'); return; }
+  /* 그 논의의 쟁점 카드(제목)가 화면에 보이면 이름표는 겹치기만 한다 — 밀려났을 때만 붙인다 */
+  const head = best.nodes && (best.nodes.find(n => n.kind === 'issue') || best.nodes[0]);
+  /* 화면 자리는 view 로 계산한다 — 옮겨 가는 애니메이션 도중에는 DOM 이 옛 자리를 돌려준다 */
+  /* 펼친 판에서는 늘 붙여 둔다 — 어느 논의를 보는지 + 눌러서 다른 논의로 옮겨 가는 손잡이 */
+  void head;
+  if (tag._no !== best.sec.no) {
+    tag._no = best.sec.no;
+    tag.querySelector('i').textContent = '논의 ' + best.sec.no;
+    tag.querySelector('b').textContent = best.sec.title;
+    if (secMenu.el) secMenu.paint();
+    tag.title = best.sec.title;
+  }
+  tag.classList.add('on');
+}
+
+/* 논의 캡슐 › 드롭다운 — 펼친 배율은 그대로 두고, 고른 논의의 쟁점 카드가 왼쪽 위에 오게 판을 옮긴다 */
+const secMenu = {
+  el: null,
+  paint() { this.el.innerHTML = FRAMES.map(f => `<button type="button" role="option" data-no="${f.sec.no}" class="${f.sec.no === $('#nowsec')._no ? 'on' : ''}"><i>논의 ${f.sec.no}</i><b>${esc(f.sec.title)}</b></button>`).join(''); },
+  open() { this.el = el('div', 'secmenu'); this.el.setAttribute('role', 'listbox'); this.paint(); vp.append(this.el);
+    $('#nowsec').setAttribute('aria-expanded', 'true');
+    this.el.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
+    this.el.onclick = e => { const b = e.target.closest('[data-no]'); if (!b) return; e.stopPropagation(); this.close(); goSec(+b.dataset.no); };
+    this.el.addEventListener('wheel', e => e.stopPropagation(), { passive: true }); },
+  close() { if (this.el) this.el.remove(); this.el = null; $('#nowsec').setAttribute('aria-expanded', 'false'); },
+};
+$('#nowsec').onclick = e => { e.stopPropagation(); secMenu.el ? secMenu.close() : secMenu.open(); };
+addEventListener('pointerdown', e => { if (secMenu.el && !e.target.closest('.secmenu,.nowsec')) secMenu.close(); });
+function goSec(no) {
+  const f = FRAMES.find(x => x.sec.no === no); if (!f) return;
+  const xs = f.nodes.map(n => n.x), ys = f.nodes.map(n => n.y);
+  const z = Math.max(view.z, MINREAD);
+  view.z = z; view.x = 40 - (Math.min(...xs) + OX) * z; view.y = 64 - (Math.min(...ys) + OY) * z;
+  LASTF = f;
+  cv.style.transition = 'transform .55s cubic-bezier(.22,1,.36,1)';
+  apply(); setTimeout(() => { cv.style.transition = ''; }, 580);
+}
+
+/* 썸네일 배열 — 가로(기본) · 세로 · 지그재그. 안건 카드의 자리만 바뀌고, 펼친 논의 보드의 배치는 그대로다 */
+let ARR = (() => { try { return localStorage.getItem('mn.arrange') || 'h'; } catch { return 'h'; } })();
+function arrange(fs) {
+  if (!fs || !fs.length) return;
+  const FG = fgap(LODW), CH = cardH(LODW), sx = LODW + FG, sy = CH + FG;
+  /* 지그재그 — 100% 화면 폭에 들어가는 만큼(2~5장) 한 줄에 놓고, 다음 줄은 반대 방향으로 이어 간다 */
+  const cols = Math.max(2, Math.min(5, Math.floor(((vp.clientWidth || 1000) - 74 + 25) / 232)));
+  fs.forEach((f, i) => {
+    if (ARR === 'v') { f.lx = 0; f.ly = i * sy; }
+    else if (ARR === 'z') { const r = Math.floor(i / cols), c = i % cols; f.lx = (r % 2 ? cols - 1 - c : c) * sx; f.ly = r * sy; }
+    else { f.lx = i * sx; f.ly = 0; }
+    f.dom.style.setProperty('--lx', (f.lx + OX) + 'px'); f.dom.style.setProperty('--ly', (f.ly + OY) + 'px');
+  });
+  cv.querySelectorAll('.neck').forEach(n => n.remove());
+  fs.forEach((f, i) => {                       /* 카드와 카드를 잇는 목 — 같은 줄이면 가로, 줄이 바뀌면 세로 */
+    if (i === 0) return;
+    const p = fs[i - 1], nk = el('div', 'neck' + (f.neck && f.neck.classList.contains('on') ? ' on' : ''));
+    if (p.ly === f.ly) {
+      const a = Math.min(p.lx, f.lx) + LODW, b = Math.max(p.lx, f.lx);
+      if (f.lx < p.lx) nk.classList.add('rev');
+      nk.style.cssText = `left:${a + OX}px;top:${f.ly + OY + CH / 2}px;width:${b - a}px;margin-top:-1px`;
+    } else {
+      nk.classList.add('v');
+      nk.style.cssText = `left:${f.lx + OX + LODW / 2}px;top:${p.ly + OY + CH}px;height:${f.ly - p.ly - CH}px`;
+    }
+    f.neck = nk; cv.append(nk);
+  });
+}
+function setArrange(v) {
+  if (v === ARR) return;
+  ARR = v; try { localStorage.setItem('mn.arrange', v); } catch {}
+  arrange(FRAMES); paintArr();
+  if (cv.classList.contains('lod')) {          /* 새 배열의 첫 카드부터 다시 보여 준다 */
+    cv.style.transition = 'transform .5s cubic-bezier(.22,1,.36,1)';
+    fit('all'); apply(); setTimeout(() => { cv.style.transition = ''; }, 520);
+  }
+}
+const ARRS = [['h', '가로', 'M2 8h3M7 8h2M11 8h3'], ['v', '세로', 'M8 2v3M8 7v2M8 11v3'], ['z', '지그재그', 'M2 4h12M14 4v4M14 8H2M2 8v4M2 12h12']];
+function paintArr() {
+  const b = $('#arrbtn'); if (!b) return;
+  const a = ARRS.find(x => x[0] === ARR);
+  b.querySelector('path').setAttribute('d', a[2]); b.querySelector('b').textContent = a[1];
+  $('#arrmenu').querySelectorAll('[data-a]').forEach(x => x.classList.toggle('on', x.dataset.a === ARR));
+}
+{
+  const w = el('div', 'arr', `<button type="button" id="arrbtn" aria-haspopup="menu" aria-expanded="false" title="안건 카드 배열"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b><svg class="cv" width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
+    + `<div class="arrmenu" id="arrmenu" role="menu" hidden>${ARRS.map(([k, t, d]) => `<button type="button" role="menuitemradio" data-a="${k}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="${d}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}<i>✓</i></button>`).join('')}</div>`);
+  vp.append(w);
+  const m = $('#arrmenu'), b = $('#arrbtn');
+  const close = () => { m.hidden = true; b.setAttribute('aria-expanded', 'false'); };
+  b.onclick = e => { e.stopPropagation(); m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); };
+  m.onclick = e => { const x = e.target.closest('[data-a]'); if (!x) return; e.stopPropagation(); close(); setArrange(x.dataset.a); };
+  addEventListener('pointerdown', e => { if (!e.target.closest('.arr')) close(); });
+  paintArr();
+}
+/* 미리 보기 구간 — 애플 기기에서 앱을 꾹 눌렀을 때처럼, 넘어가기 전에 무엇이 열릴지 먼저 보여 준다 */
+let PRET = 0;
+function aimFrame() {
+  if (!FRAMES.length) return null;
+  const r = vp.getBoundingClientRect(), p = AIM || { x: r.width / 2, y: r.height / 2 };
+  let best = null, bd = Infinity;
+  FRAMES.forEach(f => { if (!f.dom) return; const b = f.dom.getBoundingClientRect();
+    const dx = Math.max(b.left - r.left - p.x, 0, p.x - (b.right - r.left)), dy = Math.max(b.top - r.top - p.y, 0, p.y - (b.bottom - r.top));
+    const d = Math.hypot(dx, dy); if (d < bd) { bd = d; best = f; } });
+  return best;
+}
+function markAim(f) { FRAMES.forEach(x => x.dom && x.dom.classList.toggle('aim', x === f)); }
+const SPREAD = 36;   /* 미리 보기 끝에서 대지가 사방으로 넓어지는 폭(화면 px) */
+let PREP = 0;
+function preview(p) {
+  PREP = p;
+  cv.style.setProperty('--pre', p.toFixed(3));
+  cv.classList.toggle('pre', p > 0);
+  clearTimeout(PRET);
+  if (p <= 0) return;
+  markAim(aimFrame());
+  /* 손을 멈추면 정리한다 — 반 넘게 왔으면 들어가고, 아니면 제자리로 */
+  PRET = setTimeout(() => {
+    if (!cv.classList.contains('lod') || vp.querySelector('.openx')) return;
+    const [lo] = zLimit(), a = AIM || { x: vp.clientWidth / 2, y: vp.clientHeight / 2 };
+    const cur = Math.max(0, Math.min(1, (view.z - lo) / (lo * .25)));
+    if (cur > .5) zoomAt(a.x, a.y, READZ);                     /* 넘어간다 */
+    else if (LODV) {                                          /* 대지가 오므라들며 제자리로 */
+      cv.classList.add('settle');
+      view.x = LODV.x; view.y = LODV.y; view.z = LODV.z; apply();
+      setTimeout(() => cv.classList.remove('settle'), 640);
+    }
+  }, 180);                                                    /* 손을 놓고 기다리는 틈이 길면 '멈췄다' 느껴진다 */
+}
+/* 펼친 판에서 줄이는 중 — 카드가 살짝 물러나 '접힐 것'을 먼저 보여 준다 */
+let POSTT = 0;
+function backview(p) {
+  cv.style.setProperty('--post', p.toFixed(3));
+  cv.classList.toggle('post', p > 0);
+  clearTimeout(POSTT);
+  if (p <= 0) return;
+  POSTT = setTimeout(() => {
+    if (cv.classList.contains('lod') || vp.querySelector('.openx')) return;
+    const [lo] = zLimit(), r = vp.getBoundingClientRect();
+    cv.style.transition = 'transform .5s cubic-bezier(.32,.72,0,1)';
+    zoomAt(r.width / 2, r.height / 2, p > .5 ? lo : OPENZ * .65);   /* 반 넘게 왔으면 접고, 아니면 자유 구간 끝으로 */
+    setTimeout(() => { cv.style.transition = ''; }, 520);
+  }, 260);
+}
+/* 썸네일 위에 손을 올리면 그 카드가 열릴 카드라는 것을 표시한다 */
+vp.addEventListener('pointermove', () => { if (cv.classList.contains('lod') && !vp.querySelector('.openx')) {
+  const f = aimFrame(), r = f && f.dom.getBoundingClientRect(), a = AIM, v = vp.getBoundingClientRect();
+  const over = r && a && a.x >= r.left - v.left && a.x <= r.right - v.left && a.y >= r.top - v.top && a.y <= r.bottom - v.top;
+  markAim(over || cv.classList.contains('pre') ? f : null); } }, { passive: true });
+vp.addEventListener('pointerleave', () => { if (!cv.classList.contains('pre')) markAim(null); });
 function zoomAt(cx, cy, nz) {
   const [lo, hi] = zLimit();
   nz = Math.min(hi, Math.max(lo, nz));
@@ -2813,7 +3479,8 @@ function fit(initial) {
     view.z = zLimit()[0];
     const ch = cardH(LODW) * view.z;
     view.x = 37 - OX * view.z;                          /* 첫 카드까지 37 — 피그마 383:13337 */
-    view.y = Math.max(padT, (r.height - ch) / 2) - OY * view.z;
+    view.y = (ARR === 'h' ? Math.max(padT, (r.height - ch) / 2) : 72) - OY * view.z;   /* 세로 · 지그재그는 위에서부터 */
+    if (ARR === 'z') view.x = (r.width - (Math.max(...FRAMES.map(f => f.lx)) + LODW) * view.z) / 2 - OX * view.z;   /* 지그재그 묶음은 가운데 */
     /* 여기서 자리를 이미 정했으니 apply() 의 '보던 것을 되놓기'는 지나가게 둔다 —
        그러지 않으면 가장 넓은 보드로 끌려가 첫 안건이 왼쪽으로 잘린다 */
     cv.classList.toggle('lod', view.z < LOD);
@@ -2851,14 +3518,36 @@ function centerOn(n) {
   cv.style.transition = 'transform .35s cubic-bezier(.4,0,.2,1)'; apply();
   setTimeout(() => cv.style.transition = '', 380);
 }
-$('#zfs').onclick = () => $('#zlv').click();
+$('#zfs').onclick = () => fit(false);
 $('#zin').onclick = () => { const r = vp.getBoundingClientRect(); zoomAt(r.width / 2, r.height / 2, view.z * 1.3); };
 $('#zout').onclick = () => { const r = vp.getBoundingClientRect(); zoomAt(r.width / 2, r.height / 2, view.z / 1.3); };
-$('#zlv').onclick = () => fit(false);
 
-let drag = null;
+
+let drag = null, DOWN = null;
+/* 썸네일 화면에서 안건 카드를 누르면 그 카드를 연다 — 확대하는 법을 몰라도 들어갈 수 있게 */
+vp.addEventListener('click', e => {
+  const moved = DOWN && Math.hypot(e.clientX - DOWN.x, e.clientY - DOWN.y) > 5;
+  if (moved || !cv.classList.contains('lod') || vp.querySelector('.openx')) return;
+  /* 끌기용 포인터 캡처 때문에 click 의 대상은 늘 판(stage)이다 — 카드 위였는지는 자리로 가린다 */
+  const on = FRAMES.some(f => { const b = f.dom && f.dom.getBoundingClientRect();
+    return b && e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom; });
+  if (!on) return;
+  /* 안건 카드의 ⋮ — 펼치지 않고, 바깥(홈)에 그 안건 하나만 공유하는 메뉴를 띄워 달라고 한다 */
+  const kf = FRAMES.find(f => { const k = f.dom.querySelector('.fbig .more'); if (!k) return false; const b = k.getBoundingClientRect();
+    return e.clientX >= b.left - 10 && e.clientX <= b.right + 10 && e.clientY >= b.top - 10 && e.clientY <= b.bottom + 10; });
+  if (kf) { const b = kf.dom.querySelector('.fbig .more').getBoundingClientRect();
+    try { parent !== window && parent.postMessage({ mn: 'cardmenu', no: kf.sec.no, title: kf.sec.title, x: b.right, y: b.bottom }, '*'); } catch {}
+    return; }
+  const r = vp.getBoundingClientRect();
+  AIM = { x: e.clientX - r.left, y: e.clientY - r.top };
+  zoomAt(AIM.x, AIM.y, READZ);
+});
+/* 바깥(홈)에 띄운 카드 메뉴 · 공유 창 — 맵 안을 어디든 누르면 닫히게 알린다 (iframe 안의 손길은 바깥 문서에 닿지 않는다) */
+addEventListener('pointerdown', () => { try { parent !== window && parent.postMessage({ mn: 'tap' }, '*'); } catch {} }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape') try { parent !== window && parent.postMessage({ mn: 'esc' }, '*'); } catch {} });
 vp.addEventListener('pointerdown', e => {
-  if (e.button !== 0 || e.target.closest('.node,.zoom,.legend')) return;
+  DOWN = { x: e.clientX, y: e.clientY };
+  if (e.button !== 0 || e.target.closest('.node,.zoom,.legend,.nowsec,.secmenu,.arr')) return;
   drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, id: e.pointerId };
   vp.setPointerCapture(e.pointerId); vp.classList.add('grab');
 });
@@ -2870,6 +3559,7 @@ vp.addEventListener('pointermove', e => {
 vp.addEventListener('wheel', e => {
   e.preventDefault();
   const r = vp.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top;
+  AIM = { x: cx, y: cy };
   if (e.ctrlKey || e.metaKey) zoomAt(cx, cy, view.z * Math.exp(-e.deltaY / 150));
   else { view.x -= e.deltaX; view.y -= e.deltaY; apply(); }
 }, { passive: false });
@@ -2890,7 +3580,7 @@ vp.addEventListener('pointermove', e => {
 ['pointerup', 'pointercancel'].forEach(ev => vp.addEventListener(ev, e => { pts.delete(e.pointerId); if (pts.size < 2) vp._pd = 0; }));
 
 /* ================= 11. 원문 ================= */
-const AVCOLOR = ['#f18fd8', '#6fa8f5', '#7cc49a', '#e8b04b', '#9a8ce6', '#ef8a74', '#5cc3d9', '#a3a9b0'];
+const AVCOLOR = ['#f18fd8', '#6fa8f5', '#7cc49a', '#e8b04b', '#8fa6c9', '#ef8a74', '#5cc3d9', '#a3a9b0'];
 function renderTranscript() {
   const w = $('#tr'); w.textContent = '';
   const funAt = new Set(FUN.map(f => f.i));
@@ -3072,12 +3762,14 @@ $('#pick').onclick = () => $('#fi').click();
 /* ===== FigJam 으로 보내기 =====
    여기서 이미 잡아 둔 카드 자리(col·row)와 선을 그대로 싣는다. 플러그인은 그 자리대로 포스트잇을 놓기만 한다.
    서버를 부르지 않고 클립보드로 건넨다 — 전시장에서 인터넷이 없어도 된다 */
-function figPack() {
-  const no = new Map(NODES.map((n, i) => [n, i]));
+function figPack(only = 0) {      /* only = 안건 번호 — 그 안건의 카드만 */
+  const fs = only ? FRAMES.filter(f => f.sec.no === only) : FRAMES;
+  const ns = only ? fs.flatMap(f => f.nodes) : NODES;
+  const no = new Map(ns.map((n, i) => [n, i]));
   const kindOf = n => n.res ? (n.kind === 'open' ? 'undone' : n.kind) : n.kind;
   return {
     meeting: (MAP && MAP.meeting && MAP.meeting.title) || $('#fname').textContent || '회의',
-    nodes: NODES.map(n => ({
+    nodes: ns.map(n => ({
       kind: kindOf(n),
       title: n.kind === 'issue' ? (n.sec.title || n.title) : n.title,
       why: n.why || n.note || '',
@@ -3086,8 +3778,10 @@ function figPack() {
       col: n.col, row: n.row,
     })),
     edges: EDGES.map(e => ({ a: no.get(e.a), b: no.get(e.b), kind: e.kind, label: e.label || '', both: !!e.both }))
+      /* 웹의 대립 표시(파란 불꽃 + 양방향 화살표)는 선이 아니라 따로 그린 것이라 EDGES 에 없다 — 양쪽 화살표 선으로 보탠다 */
+      .concat(fs.flatMap(f => f.sec.conflictPairs || []).map(([a, b], i) => ({ a: no.get(a), b: no.get(b), kind: 'clash', label: `대립 ${(a.sec.clashNo || {})[a.id + '|' + b.id] || i + 1}`, both: true })))
       .filter(e => e.a != null && e.b != null),
-    frames: FRAMES.map(f => ({ no: f.sec.no, title: f.sec.title, group: f.sec.group || '',
+    frames: fs.map(f => ({ no: f.sec.no, title: f.sec.title, group: f.sec.group || '',
       nodes: f.nodes.map(n => no.get(n)).filter(i => i != null) })),
   };
 }
@@ -3173,6 +3867,10 @@ async function meetings() {
   const hit = list.find(x => x.id === q.get('m'));
   if (hit) load(hit.map).then(() => {
     const v = document.querySelector(`.seg2 button[data-view="${q.get('view') || 'map'}"]`); if (v) v.click();
+    /* 공유 링크의 '지금 보는 논의에서 시작' — 그 논의를 열어 둔 채로 시작한다 */
+    const sn = +q.get('sec');
+    if (sn) setTimeout(() => { const f = FRAMES.find(x => x.sec.no === sn); if (!f) return;
+      WANT = f; const r = vp.getBoundingClientRect(); zoomAt(r.width / 2, r.height / 2, READZ); }, 700);
   });
 }
 meetings();
@@ -3212,6 +3910,7 @@ let AV = {};
   ps.forEach(p => Object.assign(AV, p.avatars || {}));
   if (MAP) NODES.forEach(n => (n.dom ? [...n.dom.querySelectorAll('.whos img')] : [])
     .forEach(im => { const a = AV[im.dataset.who]; if (a) im.src = a; }));
+  document.querySelectorAll('.fbig .spk i.noav').forEach(i => { const a = AV[i.dataset.who]; if (a) i.outerHTML = `<img src="${a}" alt="" title="${esc(i.dataset.who)}" data-who="${esc(i.dataset.who)}">`; });
 } catch {} })();
 const alias = o => (ALIAS ? JSON.parse(applyAlias(JSON.stringify(o), ALIAS)) : o);
 /* ---------- 안건별 ----------
@@ -3297,9 +3996,18 @@ function start(segs, map, name, audioSrc) {
   }
   mount(map, segs, name, audioSrc);
 }
+/* '…할 것인가' 처럼 묻는 꼴로 끝나는 제목 · 쟁점에는 물음표를 붙인다 (원문 발언 · 전사문은 건드리지 않는다) */
+const QKEYS = new Set(['title', 'issue', 'headline', 'line', 'name', 'question', 'label']);
+function qfix(o, k) {
+  if (typeof o === 'string') return k && QKEYS.has(k) ? o.replace(/인가\s*$/, '인가?') : o;
+  if (Array.isArray(o)) { for (let i = 0; i < o.length; i++) o[i] = qfix(o[i], k); return o; }
+  if (o && typeof o === 'object') for (const x of Object.keys(o)) { if (x !== 'segments' && x !== 'quote') o[x] = qfix(o[x], x); }
+  return o;
+}
 function mount(map, segs, name, audioSrc) {
+  if (map) qfix(map);
   TRANS = segs; SEGN = segs.map(s => s.t); curSeg = -1; curLine = ''; selected = null; MAP = map;
-  avatar = {}; [...new Set(segs.map(s => s.s))].forEach((p, i) => avatar[p] = AVCOLOR[i % AVCOLOR.length]);
+  avatar = {}; [...new Set(segs.map(s => s.s))].forEach((p, i) => avatar[p] = AVFIX[p] || AVCOLOR[i % AVCOLOR.length]);
   $('#fname').textContent = window.SHORTNAME || name;   /* 회의록 웹에서 쓰는 짧은 이름이 있으면 그것 */
   document.body.classList.remove('idle'); drop.classList.remove('over');
   lineTimes();
@@ -3345,22 +4053,46 @@ function mount(map, segs, name, audioSrc) {
      안건별은 회의 하나짜리 상세 맵과 똑같이 첫 판이 화면을 채운 채로 연다 */
   fit(AGENDA ? 'board' : 'all');
   cv.classList.remove('anim');
-  requestAnimationFrame(() => requestAnimationFrame(() => cv.classList.add('anim')));  /* 첫 그림은 튀지 않게 */
+  requestAnimationFrame(() => requestAnimationFrame(() => { cv.classList.add('anim'); stageIn(); }));  /* 첫 그림은 튀지 않게 */
   if (!AGENDA) tipZoom();
+}
+
+/* 플로우 맵을 열면 안건 카드가 하나씩 밀려 들어온다 — 왼쪽 위에서 오른쪽 아래 순.
+   자리는 DOM 에서 바로 읽는다(가로 · 세로 · 지그재그 어느 배열이든 그 순서가 맞다).
+   카드를 잇는 목은 카드가 자리를 잡은 뒤에 뒤따라 들어온다. */
+function stageIn() {
+  const fs = FRAMES.filter(f => f.dom);
+  if (fs.length < 2) return;
+  const b = fs.map(f => f.dom.getBoundingClientRect());
+  const xs = b.map(r => r.left), ys = b.map(r => r.top);
+  const x0 = Math.min(...xs), xw = Math.max(...xs) - x0 || 1;
+  const y0 = Math.min(...ys), yh = Math.max(...ys) - y0 || 1;
+  fs.forEach((f, i) => {
+    const k = (xs[i] - x0) / xw * .62 + (ys[i] - y0) / yh * .38;
+    const delay = 80 + k * 380;
+    f.dom.animate([{ opacity: 0, transform: 'translate(-8px,18px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 460, delay, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+    if (f.neck) f.neck.animate([{ opacity: 0 }, { opacity: 1 }],
+      { duration: 300, delay: delay + 220, easing: 'ease-out', fill: 'backwards' });
+  });
 }
 
 /* 안건 카드만 보이는 첫 화면의 '확대하여 자세히 보기' —
    시간이 아니라 **사용자가 실제로 확대할 때까지** 남는다 (트랙패드 · ＋ · 줌 알약) */
 let TIPT = 0, TIPZ = 0;
+if (matchMedia('(pointer:coarse)').matches && $('#zoomhow'))   /* 손가락 화면에는 ⌘ 이 없다 */
+  $('#zoomhow').innerHTML = '보고 싶은 안건 카드를 누르면 회의 흐름이 펼쳐져요.<br>두 손가락으로 벌리거나 오른쪽 위 ＋ 로도 확대할 수 있어요.';
 function tipZoom() {
   const z = $('#zoomtip'); if (!z) return;
+  try { if (localStorage.getItem('mn.tip.zoom')) return; } catch {}   /* 한 번이라도 확대해 본 사람에게는 다시 띄우지 않는다 */
   clearTimeout(TIPT);
   document.body.classList.add('tipfirst');
   z.hidden = false; z.classList.remove('out');
   void z.offsetWidth;                                 /* 다시 들어올 때도 처음부터 */
   TIPZ = view.z;
 }
-function tipGone() {                                   /* 확대가 일어나면 아래로 걷는다 */
+function tipGone() {                                   /* 확대가 일어나면 아래로 걷는다 — 그때 '익혔음'으로 적는다 */
+  try { localStorage.setItem('mn.tip.zoom', '1'); } catch {}
   const z = $('#zoomtip');
   if (!z || z.hidden || z.classList.contains('out')) return;
   z.classList.add('out');
@@ -3575,7 +4307,7 @@ function plain(m) {
     sections: (m.sections || []).map(s2 => ({
       no: s2.no, title: s2.title, part: s2.part, t: s2.t, t1: s2.t1,
       nodes: (s2.nodes || []).map(node),
-      conflicts: (s2.conflicts || []).map(c => c.slice(0, 2)),
+      conflicts: (s2.conflicts || []).map(c => c.slice(0, 3)),
       resolution: s2.resolution ? Object.assign(node(Object.assign({ id: 'r' }, s2.resolution)),
         { kind: s2.resolution.kind, from: (s2.resolution.from || []).slice(),
           id: undefined, parent: undefined }) : null,
@@ -3696,6 +4428,7 @@ $('#rehearse').onclick = () => {
 /* 데스크탑(로컬 서버) 경로 — 이 맥의 Claude Code 가 만든다 */
 const LOCALSRV = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 let ATTACH = [];
+let NEWPROJ = '';                       /* 새 회의를 넣을 프로젝트 (홈에서 넘어온 경우) */
 let DESK_ABORT = false;
 async function deskMake() {
   if (!RAWSEGS) return;
@@ -3711,7 +4444,7 @@ async function deskMake() {
       r.onload = () => res({ name: f.name, data: r.result.split(',')[1] });
       r.readAsDataURL(f);
     })));
-    const r = await fetch('/ibis', { method: 'POST', body: JSON.stringify({ text, id, files,
+    const r = await fetch('/ibis', { method: 'POST', body: JSON.stringify({ text, id, files, project: NEWPROJ,
       date: new Date().toLocaleDateString('ko-KR').replace(/\.\s?/g, '.').replace(/\.$/, '') }) });
     if (!r.ok) throw new Error(await r.text());
     const { key: jk } = await r.json();
@@ -3748,6 +4481,7 @@ async function deskMake() {
         blog(`완료 · 논의 ${j.sections}개 · ${(s / 60 | 0)}분 ${s % 60}초 · 추가 비용 없음`, '');
         document.body.classList.remove('making');
         await meetings();
+        if (parent !== window) parent.postMessage({ mn: 'made', id: j.id }, '*');   /* 홈이 새 회의로 넘어간다 */
         return load(`data/${j.id}.ibis.json`);
       }
     }
@@ -3816,10 +4550,16 @@ function offsets() {
 let rzT;
 function refit() {
   const r = vp.getBoundingClientRect(), bw = LODW + 36;
-  if (bw * view.z > r.width) view.z = Math.max(zLimit()[0], Math.min(view.z, r.width / bw));
+  /* 펼친 논의에서는 배율을 줄이지 않는다 — 칸이 좁아져도 글자는 최소 크기(11px) 그대로, 보던 곳만 가운데에 둔다 */
+  if (cv.classList.contains('lod') && bw * view.z > r.width) view.z = Math.max(zLimit()[0], Math.min(view.z, r.width / bw));
   apply();
 }
-addEventListener('resize', () => { uiScale(); apply(); clearTimeout(rzT); rzT = setTimeout(refit, 380); });
+/* 원문 칸을 끌어 맵 칸 폭이 바뀌면 — 보던 자리가 화면 가운데에 그대로 남게 폭이 변한 만큼의 절반을 옮긴다 */
+let VPW = vp.clientWidth, VPH = vp.clientHeight;
+addEventListener('resize', () => {
+  const w = vp.clientWidth, h = vp.clientHeight;
+  view.x += (w - VPW) / 2; view.y += (h - VPH) / 2; VPW = w; VPH = h;
+  uiScale(); apply(); clearTimeout(rzT); rzT = setTimeout(refit, 380); });
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   if (e.code === 'Space') { e.preventDefault(); audioOK ? (au.paused ? au.play() : au.pause()) : $('#pause').click(); }
