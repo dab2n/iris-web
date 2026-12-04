@@ -199,6 +199,14 @@ img.av{object-fit:cover}
 .row p{margin-top:2px;font-size:12.5px;color:var(--dim)}
 .row .nw{font-size:12px;font-weight:600;color:var(--blue)}
 .row .cm{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--dim)}
+/* 회의록 줄의 지우기 — 줄 안에 단추를 넣으면 링크 안의 링크가 된다. 옆에 두고 오른쪽 끝에 겹친다.
+   평소엔 화살표만 보이고, 마우스가 닿거나 키보드로 짚었을 때만 바뀐다 */
+.rowx{position:relative}
+.rowx .rdel{position:absolute;right:12px;top:50%;transform:translateY(-50%);height:30px;padding:0 12px;
+  border-radius:10px;font-size:12.5px;color:#b4404a;background:#fdf2f3;opacity:0;pointer-events:none;transition:opacity .15s}
+.rowx:hover .rdel,.rowx .rdel:focus-visible,.rowx .rdel[data-sure="1"]{opacity:1;pointer-events:auto}
+.rowx:hover .row .chev,.rowx:focus-within .row .chev{opacity:0}
+.rowx .rdel:hover{background:#fbe6e8}
 /* 진행 상황 칩 — 모바일 홈과 같은 모습 */
 .prog{display:flex;gap:8px;overflow-x:auto;padding:2px;margin:-2px -2px 0;scrollbar-width:none}
 .pch{flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:99px;background:var(--card);
@@ -483,22 +491,10 @@ body.meeting .wrap{padding:0}
 /* 공개 주소에서는 공유(노션·디스코드·피그잼)와 새 회의 정리를 감춘다 */
 /* 공개 링크(.ro) — 보낼 서버가 없는 길만 감춘다. ＋ 는 남긴다: 거기서 회의록을 불러오고 지운다 */
 .ro #mshare{display:none}
-.ro #newmenu [data-a="rec"]{display:none}        /* 녹음은 이 맥의 상단바 앱 몫이다 */
-/* 공개 링크의 ＋ 화면 — 불러오기 · 이 브라우저에 있는 회의 목록 */
+/* 공개 링크의 ＋ 화면 — 회의록 불러오기 */
 .newpg .note{margin-top:18px;padding:14px 16px;border-radius:16px;background:#f3f6fe;
   font-size:13px;line-height:1.65;color:#3f4b5b}
 .newpg .note b{color:#1f2b3a}
-.newpg h2{margin:32px 0 10px;font-size:15px;font-weight:600;letter-spacing:-.2px}
-.newpg .mine{display:flex;flex-direction:column;gap:6px}
-.newpg .mine .r{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;
-  background:var(--panel,#fff);box-shadow:0 0 0 1px #eef0f4}
-.newpg .mine .r .tx{flex:1;min-width:0}
-.newpg .mine .r h3{font-size:14px;font-weight:600;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.newpg .mine .r .meta{margin-top:3px;font-size:11.5px;color:var(--dim)}
-.newpg .mine .r .meta i{font-style:normal;color:var(--blue)}
-.newpg .mine .r button{flex:none;height:30px;padding:0 12px;border-radius:10px;font-size:12.5px;color:#b4404a;
-  background:#fdf2f3}
-.newpg .mine .r button:hover{background:#fbe6e8}
 
 /* ---------- 원문 + 오른쪽 패널 ---------- */
 body.meeting #view{display:flex;flex-direction:column;height:calc(var(--vh) - 60px - 57px);overflow:hidden}  /* 57px = 하단 재생바 */
@@ -773,7 +769,7 @@ body.meeting #view{display:flex;flex-direction:column;height:100%;overflow:hidde
 .dtile{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:48px;height:52px;border-radius:14px;background:#f2f4f6}
 .dtile i{font-style:normal;font-size:11px;font-weight:600;line-height:1.2;color:#8b95a1}
 .dtile b{font-size:19px;font-weight:700;line-height:1.15;letter-spacing:-.4px;color:#333d4b}
-.mrow:first-child .dtile{background:#e8f3ff}.mrow:first-child .dtile i,.mrow:first-child .dtile b{color:#3182f6}
+.rowx:first-child .mrow .dtile{background:#e8f3ff}.rowx:first-child .mrow .dtile i,.rowx:first-child .mrow .dtile b{color:#3182f6}
 /* 안건별 목록 — 같은 줄 규칙, 두 칸 */
 .grid2{gap:2px 16px;margin:0 -12px}
 .grid2 .row h3{display:block;margin-top:2px}
@@ -1401,8 +1397,7 @@ $('#mdim').onclick = e => { if (e.target.id === 'mdim') $('#mdim').hidden = true
 $('#rbcancel').onclick = () => recAsk('cancel');
 $('#rbend').onclick = () => recAsk('stop');
 $('#rectopic').onclick = () => { live('cmd', { c: 'show' }); };   /* 지금 주제를 누르면 상단바 팝오버가 열린다 */
-/* 공개 링크에는 녹음할 맥이 없다 — 고를 게 하나뿐이라 메뉴를 거치지 않고 바로 간다 */
-$('#newb').onclick = e => { e.stopPropagation(); if (!LOCALSRV) return go('#/new'); newMenu(); };
+$('#newb').onclick = e => { e.stopPropagation(); newMenu(); };
 addEventListener('click', e => { if (!e.target.closest('#newmenu')) newMenu(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape') { newMenu(false); $('#mdim').hidden = true; } });
 addEventListener('resize', () => newMenu(false));
@@ -1411,7 +1406,9 @@ $('#newmenu').onclick = async e => {
   const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
   e.stopPropagation(); newMenu(false); utAct('new', a);
   if (a === 'add') return go('#/new');
-  /* 회의 기록 — 이 맥의 Iris 상단바 앱이 녹음 · 받아쓰기를 맡는다 */
+  /* 회의 기록 — 이 맥의 Iris 상단바 앱이 녹음 · 받아쓰기를 맡는다.
+     공개 링크에는 그 앱이 없다. 항목은 그대로 두고(어느 링크든 ＋ 는 같은 모양이어야 한다) 무엇이 필요한지만 알린다 */
+  if (!LOCALSRV) return mnToast('회의 기록은 Iris 맥 앱이 켜진 컴퓨터에서 할 수 있어요 · 여기서는 만들어 둔 회의록을 불러와 볼 수 있어요', 6000);
   const p = CUR.p || D.projects[0] || {}, mine = (p.teams || []).find(t => t.members.includes(p.me));
   const names = mine ? mine.members : [...new Set((p.teams || []).flatMap(t => t.members))];
   const people = names.map(name => ({ name, img: avatarOf(p, name) || '' }));
@@ -1477,7 +1474,6 @@ function newPage(p) {
    전사문만 있는 분에게는 플로우 맵·요약을 만들려면 본인 API 키가 필요하다고 알려 준다 */
 function importPage(p) {
   const draw = () => {
-    const mine = mineList(), here = D.index;
     $('#view').innerHTML = `<section class="newpg">
       <h1>회의록 불러오기</h1>
       <p class="sub">이미 만들어 둔 회의록 파일(<b>.ibis.json</b>)을 넣으면 요약 · 플로우 맵 · 원문을 그대로 볼 수 있어요.<br>
@@ -1492,32 +1488,10 @@ function importPage(p) {
         <b>console.anthropic.com</b> 에서 발급한 본인 API 키가 필요하고 <b>그 키 계정으로 따로 청구</b>돼요.
         키는 이 브라우저에만 저장되고 어디로도 보내지 않아요.<br>
         <b>플로우 맵</b> 화면 오른쪽 아래 <b>⚙︎ API 키</b> 에서 등록한 뒤 <b>API 키로 만들기</b> 를 누르면 돼요.
-        만든 회의록은 내려받아 이 화면에서 다시 불러오면 목록에 남아요.
+        만든 회의록은 내려받아 이 화면에서 다시 불러오면 목록에 남아요.<br>
+        회의록을 지우려면 <b>회의록</b> 목록에서 지울 줄에 마우스를 올려 <b>지우기</b> 를 누르세요 — 이 브라우저에서만 안 보이게 돼요.
       </div>
-      <h2>이 브라우저에 있는 회의 ${here.length}개</h2>
-      <div class="mine">${here.length ? here.map(m => `
-        <div class="r"><div class="tx"><h3>${esc(m.title || m.id)}</h3>
-          <div class="meta">${esc(fdate(m.date) || m.date || '')}${m.duration ? ' · ' + esc(dur(m.duration)) : ''}${m.sections ? ' · 논의 ' + m.sections : ''}${m.mine ? ' · <i>불러온 회의</i>' : ''}</div></div>
-          <button type="button" data-del="${esc(m.id)}" data-sure="">지우기</button></div>`).join('')
-        : '<div class="empty">이 브라우저에 보이는 회의가 없어요 · 위에서 회의록 파일을 불러오세요</div>'}</div>
-      ${mine.length || hideSet().size ? '<p class="sub" style="margin-top:12px">지우기는 이 브라우저에서만 적용돼요. 링크에 담겨 온 회의는 파일이 사라지는 게 아니라 이 브라우저에서만 안 보이게 돼요.</p>' : ''}
       </section>`;
-
-    /* 한 번 더 누르면 지운다 — 브라우저 기본 확인창은 쓰지 않는다(화면 밖으로 튀어나온다) */
-    $('.newpg .mine').onclick = async e => {
-      const b = e.target.closest('[data-del]'); if (!b) return;
-      const m = meetingOf(b.dataset.del); if (!m) return;
-      if (b.dataset.sure !== '1') {
-        $('.newpg .mine').querySelectorAll('[data-sure]').forEach(x => { x.dataset.sure = ''; x.textContent = '지우기'; });
-        b.dataset.sure = '1'; b.textContent = '정말 지울까요?';
-        clearTimeout(b._t); b._t = setTimeout(() => { b.dataset.sure = ''; b.textContent = '지우기'; }, 4000);
-        return;
-      }
-      meetDrop(m.id);
-      D.index = []; D.projects = []; await boot0();
-      mnToast(`"${esc(m.title || m.id)}" 을(를) 지웠어요 · 이 브라우저에서만 안 보여요`);
-      draw();
-    };
 
     const dz = $('#ndrop'), fi = dz.querySelector('input');
     const take = async files => {
@@ -1810,12 +1784,30 @@ const openList = opens => ['open'].map(kind => {
 /* 회의 한 줄 (토스식 리스트) — 왼쪽 날짜 타일 · 제목 · 한 줄 요약 · 흐린 메타 · 오른쪽 꺾쇠.
    바탕을 깔지 않는다 — 회색 상자를 줄줄이 깔면 전부 눌린 것처럼 보였다. 손이 올라갔을 때만 옅게 */
 const meetRow = (m, map, isNew, brief = true) => { const [yy, mo, dd] = dparts(m.date);
-  return `<a class="row mrow tap" href="#/m/${esc(m.id)}">
+  return `<div class="rowx"><a class="row mrow tap" href="#/m/${esc(m.id)}">
   <span class="dtile"><i>${mo ? mo + '월' : ''}</i><b>${dd || '–'}</b></span>
   <div class="tx"><h3>${esc(titleOf(m))}${isNew ? '<em class="nw">NEW</em>' : ''}</h3>
     ${brief && map && map.brief && map.brief.line ? `<p>${esc(map.brief.line)}</p>` : ''}
     <div class="meta"><span>${mo ? `${yy}.${String(mo).padStart(2, '0')}.${String(dd).padStart(2, '0')}` : ''}</span><span>${esc(dur(m.duration))}</span>${(map && map.brief && map.brief.kind || []).map(k => `<span>${esc(k)}</span>`).join('')}</div></div>
-  ${I.chev}</a>`; };
+  ${I.chev}</a>${LOCALSRV ? '' : `<button type="button" class="rdel" data-del="${esc(m.id)}" data-sure="">지우기</button>`}</div>`; };
+
+/* 지우기는 공개 링크에서만 — 이 브라우저에서만 안 보이게 된다. 한 번 더 눌러야 지운다
+   (브라우저 기본 확인창은 쓰지 않는다 — 화면 밖으로 튀어나온다) */
+addEventListener('click', async e => {
+  const b = e.target.closest('.rdel'); if (!b) return;
+  const m = meetingOf(b.dataset.del); if (!m) return;
+  if (b.dataset.sure !== '1') {
+    document.querySelectorAll('.rdel[data-sure="1"]').forEach(x => { x.dataset.sure = ''; x.textContent = '지우기'; });
+    b.dataset.sure = '1'; b.textContent = '정말 지울까요?';
+    clearTimeout(b._t); b._t = setTimeout(() => { b.dataset.sure = ''; b.textContent = '지우기'; }, 4000);
+    return;
+  }
+  const t = m.title || m.id;
+  meetDrop(m.id);
+  D.index = []; D.projects = []; await boot0();
+  route();
+  mnToast(`"${esc(t)}" 을(를) 지웠어요 · 이 브라우저에서만 안 보여요 · 담겨 온 회의는 파일이 사라지지 않아요`, 5000);
+});
 
 /* ================= 3-2. 캘린더 — 회의 일정과 마감 기한 ================= */
 /* 할 일의 마감은 "수요일 저녁" · "6월 20일" 처럼 말한 그대로 적혀 있다.
