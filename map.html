@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>Iris — 회의 전개 시각화</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -751,16 +753,22 @@ b,h2,h3,h4,h5{font-weight:600}
    가운데에 Agenda N ↕21 제목 ↕36 한 줄 요약, 아래쪽에 하늘빛 번짐 */
 .openx::before{content:"";position:absolute;left:-2%;width:104%;height:104%;bottom:-21%;
   background:url(assets/openglow.svg) center/100% 100% no-repeat;pointer-events:none}
-.openx .oxt{position:relative;display:flex;flex-direction:column;align-items:center;gap:36px;width:min(372px,80%);text-align:center;word-break:keep-all;
-  opacity:0;transform:translateY(8px) scale(.98);transition:opacity .4s cubic-bezier(.4,0,.2,1),transform .6s var(--sw)}
+.openx .oxt{position:relative;display:flex;flex-direction:column;align-items:center;gap:36px;width:min(372px,80%);text-align:center;word-break:keep-all}
 .openx .oxt .hd{display:flex;flex-direction:column;gap:21px;width:100%}
+/* 한 덩어리로 뜨면 어디부터 읽을지 모른다 — Agenda · 제목 · 한 줄 차례로 올라온다 */
+.openx .oxt i,.openx .oxt b,.openx .oxt p{opacity:0;transform:translateY(9px) scale(.985);
+  transition:opacity .5s cubic-bezier(.4,0,.2,1),transform .72s var(--sw)}
+.openx.say .oxt i,.openx.say .oxt b,.openx.say .oxt p{opacity:1;transform:none}
+.openx.say .oxt b{transition-delay:.09s}
+.openx.say .oxt p{transition-delay:.2s}
 .openx .oxt i{font-style:normal;font-size:12px;font-weight:500;line-height:1.45;letter-spacing:-.24px;color:#2d3b48}
 .openx .oxt b{font-size:22px;font-weight:700;line-height:1.45;letter-spacing:-.44px;color:#000}
 .openx .oxt p{font-size:12px;font-weight:500;line-height:1.5;letter-spacing:-.24px;color:#5b5e61}
 .openx .oxt p:empty{display:none}
 .openx.say .oxt{opacity:1;transform:none}
-.openx.gone{opacity:0;transition:opacity .42s cubic-bezier(.4,0,.2,1)}
-.openx.gone .oxt{opacity:0;transform:translateY(-6px) scale(1.02);transition:opacity .3s,transform .5s var(--sw)}
+.openx.gone{opacity:0;transition:opacity .62s cubic-bezier(.4,0,.2,1)}
+.openx.gone .oxt{opacity:0;transform:translateY(-8px) scale(1.03);transition:opacity .34s,transform .62s var(--sw)}
+.openx.gone .oxt i,.openx.gone .oxt b,.openx.gone .oxt p{transition-delay:0s}
 /* 카드에서 다음 카드로 내려가는 목과 방울 */
 .neck{position:absolute;height:calc(1px*var(--bz,7));border-radius:99px;background:#c0ceed;transform-origin:0 50%;transform:scaleX(0);transition:transform .3s cubic-bezier(.3,0,.2,1)}
 .neck.on{transform:scaleX(1)}
@@ -1326,7 +1334,7 @@ const mmss = t => { t = Math.max(0, Math.round(t)); const h = t / 3600 | 0, m = 
   return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
 const secs = s => String(s).split(':').reverse().reduce((a, v, i) => a + (+v) * [1, 60, 3600][i], 0);
 
-const BUILD = '20261204-162706';                 /* 배포할 때 bump.sh 가 version.txt 와 함께 갱신한다 */
+const BUILD = '20261205-020934';                 /* 배포할 때 bump.sh 가 version.txt 와 함께 갱신한다 */
 /* 캐시에 묶인 옛 화면이 도는 일이 없게, 뜨자마자 최신 버전인지 확인하고 한 번만 새로고침한다 */
 (async () => {
   try {
@@ -3053,13 +3061,16 @@ function openStage(f) {
      순서는 (가로 + 세로) 자리, 전체 퍼짐은 0.32초 안. 선과 묶음 테두리는 카드가 거의 다 든 뒤에 옅게 */
   const ns = f.nodes.filter(n => n.dom), xs = ns.map(n => n.x), ys = ns.map(n => n.y);
   const x0 = Math.min(...xs), y0 = Math.min(...ys), W = Math.max(1, Math.max(...xs) - x0), H = Math.max(1, Math.max(...ys) - y0);
-  const ease = 'cubic-bezier(.22,1,.36,1)', base = 120;   /* 흰 장이 걷히기 시작한 뒤 */
+  const ease = 'cubic-bezier(.22,1,.36,1)', base = 200;   /* 흰 장이 걷히기 시작한 뒤 */
   ns.forEach(n => {
     const k = ((n.x - x0) / W * .62 + (n.y - y0) / H * .38);
-    n.dom.animate([{ opacity: 0, transform: 'translate(-10px,16px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 460, delay: base + k * 320, easing: ease, fill: 'backwards' });
+    /* 흐릿한 데서 또렷해지며 올라온다 — 초점이 맞아 들어오듯 */
+    n.dom.animate([{ opacity: 0, filter: 'blur(7px)', transform: 'translate(-8px,20px) scale(.985)' },
+                   { opacity: 1, filter: 'blur(0px)', transform: 'none' }],
+      { duration: 760, delay: base + k * 520, easing: ease, fill: 'backwards' });
   });
-  const ed = $('#edges'), late = { duration: 380, delay: base + 300, easing: 'ease-out', fill: 'backwards' };
+  /* 선과 묶음은 카드가 다 들어온 뒤에 — 먼저 그으면 잇는 카드가 아직 없다 */
+  const ed = $('#edges'), late = { duration: 620, delay: base + 640, easing: ease, fill: 'backwards' };
   if (ed) ed.animate([{ opacity: 0 }, { opacity: 1 }], late);
   cv.querySelectorAll('.hug').forEach(h => h.animate([{ opacity: 0 }, { opacity: 1 }], late));
 }
@@ -3138,12 +3149,13 @@ function openFlow(f) {
     const at = k => `translate(${mx}px,${my}px) scale(${k}) translate(${-mx}px,${-my}px) ${to}`;
     cv.animate([{ transform: at(.82) }, { transform: at(1) }], { duration: 1000, easing: 'cubic-bezier(.22,1,.36,1)' });   /* 전체가 살짝 줌인 — 525% → 641% 처럼 */
     ov.classList.add('gone');
-    setTimeout(() => ov.remove(), 480);
+    setTimeout(() => ov.remove(), 700);
   };
-  OVT = [setTimeout(() => ov.classList.add('say'), 560),          /* 거의 다 찰 무렵 이름 */
-         setTimeout(enter, 1050),
+  /* 이름이 다 뜨는 데 1.0초, 거기서 1.9초를 더 머문다 — 제목과 한 줄 요약을 읽고 들어간다 */
+  OVT = [setTimeout(() => ov.classList.add('say'), 520),          /* 거의 다 찰 무렵 이름 */
+         setTimeout(enter, 2900),
          /* 기다리기 싫으면 눌러서 바로. 손가락을 떼기 전에 걷히지 않게 조금 뒤에 받는다 */
-         setTimeout(() => vp.addEventListener('pointerdown', enter, { once: true }), 700)];
+         setTimeout(() => vp.addEventListener('pointerdown', enter, { once: true }), 760)];
 }
 function apply() {
   const [lo, hi] = zLimit();
