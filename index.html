@@ -451,9 +451,12 @@ mark.ev{background:linear-gradient(transparent 55%,#bfdcff 55%);box-shadow:none}
 
 main{padding:0;background:#fff}
 .wrap{max-width:none;margin:0;padding:24px 20px 120px}
-/* 본문은 1200 폭으로 묶어 가운데에 둔다 — 넓은 창에서 왼쪽에만 붙어 오른쪽이 휑하지 않게.
+/* 본문 양옆 여백(--gut)은 창 폭을 따라 같이 자란다 — 창을 줄였을 때만 왼쪽에 붙어 보이던 걸 고친다.
+   화면 폭의 5%, 다만 16 아래로 좁아지지도 80 위로 벌어지지도 않는다. 끊기는 구간 없이 이어져,
+   전체화면이든 반쪽 창이든 같은 모양이다. 1320 에서 멈춰 큰 모니터에서 한 줄이 끝없이 길어지지 않게 한다
+   (1320 - 80·2 = 1160 — 전체화면에서 보던 폭 그대로다).
    상단바는 여기 해당하지 않는다. 앱의 틀이라 화면 양끝(좌우 20)을 그대로 쓴다 — 아래 .topbar .tacts 참고 */
-body:not(.meeting) .wrap{max-width:1200px;margin:0 auto;padding:28px 20px 120px}
+body:not(.meeting) .wrap{--gut:clamp(16px,5vw,80px);max-width:1320px;margin:0 auto;padding:28px var(--gut) 120px}
 body.meeting .wrap{padding:0}
 
 /* ---------- 회의 머리말 ---------- */
@@ -898,9 +901,9 @@ body.meeting #view{height:calc(var(--vh) - 60px - 57px)}
 }
 /* 900 이하 — 틀은 그대로, 본문만: 원문은 따로 한 탭(위 900px 규칙), 할 일 카드 줄 여백 */
 @media (max-width:900px){
-  body:not(.meeting) .wrap{padding:20px 16px 120px}
+  body:not(.meeting) .wrap{padding-block:20px 120px}   /* 양옆은 --gut 이 알아서 — 여기서 끊지 않는다 */
   /* 카드 줄은 그림자 자리로 양옆을 24px 빼 두었는데 여기 여백은 16px 이라 8px 가 넘쳐 가로 스크롤이 생겼다 */
-  .todos{grid-auto-columns:240px;padding-inline:16px;margin-inline:-16px;scroll-padding-inline:16px}   /* 카드는 원래 비율(240×224) 그대로 — 화면 폭으로 늘리지 않는다 */
+  .todos{grid-auto-columns:240px;padding-inline:var(--gut);margin-inline:calc(-1 * var(--gut));scroll-padding-inline:var(--gut)}   /* 카드는 원래 비율(240×224) 그대로 — 화면 폭으로 늘리지 않는다 */
   .mcontent #mbody{padding:12px 12px 16px}
 }
 /* 600 미만 — 글자 크기는 그대로. 넘치는 것은 간격과 말줄임으로만 푼다 */
