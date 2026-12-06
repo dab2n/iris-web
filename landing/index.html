@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://dab2n.github.io/iris-web/landing/shots/og.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/iris-ko.css">
-<link rel="preload" as="image" href="shots/hero-wide.webp" imagesrcset="shots/hero-wide-sm.webp 1400w, shots/hero-wide.webp 2400w">
+<link rel="preload" as="image" href="shots/hero-poster.webp" fetchpriority="high">
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
    Iris 랜딩 — 피그마 1125:899 / 1125:960 (1920 기준)을 그대로 옮기고,
@@ -65,6 +65,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .btn-chip{background:var(--chip);color:var(--ink)}
 .btn-chip:hover{background:#d8e1ee}
 .nav .btn-dark{background:var(--navy);color:#fff}
+.nav .btn-dark[disabled]{cursor:default}  /* 아직 로그인이 없다 — 모양만 두고 눌러도 아무 일 없다 */
 .nav .btn-dark:hover{background:#2b3442}
 .btn-chip:active,.btn-dark:active{transform:scale(.95)}
 
@@ -86,23 +87,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .lmenu button[aria-checked=true]{font-weight:700}
 .lmenu button[aria-checked=true]::after{content:"✓";color:var(--blue)}
 
-/* ══ 히어로 — 피그마 1138:9689(와이드) → 1125:960(줌) ══════════════════════
-   두 장이 같은 장면이라, 스크롤하면 카메라가 노트북으로 밀고 들어간다 */
-.hero{position:relative;height:230vh;padding:0}
+/* ══ 히어로 — 영상 한 편(도록_녹음중) ═══════════════════════════════════
+   첫 프레임이 피그마 1138:9689(넓은 컷), 마지막 프레임이 1125:960(노트북 줌)이다.
+   스크롤 위치가 곧 재생 위치 — 내려가면 카메라가 노트북으로 밀고 들어간다.
+   그래서 모든 프레임을 키프레임으로 인코딩했다(hero-scrub.mp4) */
+.hero{position:relative;height:250vh;padding:0}
 .hscene{position:sticky;top:0;height:100svh;display:flex;align-items:center;
   padding:clamp(76px,6.6vw,127px) clamp(16px,2.65vw,50.88px) clamp(16px,1.4vw,27px)}
 .hstage{position:relative;width:100%;height:100%;border-radius:clamp(16px,1.67vw,32px);
   overflow:hidden;background:#dfe6ee;isolation:isolate}
-.hshot{position:absolute;inset:0;will-change:transform,opacity}
-.hshot>img{width:100%;height:100%;object-fit:cover}
-.hshot.wide{opacity:var(--wo,1);transform:scale(var(--ws,1))}
-.hshot.zoom{opacity:var(--zo,0);transform:scale(var(--zs,1.12))}
-.hshot.zoom>img{object-position:50% 0}
-/* 노트북 화면에 얹는 Iris 패널 — 사진 안에서의 자리를 비율로 (피그마 좌표 그대로) */
-.screen{position:absolute;pointer-events:none}
-.wide .screen{left:36.40%;top:45.56%;width:27.33%;height:33.84%}
-.zoom .screen{left:16.96%;top:7.26%;width:66.45%;height:82.20%}
-.screen img{width:100%;height:100%;object-fit:contain}
+.hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#dfe6ee}
 /* 사진 아래쪽은 밝기가 제각각이라 흰 글씨가 묻힌다 — 제목이 떠오르는 만큼만 그늘을 깐다 */
 .scrim{position:absolute;inset:auto 0 0;height:46%;pointer-events:none;
   background:linear-gradient(180deg,rgba(8,12,16,0),rgba(8,12,16,.46));opacity:var(--to,0)}
@@ -273,9 +267,8 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   .hscene{position:static;height:auto;display:block;
     padding:clamp(84px,21vw,118px) clamp(16px,4vw,24px) clamp(40px,8vw,56px)}
   .hstage{height:auto;overflow:visible;background:none;display:flex;flex-direction:column;gap:20px}
-  .hshot{position:relative;inset:auto;aspect-ratio:16/11;border-radius:18px;overflow:hidden;
-    background:#dfe6ee;order:1;opacity:1!important;transform:none!important}
-  .hshot.zoom{order:3}
+  .hvid{position:relative;inset:auto;height:auto;aspect-ratio:16/10;
+    border-radius:18px;overflow:hidden;order:1}
   .scrim,.hcue{display:none}
   .hcopy{position:static;order:2;gap:10px}
   .htitle{font-size:clamp(28px,8.2vw,44px);line-height:1.34;color:var(--ink);text-shadow:none;
@@ -286,7 +279,6 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
 @media (max-width:599px){
   .duo.flip .txt{order:0}
   .btn{width:100%}.btns{flex-direction:column}
-  .btn-chip{display:none}         /* 폰에서는 핵심 하나만 */
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -320,7 +312,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
       </div>
     </div>
     <a class="btn-chip" href="../help.html#install" data-en="Install app">앱 다운로드</a>
-    <a class="btn-dark" href="../" data-en="Open Iris">바로 써보기</a>
+    <button class="btn-dark" type="button" disabled data-en="Log in">로그인</button>
   </div>
 </header>
 
@@ -331,21 +323,9 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   <div class="hscene">
     <div class="hstage" id="hstage">
 
-      <div class="hshot wide">
-        <img src="shots/hero-wide.webp"
-             srcset="shots/hero-wide-sm.webp 1400w, shots/hero-wide.webp 2400w"
-             sizes="100vw" alt="회의 중인 세 사람과 Iris 가 떠 있는 노트북" fetchpriority="high">
-        <div class="screen"><img src="shots/hero-wide-screen.webp" alt=""></div>
-      </div>
-
-      <div class="hshot zoom">
-        <img src="shots/hero-zoom.webp"
-             srcset="shots/hero-zoom-sm.webp 1400w, shots/hero-zoom.webp 2400w"
-             sizes="100vw" alt="노트북 화면에 떠 있는 Iris 기록 패널" loading="lazy">
-        <div class="screen"><img src="shots/hero-zoom-screen.webp"
-             srcset="shots/hero-zoom-screen-sm.webp 1200w, shots/hero-zoom-screen.webp 2000w"
-             sizes="67vw" alt="" loading="lazy"></div>
-      </div>
+      <video class="hvid" id="hvid" playsinline muted preload="auto"
+             poster="shots/hero-poster.webp"
+             aria-label="회의를 녹음하는 동안 Iris 패널이 떠 있는 노트북"></video>
 
       <div class="scrim"></div>
 
@@ -630,7 +610,17 @@ if (document.fonts) document.fonts.ready.then(() =>
 
 /* ══ 5. 히어로 — 스크롤이 카메라를 노트북 안으로 민다 ══════════════════ */
 const hero = document.getElementById('hero'), stage = document.getElementById('hstage'),
-      nav = document.getElementById('nav'), htitle = document.querySelector('.htitle');
+      nav = document.getElementById('nav'), htitle = document.querySelector('.htitle'),
+      vid = document.getElementById('hvid');
+
+/* 큰 화면은 스크롤로 재생머리를 끌고(모든 프레임이 키프레임이라 끊기지 않는다),
+   작은 화면은 2MB 를 받게 할 수 없으니 가벼운 판을 그냥 돌린다 */
+const BIG = matchMedia('(min-width:900px)').matches;
+vid.src = BIG ? 'shots/hero-scrub.mp4' : 'shots/hero-loop.mp4';
+let vdur = 0;
+vid.addEventListener('loadedmetadata', () => { vdur = vid.duration || 0; tick(); });
+if (BIG) vid.play().then(() => vid.pause()).catch(() => {});   /* 사파리는 한 번 재생해야 첫 프레임을 그린다 */
+else { vid.loop = true; vid.play().catch(() => {}); }
 const ramp = (a, b, v) => Math.min(1, Math.max(0, (v - a) / (b - a)));
 let queued = false;
 function tick(){
@@ -638,15 +628,16 @@ function tick(){
   const span = hero.offsetHeight - innerHeight;
   const p = span > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / span)) : 1;
   const S = stage.style;
-  S.setProperty('--wo', 1 - ramp(.10, .50, p));
-  S.setProperty('--ws', 1 + ramp(0, .55, p) * .5);
-  S.setProperty('--zo', ramp(.20, .58, p));
-  S.setProperty('--zs', 1.12 - ramp(.20, .85, p) * .12);
-  S.setProperty('--to', ramp(.42, .68, p));
-  S.setProperty('--ty', (1 - ramp(.42, .72, p)) * 38 + 'px');
-  S.setProperty('--so', ramp(.52, .76, p));
-  S.setProperty('--sy', (1 - ramp(.52, .80, p)) * 26 + 'px');
+  S.setProperty('--to', ramp(.62, .86, p));           /* 노트북에 다 들어왔을 때 제목이 뜬다 */
+  S.setProperty('--ty', (1 - ramp(.62, .90, p)) * 38 + 'px');
+  S.setProperty('--so', ramp(.72, .94, p));
+  S.setProperty('--sy', (1 - ramp(.72, .96, p)) * 26 + 'px');
   S.setProperty('--co', 1 - ramp(0, .12, p));
+  if (BIG && vdur) {                                  /* 스크롤 위치 = 재생 위치 */
+    const t = Math.min(vdur - 1e-3, p * vdur);
+    if (Math.abs(t - vid.currentTime) > .02)
+      vid.fastSeek ? vid.fastSeek(t) : (vid.currentTime = t);
+  }
   if (p > .40) htitle.classList.add('vis');        /* 제목이 떠오르는 그 순간에 글자가 내려앉는다 */
   nav.classList.toggle('on', scrollY > 10);
 }

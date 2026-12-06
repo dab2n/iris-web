@@ -1,28 +1,38 @@
-# 랜딩 이미지
+# 랜딩 첫 화면 재료
 
-피그마 `개인졸전_Iris` 1125:899 / 1125:960 에서 받아 WebP 로 줄인 것들입니다.
-원본 PNG 는 저장소 밖 `.src-landing/` 에 둡니다 (합쳐서 12.5MB 라 올리지 않습니다).
+첫 화면은 **영상 한 편**이다. 스크롤 위치가 곧 재생 위치라, 맨 위가 첫 프레임이고
+히어로를 다 내려가면 마지막 프레임이 선다. 원본은 `도록_녹음중.mp4` (1920×1080, 4.04초, 24fps).
 
-| 파일 | 쓰이는 곳 |
-|---|---|
-| `hero-wide.webp` · `hero-wide-sm.webp` | 첫 화면 ① 넓게 잡은 회의 사진 |
-| `hero-wide-screen.webp` | ① 노트북 화면에 얹는 Iris 패널 |
-| `hero-zoom.webp` · `hero-zoom-sm.webp` | 첫 화면 ② 노트북으로 밀고 들어간 사진 |
-| `hero-zoom-screen.webp` · `-sm` | ② 노트북 화면에 얹는 Iris 패널 |
-| `iris-mark.svg` · `caret.svg` | 상단 바 로고 · KOR 화살표 |
-| `og.jpg` | 링크 미리보기 (1200×630) |
+| 파일 | 쓰임 | 크기 |
+|---|---|---|
+| `hero-scrub.mp4` | 900px 이상 — 스크롤로 재생머리를 끈다 | 2.0 MB |
+| `hero-loop.mp4` | 900px 미만 — 그냥 반복 재생 | 180 KB |
+| `hero-poster.webp` | 영상 오기 전 첫 프레임 | 44 KB |
+| `iris-mark.svg` · `caret.svg` | 상단 바 로고 · KOR 화살표 | |
+| `og.jpg` | 링크 미리보기 1200×630 | 48 KB |
 
-**이미지를 바꾸려면** 같은 이름으로 덮어쓰고 `./publish.sh "랜딩 이미지"` 하면 됩니다.
-크기가 다르면 `-sm` 짝도 같이 만들어야 합니다 — 만드는 법:
+## 영상을 바꿀 때
 
+**스크럽용은 모든 프레임이 키프레임이어야 한다.** 보통 인코딩은 키프레임이 듬성듬성해서
+스크롤할 때 그림이 뚝뚝 끊긴다. `-g 1 -keyint_min 1 -sc_threshold 0` 이 그 설정이다.
+
+```sh
+SRC=새영상.mp4
+# 스크럽용 (크다 — 모든 프레임이 키프레임이라 그렇다)
+ffmpeg -i "$SRC" -an -vf scale=1600:-2 -c:v libx264 -profile:v high -pix_fmt yuv420p \
+  -g 1 -keyint_min 1 -sc_threshold 0 -crf 27 -preset slow -movflags +faststart hero-scrub.mp4
+# 폰용 (가볍게)
+ffmpeg -i "$SRC" -an -vf scale=1000:-2 -c:v libx264 -profile:v main -pix_fmt yuv420p \
+  -crf 30 -preset slow -movflags +faststart hero-loop.mp4
+# 포스터
+ffmpeg -i "$SRC" -frames:v 1 -vf scale=1600:-2 p.png && \
+  python3 -c "from PIL import Image; Image.open('p.png').save('hero-poster.webp','WEBP',quality=80,method=6)"
 ```
-python3 -c "
-from PIL import Image
-im=Image.open('새사진.png')
-for w,out in [(2400,'hero-wide.webp'),(1400,'hero-wide-sm.webp')]:
-    im.resize((w,round(im.height*w/im.width)),Image.LANCZOS).save(out,'WEBP',quality=80,method=6)
-"
-```
 
-사진 안에서 Iris 패널이 놓이는 자리는 `index.html` 의 `.wide .screen` / `.zoom .screen`
-퍼센트 값입니다 — 피그마 좌표를 그대로 옮긴 것이라 사진을 바꾸면 같이 맞춰야 합니다.
+그리고 `./publish.sh "랜딩 영상"`.
+
+**주의** — 로컬에서 `python3 -m http.server` 로 열면 영상 탐색이 안 된다(Range 요청 미지원).
+스크럽이 멈춘 것처럼 보여도 깃허브 Pages 에서는 정상이다. 로컬에서 확인하려면 Range 되는 서버를 써야 한다.
+
+제목이 뜨는 시점은 `index.html` 의 `--to` / `--so` 램프 값(`ramp(.62,.86,p)` 등)이다.
+영상 길이가 달라지면 이 숫자를 조절하면 된다.
