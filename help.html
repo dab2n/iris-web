@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fcfcfe">
+<title>Iris 사용법</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/iris-ko.css">
+<style>
+:root{--bg:#fcfcfe;--card:#f2f5fa;--line:#dee0e6;--ink:#050a0a;--ink2:#3b3b3b;--dim:#757575;--dark:#222a2a;--blue:#3182f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all;
+  font:400 15px/1.75 IrisKo,-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+.wrap{max-width:720px;margin:0 auto;padding:40px clamp(20px,5vw,40px) calc(96px + env(safe-area-inset-bottom))}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:36px}
+header img{height:16px;width:auto;display:block}
+.back{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:99px;
+  background:var(--card);color:var(--ink2);font-size:13.5px;font-weight:500}
+.back:hover{background:#e7ecf5;text-decoration:none}
+h1{margin:0 0 10px;font-size:28px;font-weight:700;line-height:1.4;letter-spacing:-.6px}
+.lede{margin:0 0 44px;color:var(--dim);font-size:15.5px}
+section{margin:0 0 40px;scroll-margin-top:24px}
+h2{margin:0 0 14px;font-size:19px;font-weight:600;line-height:1.5;letter-spacing:-.35px}
+p{margin:0 0 12px;color:var(--ink2)}
+ol,ul{margin:0 0 12px;padding-left:20px;color:var(--ink2)}
+li{margin-bottom:7px}
+li::marker{color:var(--dim)}
+b{font-weight:600;color:var(--ink)}
+kbd{display:inline-block;padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;
+  background:#fff;font:inherit;font-size:13px;font-weight:500}
+.card{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.card.warn{border-color:#f0d9b8;background:#fdf7ec}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.two .card h3{margin:0 0 8px;font-size:14.5px;font-weight:600}
+.two .card{font-size:14px}
+.can{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-bottom:12px}
+.can>div{padding:16px 18px;border-radius:14px;font-size:14.5px}
+.can .yes{background:#eef4ff;border:1px solid #d7e3fb}
+.can .no{background:var(--card);border:1px solid var(--line)}
+.can h3{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.2px;color:var(--dim)}
+.can ul{margin:0;padding-left:18px;color:var(--ink2)}
+.can li{margin-bottom:5px}
+footer{margin-top:52px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
+@media (max-width:599px){
+  .wrap{padding-top:28px}
+  h1{font-size:24px}
+  .can{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a href="./"><img src="assets/iris-logo.svg" alt="Iris"></a>
+  <a class="back" href="./">회의록 보러 가기</a>
+</header>
+
+<h1>Iris 사용법</h1>
+<p class="lede">회의 한 시간을 보드 한 장으로. 이 링크로 할 수 있는 일을 정리했습니다.</p>
+
+<section id="what">
+  <h2>이 링크로 할 수 있는 것</h2>
+  <div class="can">
+    <div class="yes">
+      <h3>됩니다</h3>
+      <ul>
+        <li>올라와 있는 회의록 읽기 — 요약 · 플로우 맵 · 원문</li>
+        <li>가지고 있는 회의록 파일 불러오기</li>
+        <li>본인 API 키로 전사문에서 새 회의록 만들기</li>
+        <li>홈 화면에 추가해 앱처럼 쓰기</li>
+      </ul>
+    </div>
+    <div class="no">
+      <h3>안 됩니다</h3>
+      <ul>
+        <li>회의 녹음 · 실시간 받아쓰기</li>
+        <li>노션 · 디스코드 · 피그잼으로 보내기</li>
+        <li>원문에 대고 AI에게 물어보기</li>
+      </ul>
+    </div>
+  </div>
+  <p>안 되는 쪽은 맥에 설치하는 Iris 앱이 맡는 일이라, 링크만으로는 할 수 없습니다.</p>
+</section>
+
+<section id="install">
+  <h2>홈 화면에 추가하기</h2>
+  <p>설치 파일을 받을 필요 없이, 브라우저에서 바로 앱처럼 띄울 수 있습니다. 주소창과 탭이 사라지고 아이콘이 생깁니다.</p>
+  <div class="two">
+    <div class="card">
+      <h3>아이폰 · 아이패드 (사파리)</h3>
+      <p>아래 <b>공유</b> 버튼 → <b>홈 화면에 추가</b> → 추가</p>
+    </div>
+    <div class="card">
+      <h3>안드로이드 (크롬)</h3>
+      <p>오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b></p>
+    </div>
+    <div class="card">
+      <h3>맥 (크롬 · 엣지)</h3>
+      <p>주소창 오른쪽 끝 <b>설치</b> 아이콘, 또는 <b>⋮</b> → <b>전송, 저장 및 공유</b> → <b>페이지를 앱으로 설치</b></p>
+    </div>
+    <div class="card">
+      <h3>윈도우 (엣지 · 크롬)</h3>
+      <p>주소창 오른쪽 끝 <b>설치</b> 아이콘, 또는 <b>⋯</b> → <b>앱</b> → <b>이 사이트를 앱으로 설치</b></p>
+    </div>
+  </div>
+</section>
+
+<section id="read">
+  <h2>회의록 읽는 법</h2>
+  <ul>
+    <li><b>요약</b> — 무슨 이야기가 오갔고 무엇이 정해졌는지. 쟁점마다 한 묶음입니다.</li>
+    <li><b>플로우 맵</b> — 쟁점에서 주장 · 반론 · 결론까지 이어지는 길. 가로는 시간, 세로는 논의의 깊이입니다. 안건 카드를 누르면 그 안의 흐름이 펼쳐집니다.</li>
+    <li><b>원문</b> — 모든 카드는 실제 발언에 묶여 있습니다. 카드를 누르면 그 말이 나온 자리로 갑니다.</li>
+  </ul>
+  <p>확대는 트랙패드를 벌리거나 <kbd>Ctrl</kbd>(맥은 <kbd>⌘</kbd>) + 스크롤, 오른쪽 위 ＋. 손가락 화면에서는 두 손가락으로 벌립니다.</p>
+</section>
+
+<section id="make">
+  <h2>내 전사문으로 회의록 만들기</h2>
+  <p>전사문만 있으면 이 브라우저에서 바로 정리할 수 있습니다. 정리는 AI 모델을 직접 부르는 일이라 <b>본인 API 키</b>가 필요합니다.</p>
+  <ol>
+    <li><b>키 받기</b> — <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> 에서 발급합니다 (<code>sk-ant-…</code>).</li>
+    <li><b>키 넣기</b> — 플로우 맵 화면 오른쪽 아래 <b>⚙︎ API 키</b> 에 붙여 넣고 저장.</li>
+    <li><b>전사문 놓기</b> — 말한 사람과 시각이 적힌 <b>.txt</b> 파일을 화면에 끌어다 놓습니다.</li>
+    <li><b>만들기</b> — <b>API 키로 만들기</b>. 회의 길이에 따라 몇 분 걸립니다.</li>
+    <li><b>목록에 넣기</b> — 다 되면 내려받은 <b>.ibis.json</b> 을 ＋ 화면에서 불러오면 목록에 남습니다.</li>
+  </ol>
+  <div class="card warn">
+    <p><b>비용은 본인 키 계정으로 청구됩니다.</b> 회의 하나에 대략 1~4달러. 만들기 화면에 그 회의 기준 예상 금액이 먼저 뜹니다.</p>
+    <p>키는 <b>이 브라우저에만</b> 저장되고, Anthropic 외 어디로도 가지 않습니다. 전사문은 정리를 위해 Anthropic으로 전송됩니다. 공용 컴퓨터에서 썼다면 <b>⚙︎ API 키 → 지우기</b> 를 눌러 주세요.</p>
+  </div>
+</section>
+
+<section id="data">
+  <h2>내 자료는 어디에 남나요</h2>
+  <p><b>이 브라우저 안에만 남습니다.</b> 받아 주는 서버가 없어서, 불러온 회의록도 만든 회의록도 이 기기의 이 브라우저에만 저장됩니다.</p>
+  <ul>
+    <li>다른 기기에서 열면 보이지 않습니다. 옮기려면 <b>.ibis.json</b> 파일을 가져가 그쪽에서 불러오세요.</li>
+    <li>목록의 <b>지우기</b> 는 이 브라우저에서 안 보이게 하는 것입니다. 원본 파일이 사라지지는 않습니다.</li>
+    <li>브라우저 데이터를 지우거나 시크릿 창을 닫으면 함께 사라집니다.</li>
+  </ul>
+</section>
+
+<footer>
+  막히는 데가 있으면 알려 주세요. · <a href="./">회의록 보러 가기</a>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1334,7 +1334,7 @@ const mmss = t => { t = Math.max(0, Math.round(t)); const h = t / 3600 | 0, m = 
   return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
 const secs = s => String(s).split(':').reverse().reduce((a, v, i) => a + (+v) * [1, 60, 3600][i], 0);
 
-const BUILD = '20261205-020934';                 /* 배포할 때 bump.sh 가 version.txt 와 함께 갱신한다 */
+const BUILD = '20261206-235244';                 /* 배포할 때 bump.sh 가 version.txt 와 함께 갱신한다 */
 /* 캐시에 묶인 옛 화면이 도는 일이 없게, 뜨자마자 최신 버전인지 확인하고 한 번만 새로고침한다 */
 (async () => {
   try {
@@ -4099,6 +4099,9 @@ function stageIn() {
 let TIPT = 0, TIPZ = 0;
 if (matchMedia('(pointer:coarse)').matches && $('#zoomhow'))   /* 손가락 화면에는 ⌘ 이 없다 */
   $('#zoomhow').innerHTML = '보고 싶은 안건 카드를 누르면 회의 흐름이 펼쳐져요.<br>두 손가락으로 벌리거나 오른쪽 위 ＋ 로도 확대할 수 있어요.';
+/* 윈도우 노트북에는 ⌘ 키가 아예 없다 — 누르라고 해 놓고 없는 키를 가리키지 않게 (처리는 metaKey||ctrlKey 로 이미 양쪽) */
+else if (!/Mac/i.test(navigator.userAgentData?.platform || navigator.platform || '') && $('#zoomhow'))
+  $('#zoomhow').innerHTML = $('#zoomhow').innerHTML.replace('⌘ + 스크롤', 'Ctrl + 스크롤');
 function tipZoom() {
   const z = $('#zoomtip'); if (!z) return;
   try { if (localStorage.getItem('mn.tip.zoom')) return; } catch {}   /* 한 번이라도 확대해 본 사람에게는 다시 띄우지 않는다 */
@@ -4193,10 +4196,11 @@ function blank(state) {
     return;
   }
   /* 공개 링크 — 브라우저는 내 맥의 서버에 닿을 수 없다(https→http 차단) */
-  $('#bt').textContent = '이 링크에서는 정리 맵을 만들 수 없습니다';
-  $('#bp').innerHTML = '내 맥에서 <b>http://127.0.0.1:8787/notes/</b> 로 열면 '
-    + '구독 안에서 만들어집니다. 이 공개 링크는 만들어진 회의를 <b>보고 나누는</b> 용도입니다.';
-  const k = el('button', key() ? 'ghost' : null, key() ? 'API 키로 만들기' : 'API 키로 만들기');
+  $('#bt').textContent = '내 API 키로 정리 맵 만들기';
+  $('#bp').innerHTML = '전사문은 이 브라우저에서 바로 정리됩니다. '
+    + '<b>console.anthropic.com</b> 에서 받은 본인 API 키가 필요하고, 키는 이 브라우저에만 저장됩니다. '
+    + '<a href="help.html#make" target="_blank" rel="noopener">사용법</a>';
+  const k = el('button', null, 'API 키로 만들기');
   k.onclick = () => (key() ? makeMap() : sheet(true));
   const c = el('button', 'ghost', key() ? '키 바꾸기' : '키 넣기');
   c.onclick = () => sheet(true);
@@ -4206,8 +4210,8 @@ function blank(state) {
     const tin = chars / 1.5 + 2500, tout = Math.min(30000, Math.max(6000, tin * 0.6));
     return (calls * (tin * 5 + tout * 25) / 1e6).toFixed(2);
   };
-  $('#bs').innerHTML = `이 경로는 <b>구독이 아니라 API 키 계정으로 따로 청구</b>됩니다 `
-    + `(이 회의 기준 대략 $${cost(2)}~$${cost(4)}). 구독으로 쓰려면 위의 로컬 주소로 여세요.`;
+  $('#bs').innerHTML = `비용은 <b>본인 키 계정으로 청구</b>됩니다 `
+    + `(이 회의 기준 대략 $${cost(2)}~$${cost(4)}).`;
 }
 async function makeMap() {
   let segs = RAWSEGS;
@@ -4226,7 +4230,10 @@ async function makeMap() {
   try {
     const id = ((RAWNAME || 'meeting').replace(/\.[^.]+$/, '') || 'meeting').slice(0, 40);
     const head = `<transcript>\n${segs.map(s => `${s.s} ${mmss(s.t)}\n${s.l.join('\n')}`).join('\n\n')}\n</transcript>\n\n`;
-    if (!SPEC) SPEC = await (await fetch('SPEC.md', NOCACHE)).text();
+    /* 404 는 fetch 가 막아 주지 않는다 — 안 막으면 404 페이지가 그대로 프롬프트로 들어간다 */
+    if (!SPEC) { const sr = await fetch('SPEC.md', NOCACHE);
+      if (!sr.ok) throw new Error('정리 규칙(SPEC.md)을 불러오지 못했습니다 · ' + sr.status);
+      SPEC = await sr.text(); }
     const sys = HEAD_SYS + SPEC + '\n\n모든 출력은 한국어.';
     let line = blog('초안 만드는 중');
     const live = { title: '', headline: '만드는 중…', sections: [], highlights: [], carry: [] };
@@ -4533,7 +4540,10 @@ $('#sheet').onclick = e => { if (e.target.id === 'sheet') sheet(false); };
 (function resizers() {
   const root = document.documentElement.style;
   const saved = k => localStorage.getItem(k);
-  if (saved('mn.rail')) root.setProperty('--rail', saved('mn.rail'));
+  /* 넓은 모니터에서 끌어 놓은 레일 폭이 작은 화면에서 본문을 다 먹는다 — 지금 창에 맞춰 다시 자른다.
+     끌 때와 같은 한계(280~680)에 창 너비의 절반을 더 씌운다 */
+  if (saved('mn.rail')) root.setProperty('--rail',
+    Math.min(680, Math.max(280, Math.min(parseFloat(saved('mn.rail')) || 400, innerWidth * .5))) + 'px');
   if (saved('mn.split')) root.setProperty('--split', saved('mn.split'));
   const drag = (h, move, reset) => {
     h.addEventListener('pointerdown', e => {

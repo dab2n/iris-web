@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fcfcfe">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Iris">
 <title>Iris</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/iris-ko.css">
@@ -23,6 +28,8 @@
 /* 브라우저 전체 화면에서는 100vh 가 실제 보이는 높이보다 커져 문서 전체가 위로 밀렸다(상단바 · 로고가 잘림).
    보이는 높이(dvh)를 쓰고, 틀 자체는 스크롤되지 않게 묶는다 — 스크롤은 본문(main) 안에서만 */
 @supports (height:100dvh){:root{--vh:calc(100dvh / var(--zoom,1))}}
+/* 아이폰 사파리 주소창이 접혔다 펴질 때 dvh 가 출렁여 틀이 같이 움직인다 — 작은 쪽으로 고정 */
+@supports (height:100svh){:root{--vh:calc(100svh / var(--zoom,1))}}
 html{overflow:hidden} html:has(body.tight){overflow:auto}
 body{zoom:var(--zoom,1)}
 html,body{height:100%}
@@ -1111,6 +1118,38 @@ body.splitting iframe{pointer-events:none}        /* 끄는 동안 맵이 손을
 .cmenu button{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 10px;border:0;border-radius:8px;background:none;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
 .cmenu button:hover{background:#f2f4f6}
 .cmenu svg{flex:none;color:#5b5e61}
+/* 상단바 ? — 처음 온 사람이 '이 링크로 뭘 할 수 있나'를 찾아갈 자리 */
+.thelp{display:grid;place-items:center;width:24px;height:24px;border-radius:84.857px;background:#f3f6fe;
+  color:#878ea3;font-size:13px;font-weight:600;line-height:1;text-decoration:none;flex:none}
+.thelp:hover{background:#e9effa;color:#2d3b48}
+
+/* ── 폰(599px 이하) — 왼쪽 레일을 아래 탭바로 ─────────────────────────────
+   68px 레일을 그대로 두면 390px 화면에서 본문이 283px 밖에 안 남는다.
+   띄우지 않고 그리드 세 번째 줄로 내린다 — 겹침도 z-index 도 생기지 않는다 */
+@media (max-width:599px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:60px minmax(0,1fr) auto}
+  .topbar{grid-column:1;grid-row:1}
+  main{grid-column:1;grid-row:2}
+  .side{grid-column:1;grid-row:3;width:auto;height:auto;gap:0;
+    flex-direction:row;align-items:center;justify-content:space-around;
+    padding:6px 10px calc(6px + env(safe-area-inset-bottom));
+    border-right:0;border-top:.8px solid #eef0f4}
+  .side .top{display:none}                 /* 로고는 상단바에 이미 있다 */
+  .nav{flex-direction:row;gap:4px}
+  .new{margin-top:0}
+  /* 펼친 레일 상태로 들어와도 탭바는 접힌 모양으로 — 151px 짜리가 줄에 들어갈 자리가 없다 */
+  body.lnb .nav{width:auto}
+  body.lnb .nav a{width:36px;height:36px;justify-content:center;border-radius:50%}
+  body.lnb .nav a span,body.lnb .new span{max-width:0;opacity:0}
+  body.lnb .new{width:36px;height:38px;border-radius:88px;font-size:0}
+  body.lnb .side .fold{width:0;opacity:0;pointer-events:none}
+  /* 낮고 좁은 창 — tight 의 세로 레일 규칙(:683)이 탭바를 되돌리지 않게 */
+  body.tight .side{position:sticky;top:auto;bottom:0;height:auto}
+  /* 플레이어 독은 화면 바닥에 띄워 둔 것이라 그리드 밖이다 — 왼쪽 레일 자리(:527)를 비켜 가던 것을 되돌리고,
+     탭바 높이만큼 올려 준다. 안 올리면 재생 버튼 위에 탭바가 앉는다 */
+  .playdock{left:0;bottom:calc(49px + env(safe-area-inset-bottom))}
+  .playdock .prow{padding:0 20px}
+}
 </style>
 </head>
 <body>
@@ -1141,7 +1180,7 @@ body.splitting iframe{pointer-events:none}        /* 끄는 동안 맵이 손을
     <div class="btns"><button type="button" id="mno">아니요</button><button type="button" class="pri" id="myes"></button></div>
   </div></div>
   <header class="topbar">
-    <div class="tacts"><div class="tl" id="tl"></div><button class="tsearch" id="tsearch" type="button"></button><span class="me"></span></div>
+    <div class="tacts"><div class="tl" id="tl"></div><button class="tsearch" id="tsearch" type="button"></button><a class="thelp" href="help.html" title="사용법" aria-label="사용법">?</a><span class="me"></span></div>
   </header>
   <main><div class="wrap" id="view"></div></main>
 </div>
@@ -1169,6 +1208,8 @@ const fdate = d => { const [y, m, dd] = String(d || '').split('.').map(Number); 
 const enc = u => u.split('/').map(encodeURIComponent).join('/');
 const NOCACHE = { cache: 'no-store' };
 const LOCALSRV = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+/* 윈도우 노트북에 ⌘ 키는 없다 — 단축키 처리는 metaKey||ctrlKey 로 양쪽 받지만 라벨은 보는 기기에 맞춘다 */
+const CMD = /Mac/i.test(navigator.userAgentData?.platform || navigator.platform || '') ? '⌘' : 'Ctrl+';
 /* 이 맥 밖(전시용 공개 주소)에서는 바깥으로 내보내는 길을 감춘다 — 보낼 서버가 없다 */
 if (!LOCALSRV) document.documentElement.classList.add('ro');
 const KO = { issue: '쟁점', position: '주장', pro: '근거', con: '반론', concern: '우려', condition: '조건', open: '미결', decision: '확정', conditional: '조건부' };
@@ -1484,14 +1525,10 @@ function importPage(p) {
         <i class="plus"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 3.5v11M3.5 9h11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i>
         <b>파일을 끌어다 놓거나 눌러서 고르기</b><span>회의록 .ibis.json · 전사문 .transcript.json / .txt (선택)</span></label>
       <div class="note">
-        <b>플로우 맵과 요약을 새로 만들려면 본인 API 키를 등록해야 해요.</b><br>
-        이 링크는 만들어진 회의록을 <b>보고 나누는</b> 용도라 정리해 줄 서버가 없어요.
-        전사문에서 플로우 맵 · 요약을 만드는 일은 AI 모델을 직접 부르는 작업이라,
-        <b>console.anthropic.com</b> 에서 발급한 본인 API 키가 필요하고 <b>그 키 계정으로 따로 청구</b>돼요.
-        키는 이 브라우저에만 저장되고 어디로도 보내지 않아요.<br>
-        <b>플로우 맵</b> 화면 오른쪽 아래 <b>⚙︎ API 키</b> 에서 등록한 뒤 <b>API 키로 만들기</b> 를 누르면 돼요.
-        만든 회의록은 내려받아 이 화면에서 다시 불러오면 목록에 남아요.<br>
-        회의록을 지우려면 <b>회의록</b> 목록에서 지울 줄에 마우스를 올려 <b>지우기</b> 를 누르세요 — 이 브라우저에서만 안 보이게 돼요.
+        <b>전사문밖에 없다면</b> — 플로우 맵 화면에서 <b>본인 API 키</b>로 바로 만들 수 있어요.
+        비용은 그 키 계정으로 청구돼요. <a href="help.html#make" target="_blank" rel="noopener">만드는 법 보기</a><br>
+        <b>불러온 회의록은 이 브라우저에만</b> 남아요. 목록의 <b>지우기</b> 도 여기서만 안 보이게 하는 것이고 원본 파일은 그대로예요.
+        <a href="help.html" target="_blank" rel="noopener">사용법 전체</a>
       </div>
       </section>`;
 
@@ -1579,7 +1616,7 @@ function side() {
     <button class="fab tap" id="fab" aria-label="물어보기">✦</button>`;
   $('#fab').onclick = e => openAsk(e.currentTarget);
   const ts = $('#tsearch');
-  if (ts) { ts.innerHTML = `${I.search}<span>${CUR.kind === 'meeting' ? '이 회의에 대해 물어보기' : '회의 내용 찾기 · 물어보기'}</span><kbd>⌘K</kbd>`;
+  if (ts) { ts.innerHTML = `${I.search}<span>${CUR.kind === 'meeting' ? '이 회의에 대해 물어보기' : '회의 내용 찾기 · 물어보기'}</span><kbd>${CMD}K</kbd>`;
     ts.onclick = e => openAsk(e.currentTarget); }
   $('#slist').innerHTML = `<h6>회의</h6>` + inProj(p).map(m =>
     `<a href="#/m/${esc(m.id)}" class="${CUR.id === m.id ? 'on' : ''}"><b>${esc(titleOf(m, p))}</b><time>${esc(fdate(m.date))}</time></a>`).join('');
@@ -2089,12 +2126,14 @@ async function agendaEv(d) {
 const SPLIT = { min: 220, right: 420, def: 275 };
 function setupSplit() {
   const mc = $('.mcontent'); if (!mc || mc.querySelector('.msplit')) return;
-  const w0 = store.get('mn.srcw'); if (w0) mc.style.setProperty('--srcw', w0 + 'px');
   const h = document.createElement('div'); h.className = 'msplit'; h.setAttribute('role', 'separator'); h.setAttribute('aria-orientation', 'vertical');
   h.setAttribute('aria-label', '원문 칸 너비 조절'); h.tabIndex = 0; mc.append(h);
   const Z = () => parseFloat(getComputedStyle(document.body).zoom) || 1;
   const set = w => { const r = mc.getBoundingClientRect(), W = r.width / Z();
     w = Math.round(Math.max(SPLIT.min, Math.min(W - SPLIT.right, w))); mc.style.setProperty('--srcw', w + 'px'); store.set('mn.srcw', w); };
+  /* 기억해 둔 폭은 그대로 쓰지 않는다 — 넓은 모니터에서 끌어 놓은 값이 작은 노트북에서 화면 밖으로 나간다.
+     지금 창에 맞춰 한 번 다시 재고(set 이 알아서 자른다) 쓴다 */
+  const w0 = store.get('mn.srcw'); if (w0) set(w0);
   h.onpointerdown = e => { e.preventDefault(); h.setPointerCapture(e.pointerId); document.body.classList.add('splitting'); };
   h.onpointermove = e => { if (!h.hasPointerCapture(e.pointerId)) return; set((e.clientX - mc.getBoundingClientRect().left) / Z()); };
   h.onpointerup = h.onpointercancel = e => { if (h.hasPointerCapture(e.pointerId)) h.releasePointerCapture(e.pointerId); document.body.classList.remove('splitting'); };
@@ -2993,7 +3032,7 @@ function openAsk(from) {
     <div class="scope"><b class="spark">✦</b>물어볼 범위 <b>${esc(scope.label)}</b></div>
     <form><input placeholder="무엇이든 물어보세요" autocomplete="off">
       ${SR ? `<button type="button" class="mic" aria-label="말로 묻기">${I.mic}</button>` : ''}<button class="go" aria-label="묻기">${I.up}</button></form>
-    ${LOCALSRV ? '' : '<div class="warn">AI 답변은 이 맥에서 연 로컬 주소(127.0.0.1:8787/notes/)에서만 동작해요. 구독 안에서만 돌리기 위해서예요.</div>'}
+    ${LOCALSRV ? '' : '<div class="warn">물어보기는 아직 Iris 맥 앱에서만 동작해요 · 플로우 맵과 요약은 <a href="help.html#make" target="_blank" rel="noopener">본인 API 키</a>로 여기서 만들 수 있어요.</div>'}
     <div id="ans"></div></div>`;
   document.body.append(o); ASK = o;
   utAct('ask-open', '물어보기 열기');
@@ -3091,12 +3130,17 @@ const fitShell = () => {
      글자 · 여백이 다 같이 부풀었다. 넓은 창에서는 같은 크기로 두고 남는 폭은 본문 최대 폭과 여백이 받는다 */
   const z = 1;
   document.documentElement.style.setProperty('--zoom', z.toFixed(4));
-  document.body.classList.toggle('tight', w > 900 && h / z < 600);   /* 너무 낮은 창은 세로로 흐르게 */
+  /* 폭 조건을 걸면 폰 가로(844×390)처럼 '좁고 낮은' 창이 빠져나가 html{overflow:hidden} 에 갇힌다 — 높이만 본다 */
+  document.body.classList.toggle('tight', h / z < 600);   /* 너무 낮은 창은 세로로 흐르게 */
   document.body.dataset.bp = w >= 1152 ? 'xl' : w > 900 ? 'lg' : w >= 600 ? 'md' : 'sm';
   if (!document.body.classList.contains('tight')) document.scrollingElement.scrollTop = 0;   /* 틀이 밀려 있었으면 제자리로 */
 };
 fitShell();
 addEventListener('resize', fitShell);
+
+/* '홈 화면에 추가'가 뜨게 하는 서비스 워커. 내 맥(로컬 서버)에서는 걸지 않는다 — 고친 게 캐시에 가린다 */
+if ('serviceWorker' in navigator && !LOCALSRV)
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
 /* 왼쪽 레일 접기·펼치기 — 로고를 누른다 (피그마 379:11669 collapsed / 379:11671 expanded) */
 /* 플로우 맵에서는 레일을 접어 판을 넓게 쓴다. 맵을 떠나면 원래 상태로 돌려놓는다 */
