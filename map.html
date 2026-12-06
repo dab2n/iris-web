@@ -1334,7 +1334,7 @@ const mmss = t => { t = Math.max(0, Math.round(t)); const h = t / 3600 | 0, m = 
   return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
 const secs = s => String(s).split(':').reverse().reduce((a, v, i) => a + (+v) * [1, 60, 3600][i], 0);
 
-const BUILD = '20261206-235244';                 /* 배포할 때 bump.sh 가 version.txt 와 함께 갱신한다 */
+const BUILD = '20261207-015158';                 /* 배포할 때 bump.sh 가 version.txt 와 함께 갱신한다 */
 /* 캐시에 묶인 옛 화면이 도는 일이 없게, 뜨자마자 최신 버전인지 확인하고 한 번만 새로고침한다 */
 (async () => {
   try {
@@ -4137,7 +4137,7 @@ const blog = (msg, cls) => {
 function fail(where, e) {
   clearInterval(ticking);
   const msg = (e && (e.message || e.reason && e.reason.message || e.reason)) || e || '알 수 없음';
-  console.error('[meetnote] ' + where, e);
+  console.error('[Iris] ' + where, e);
   try { blog(`${where} 실패 · ${msg}`.slice(0, 300), 'err'); } catch {}
   toast(`${esc(where)} 실패 · ${esc(String(msg).slice(0, 140))}`, 9000);
 }
@@ -4222,7 +4222,7 @@ async function makeMap() {
   document.querySelectorAll('.seg2 button').forEach(x => x.classList.toggle('on', x.dataset.view === 'map'));
   if (innerWidth <= 900) showTab('graph');
   toast('정리 맵을 만듭니다 · 몇 분 걸립니다', 4000);
-  console.log('[meetnote] 생성 시작 · 발언', segs.length);
+  console.log('[Iris] 생성 시작 · 발언', segs.length);
   USED = { in: 0, out: 0, calls: 0 };
   const T0 = Date.now();
   document.body.classList.add('making');
@@ -4248,12 +4248,12 @@ async function makeMap() {
         EDGES.forEach(e => { e.path.classList.add('on'); if (e.text) e.text.classList.add('on'); });
         step = REVEAL.length; fit(false);
         blog(`논의 ${live.sections.length} · ${sec.title || ''}`, '');
-      } catch (err) { console.warn('[meetnote] 부분 렌더 건너뜀', err); }
+      } catch (err) { console.warn('[Iris] 부분 렌더 건너뜀', err); }
     };
     let m = await ask(sys, head + '이 회의를 IBIS 구조로 정리해라. 결론이 안 난 주제는 억지로 닫지 마라.',
       tick(line, '초안 만드는 중', eta(chars0())), grow);
     clearInterval(ticking); line.className = ''; line.textContent = `초안 완료 · 논의 ${(m.sections || []).length}개`;
-    console.log('[meetnote] 초안', m);
+    console.log('[Iris] 초안', m);
     document.body.classList.add('nomap');       /* 대조 단계 동안 다시 진행 화면으로 */
     blank('running');
 
@@ -4283,7 +4283,7 @@ async function makeMap() {
     meetings();
     blog(`실제로 쓴 토큰 · 입력 ${(USED.in / 1000).toFixed(1)}K · 출력 ${(USED.out / 1000).toFixed(1)}K`
       + ` · 호출 ${USED.calls}회 · 약 $${spend().toFixed(2)}`, '');
-    console.log('[meetnote] 사용량', USED, '$' + spend().toFixed(3));
+    console.log('[Iris] 사용량', USED, '$' + spend().toFixed(3));
     toast(`정리 맵을 만들었습니다 · 논의 ${map.sections.length}개 · 이번에 약 $${spend().toFixed(2)}`
       + `${left.length ? ` · 표준 위반 ${left.length}건 남음` : ''}`, 7000);
     mount(map, segs, RAWNAME);
@@ -4436,7 +4436,7 @@ async function rehStep() {
     blog(`${mmss(REH.at)} · 바뀐 곳 ${j.changed}군데 · 논의 ${before}→${FRAMES.length}`, '');
   } catch (e) {
     clearInterval(draw);
-    console.error('[meetnote] 리허설 한 걸음 실패', e);
+    console.error('[Iris] 리허설 한 걸음 실패', e);
     $('#livebar').textContent = '리허설 · 한 걸음 실패 · ' + String(e.message).slice(0, 60);
   }
   REH.busy = false;
@@ -4494,7 +4494,7 @@ async function deskMake() {
           FRAMES.forEach(f => f.dom.classList.add('in'));
           EDGES.forEach(e => { e.path.classList.add('on'); if (e.text) e.text.classList.add('on'); });
           step = REVEAL.length; fit(false);
-        } catch (err) { console.warn('[meetnote] 부분 렌더 건너뜀', err); }
+        } catch (err) { console.warn('[Iris] 부분 렌더 건너뜀', err); }
       }
       if (j.error) throw new Error(j.error);
       if (j.done) {

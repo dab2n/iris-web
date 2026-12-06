@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Iris · 회의 한 시간을 보드 한 장으로</title>
+<meta name="description" content="회의를 녹음하면 요약과 흐름 지도가 남습니다. 모든 카드는 실제 발언에 묶여 있습니다.">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#fcfcfe">
+<meta property="og:title" content="Iris · 회의 한 시간을 보드 한 장으로">
+<meta property="og:description" content="회의를 녹음하면 요약과 흐름 지도가 남습니다.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="shots/og.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/iris-ko.css">
+<style>
+/* Iris 랜딩 — 한 장으로 쭉 내려가는 구조. 섹션마다 문장 하나 + 그림 한 장.
+   그림은 아직 없다: .shot 에 <img> 를 넣으면 자리를 덮고, 없으면 점선 자리가 그대로 보인다 */
+:root{
+  --bg:#fcfcfe; --soft:#f2f5fa; --card:#e9eef7; --line:#dee0e6;
+  --ink:#050a0a; --ink2:#3b3b3b; --dim:#757575; --dark:#222a2a;
+  --blue:#3182f6; --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(20px,5vw,40px); --col:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);word-break:keep-all;overflow-x:hidden;
+  font:400 16px/1.7 IrisKo,-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;letter-spacing:-.02em}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ── 상단바 ───────────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:50;height:60px;background:rgba(252,252,254,.82);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:.8px solid transparent;transition:border-color .2s}
+.nav.on{border-bottom-color:var(--line)}
+.nav .in{max-width:var(--col);height:100%;margin:0 auto;padding:0 var(--pad);
+  display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav img{height:15px;width:auto}
+.nmenu{display:flex;align-items:center;gap:6px}
+.nmenu a{padding:8px 12px;border-radius:99px;color:var(--ink2);font-size:14.5px;font-weight:500}
+.nmenu a:hover{background:var(--soft)}
+.nmenu a.cta{background:var(--dark);color:#fff;padding:9px 16px}
+.nmenu a.cta:hover{background:#2f3a3a}
+
+/* ── 공통 섹션 ────────────────────────────────────────── */
+section{padding:clamp(72px,11vw,132px) var(--pad)}
+.in{max-width:var(--col);margin:0 auto}
+.soft{background:var(--soft)}
+.eyebrow{display:inline-block;margin-bottom:14px;padding:5px 12px;border-radius:99px;
+  background:var(--card);color:#45618f;font-size:13px;font-weight:600;letter-spacing:0}
+h1,h2{text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,46px);font-weight:700;line-height:1.32;letter-spacing:-.045em}
+.lede{margin-top:16px;max-width:38em;color:var(--dim);font-size:clamp(15.5px,1.6vw,18.5px);line-height:1.68}
+
+/* ── 그림 자리 — 이미지가 들어오면 알아서 덮는다 ────────── */
+.shot{position:relative;margin-top:clamp(32px,5vw,56px);border-radius:clamp(14px,2vw,24px);
+  overflow:hidden;background:var(--card);aspect-ratio:var(--ar,16/9)}
+.shot::after{content:attr(data-slot);position:absolute;inset:0;display:grid;place-items:center;
+  padding:20px;text-align:center;color:#9aa6bb;font-size:13.5px;font-weight:500;line-height:1.6;
+  background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.55) 14px 28px);
+  box-shadow:inset 0 0 0 1.5px rgba(154,166,187,.35);border-radius:inherit}
+.shot img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.onDark .shot{background:#2f3a3a}
+.onDark .shot::after{color:#7d8a8a;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.05) 14px 28px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
+
+/* ── 히어로 ───────────────────────────────────────────── */
+.hero{background:var(--dark);color:#fff;text-align:center;padding-top:clamp(64px,9vw,104px);padding-bottom:0}
+.hero h1{font-size:clamp(36px,7.4vw,76px);font-weight:700;line-height:1.24;letter-spacing:-.05em}
+.hero p{margin:clamp(18px,2.4vw,26px) auto 0;max-width:30em;color:#b9c2c2;
+  font-size:clamp(15.5px,1.9vw,20px);line-height:1.66}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(28px,3.6vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;
+  border-radius:99px;font-size:16px;font-weight:600;letter-spacing:-.02em;transition:transform .15s var(--ease),background .15s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:#fff;color:var(--dark)}
+.btn.p:hover{background:#eef1f1}
+.btn.s{background:rgba(255,255,255,.12);color:#fff}
+.btn.s:hover{background:rgba(255,255,255,.2)}
+.hero .shot{--ar:16/10;margin-bottom:calc(-1 * clamp(40px,7vw,96px));text-align:left}
+.hero .in{display:block}
+.hero .hint{margin-top:18px;color:#7d8a8a;font-size:13.5px}
+
+/* 히어로 그림이 겹쳐 내려오는 만큼 다음 섹션 위를 띄운다 */
+.after-hero{padding-top:clamp(96px,14vw,184px)}
+
+/* ── 좌우 2단 (글/그림) ───────────────────────────────── */
+.duo{display:grid;gap:clamp(28px,4vw,56px);align-items:center;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.duo .shot{margin-top:0;--ar:4/3}
+.duo.flip .txt{order:2}
+
+/* ── 특징 3칸 ─────────────────────────────────────────── */
+.grid3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:clamp(32px,4vw,52px)}
+.feat{padding:clamp(22px,2.6vw,30px);border-radius:18px;background:var(--bg);border:.8px solid var(--line)}
+.soft .feat{background:#fff;border-color:#e4e9f2}
+.feat h3{font-size:18px;font-weight:600;letter-spacing:-.03em}
+.feat p{margin-top:8px;color:var(--dim);font-size:14.5px;line-height:1.65}
+
+/* ── 연동 로고 ────────────────────────────────────────── */
+.logos{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,3.4vw,40px)}
+.logos div{display:flex;align-items:center;gap:10px;padding:13px 20px;border-radius:14px;
+  background:#fff;border:.8px solid #e4e9f2;font-size:15px;font-weight:500}
+.logos img{width:20px;height:20px}
+
+/* ── 어두운 마무리 ────────────────────────────────────── */
+.end{background:var(--dark);color:#fff;text-align:center}
+.end h2{font-size:clamp(28px,5vw,52px)}
+.end p{margin:16px auto 0;max-width:30em;color:#b9c2c2;font-size:clamp(15.5px,1.7vw,18.5px)}
+
+/* ── 푸터 ─────────────────────────────────────────────── */
+footer{padding:48px var(--pad) calc(48px + env(safe-area-inset-bottom));background:var(--soft);color:var(--dim);font-size:13.5px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+footer img{height:13px;opacity:.45}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}
+footer a:hover{color:var(--ink2);text-decoration:underline}
+
+/* ── 스크롤 등장 ──────────────────────────────────────── */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+}
+
+/* ── 폰 ───────────────────────────────────────────────── */
+@media (max-width:599px){
+  .nmenu a:not(.cta){display:none}
+  .duo.flip .txt{order:0}
+  .btn{width:100%}
+  .btns{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="in">
+    <a href="#top" aria-label="Iris"><img src="../assets/iris-logo.svg" alt="Iris"></a>
+    <nav class="nmenu">
+      <a href="#what">무엇인가</a>
+      <a href="#make">내 회의록</a>
+      <a href="../help.html">사용법</a>
+      <a class="cta" href="../">바로 써보기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 히어로 ─ 메인 썸네일이 들어올 자리 -->
+<section class="hero onDark">
+  <div class="in">
+    <h1>회의 한 시간을<br>보드 한 장으로</h1>
+    <p>녹음해 두면 요약과 흐름 지도가 남습니다.<br>끝나고 읽을 것만 남기는 회의록.</p>
+    <div class="btns">
+      <a class="btn p" href="../">샘플 회의록 둘러보기</a>
+      <a class="btn s" href="../help.html">사용법 보기</a>
+    </div>
+    <p class="hint">설치도 로그인도 필요 없습니다</p>
+    <div class="shot" data-slot="메인 썸네일 자리 · shots/hero.png · 2400 × 1500 권장">
+      <!-- 이미지가 준비되면 아래 주석을 풀고 파일만 넣으면 됩니다
+      <img src="shots/hero.png" alt="Iris 화면" onerror="this.remove()"> -->
+    </div>
+  </div>
+</section>
+
+<!-- 왜 -->
+<section class="after-hero" id="what">
+  <div class="in rv">
+    <span class="eyebrow">왜 필요한가</span>
+    <h2>회의는 끝났는데,<br>남는 건 녹취뿐</h2>
+    <p class="lede">무엇이 정해졌는지 확인하려고 한 시간짜리 녹음을 다시 듣습니다.
+      Iris는 그 한 시간을 읽을 수 있는 한 장으로 바꿉니다 — 요약, 흐름, 그리고 그 말이 나온 자리까지.</p>
+    <div class="grid3">
+      <div class="feat"><h3>요약</h3><p>무슨 이야기가 오갔고 무엇이 정해졌는지. 쟁점마다 한 묶음으로 정리됩니다.</p></div>
+      <div class="feat"><h3>플로우 맵</h3><p>쟁점에서 주장 · 반론 · 결론까지 이어지는 길. 가로는 시간, 세로는 논의의 깊이.</p></div>
+      <div class="feat"><h3>원문 연결</h3><p>모든 카드는 실제 발언에 묶여 있습니다. 누르면 그 말이 나온 자리로 갑니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 요약 -->
+<section class="soft">
+  <div class="in duo rv">
+    <div class="txt">
+      <span class="eyebrow">요약</span>
+      <h2>정해진 것과<br>미뤄진 것</h2>
+      <p class="lede">회의가 끝나면 결론과 할 일이 먼저 보입니다. 누가 무엇을 맡았는지, 무엇이 아직 열려 있는지 한눈에.</p>
+    </div>
+    <div class="shot" data-slot="요약 화면 · shots/summary.png · 1600 × 1200">
+    </div>
+  </div>
+</section>
+
+<!-- 플로우 맵 -->
+<section>
+  <div class="in duo flip rv">
+    <div class="shot" data-slot="플로우 맵 · shots/map.png · 1600 × 1200">
+    </div>
+    <div class="txt">
+      <span class="eyebrow">플로우 맵</span>
+      <h2>말이 어디서<br>갈라졌는지 봅니다</h2>
+      <p class="lede">안건 카드를 누르면 그 안의 흐름이 펼쳐집니다. 어떤 주장에 어떤 반론이 붙었고 결론이 어디서 나왔는지, 선을 따라가면 보입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 원문 -->
+<section class="soft">
+  <div class="in duo rv">
+    <div class="txt">
+      <span class="eyebrow">원문</span>
+      <h2>요약을 믿을 수<br>있어야 합니다</h2>
+      <p class="lede">모든 카드는 실제 발언에 묶여 있습니다. 의심되면 바로 그 자리로 가서 원문을 확인하세요. 요약이 지어낸 말인지 아닌지 직접 볼 수 있습니다.</p>
+    </div>
+    <div class="shot" data-slot="원문 연결 · shots/source.png · 1600 × 1200">
+    </div>
+  </div>
+</section>
+
+<!-- 녹음 · 맥 앱 -->
+<section>
+  <div class="in duo flip rv">
+    <div class="shot" data-slot="실시간 기록 · shots/live.png · 1600 × 1200">
+    </div>
+    <div class="txt">
+      <span class="eyebrow">맥 앱</span>
+      <h2>회의 중에는<br>적지 않아도 됩니다</h2>
+      <p class="lede">맥에 설치하면 화면 소리까지 받아 적고, 안건이 바뀌는 자리마다 카드가 쌓입니다. 끝나면 이미 정리가 끝나 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 연동 -->
+<section class="soft">
+  <div class="in rv">
+    <span class="eyebrow">연동</span>
+    <h2>정리된 회의록은<br>팀이 보는 곳으로</h2>
+    <p class="lede">노션 데이터베이스에 행으로, 디스코드 채널에 요약으로, 피그잼 보드에 흐름도로 보냅니다. 옮겨 적는 일은 없습니다.</p>
+    <div class="logos">
+      <div><img src="../assets/brand/notion.svg" alt="" onerror="this.remove()">Notion</div>
+      <div><img src="../assets/brand/discord.svg" alt="" onerror="this.remove()">Discord</div>
+      <div><img src="../assets/brand/figjam.svg" alt="" onerror="this.remove()">FigJam</div>
+    </div>
+    <div class="shot" data-slot="연동 결과 · shots/integrations.png · 2400 × 1350">
+    </div>
+  </div>
+</section>
+
+<!-- 내 키 · 내 브라우저 -->
+<section id="make">
+  <div class="in rv">
+    <span class="eyebrow">내 키 · 내 브라우저</span>
+    <h2>전사문은 서버에<br>쌓이지 않습니다</h2>
+    <p class="lede">Iris에는 회의를 받아 두는 서버가 없습니다. 불러온 회의록도, 만든 회의록도 쓰는 사람의 브라우저에만 남습니다.
+      정리에 쓰는 AI도 각자 본인 API 키로 부릅니다 — 비용은 본인 키 계정으로, 키는 그 브라우저 밖으로 나가지 않습니다.</p>
+    <div class="grid3">
+      <div class="feat"><h3>본인 API 키</h3><p>console.anthropic.com 에서 받은 키를 한 번 넣으면 전사문으로 바로 회의록을 만듭니다.</p></div>
+      <div class="feat"><h3>브라우저 저장</h3><p>받아 주는 서버가 없습니다. 기기를 옮기려면 파일을 가져가 그쪽에서 불러오면 됩니다.</p></div>
+      <div class="feat"><h3>홈 화면에 추가</h3><p>설치 파일 없이 아이폰 · 안드로이드 · 맥 · 윈도우에서 앱처럼 띄울 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 마무리 -->
+<section class="end onDark">
+  <div class="in rv">
+    <h2>지금 열어보세요</h2>
+    <p>샘플 회의록이 올라가 있습니다. 가입도 설치도 없이, 링크를 열면 바로 읽을 수 있습니다.</p>
+    <div class="btns">
+      <a class="btn p" href="../">샘플 회의록 둘러보기</a>
+      <a class="btn s" href="../help.html">사용법 보기</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <img src="../assets/iris-logo.svg" alt="Iris">
+    <nav>
+      <a href="../">회의록</a>
+      <a href="../help.html">사용법</a>
+      <a href="../help.html#install">홈 화면에 추가</a>
+      <a href="../help.html#data">데이터 보관</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* 스크롤하면 한 번씩 올라오며 나타난다 — 한 번 보이면 그걸로 끝(되감지 않는다) */
+const io = new IntersectionObserver((es) => {
+  for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}, { rootMargin: '0px 0px -12% 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* 상단바는 내려가기 시작할 때만 선이 생긴다 */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('on', scrollY > 8), { passive: true });
+</script>
+
+</body>
+</html>
