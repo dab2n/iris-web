@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://dab2n.github.io/iris-web/landing/shots/og.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/iris-ko.css">
-<link rel="preload" as="image" href="shots/hero-poster.webp" fetchpriority="high">
+<link rel="preload" as="image" href="shots/hero-poster.webp?v=2" fetchpriority="high">
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
    Iris 랜딩 — 피그마 1125:899 / 1125:960 (1920 기준)을 그대로 옮기고,
@@ -324,7 +324,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
     <div class="hstage" id="hstage">
 
       <video class="hvid" id="hvid" playsinline muted preload="auto"
-             poster="shots/hero-poster.webp"
+             poster="shots/hero-poster.webp?v=2"
              aria-label="회의를 녹음하는 동안 Iris 패널이 떠 있는 노트북"></video>
 
       <div class="scrim"></div>
@@ -616,7 +616,8 @@ const hero = document.getElementById('hero'), stage = document.getElementById('h
 /* 큰 화면은 스크롤로 재생머리를 끌고(모든 프레임이 키프레임이라 끊기지 않는다),
    작은 화면은 2MB 를 받게 할 수 없으니 가벼운 판을 그냥 돌린다 */
 const BIG = matchMedia('(min-width:900px)').matches;
-vid.src = BIG ? 'shots/hero-scrub.mp4' : 'shots/hero-loop.mp4';
+const VQ = '?v=2';   /* 영상을 다시 뽑으면 이 숫자를 올린다 — 안 올리면 캐시가 옛 영상을 10분간 물고 있는다 */
+vid.src = (BIG ? 'shots/hero-scrub.mp4' : 'shots/hero-loop.mp4') + VQ;
 let vdur = 0;
 vid.addEventListener('loadedmetadata', () => { vdur = vid.duration || 0; tick(); });
 if (BIG) vid.play().then(() => vid.pause()).catch(() => {});   /* 사파리는 한 번 재생해야 첫 프레임을 그린다 */
