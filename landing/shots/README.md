@@ -5,28 +5,31 @@
 
 | 파일 | 쓰임 | 크기 |
 |---|---|---|
-| `hero-scrub.mp4` | 900px 이상 — 스크롤로 재생머리를 끈다 | 2.0 MB |
-| `hero-loop.mp4` | 900px 미만 — 그냥 반복 재생 | 180 KB |
-| `hero-poster.webp` | 영상 오기 전 첫 프레임 | 44 KB |
+| `hero-scrub.mp4` | 900px 이상 — 스크롤로 재생머리를 끈다 · **1920×1080 원본 해상도** | 3.0 MB |
+| `hero-loop.mp4` | 900px 미만 — 그냥 반복 재생 · 1280 | 324 KB |
+| `hero-poster.webp` | 영상 오기 전 첫 프레임 · 1920 | 76 KB |
 | `iris-mark.svg` · `caret.svg` | 상단 바 로고 · KOR 화살표 | |
 | `og.jpg` | 링크 미리보기 1200×630 | 48 KB |
 
 ## 영상을 바꿀 때
 
-**스크럽용은 모든 프레임이 키프레임이어야 한다.** 보통 인코딩은 키프레임이 듬성듬성해서
-스크롤할 때 그림이 뚝뚝 끊긴다. `-g 1 -keyint_min 1 -sc_threshold 0` 이 그 설정이다.
+**해상도를 줄이지 말 것.** 1600 으로 줄였다가 화면이 뭉개져서 되돌렸다 —
+맥 화면(dpr 2.2)에서는 이 영상이 2834px 폭으로 그려진다. 1920 원본이 그나마 가깝다(1.48배 확대).
+
+**키프레임은 6프레임마다.** 전부 키프레임(`-g 1`)으로 하면 같은 화질에 파일이 두 배가 된다.
+`-g 6` 이면 탐색할 때 최대 5프레임만 더 풀면 되고, 실측 5~8ms 라 스크롤이 전혀 안 밀린다.
 
 ```sh
 SRC=새영상.mp4
-# 스크럽용 (크다 — 모든 프레임이 키프레임이라 그렇다)
-ffmpeg -i "$SRC" -an -vf scale=1600:-2 -c:v libx264 -profile:v high -pix_fmt yuv420p \
-  -g 1 -keyint_min 1 -sc_threshold 0 -crf 27 -preset slow -movflags +faststart hero-scrub.mp4
+# 스크럽용 — 원본 해상도 그대로, 줄이지 말 것
+ffmpeg -i "$SRC" -an -c:v libx264 -profile:v high -pix_fmt yuv420p \
+  -g 6 -keyint_min 6 -sc_threshold 0 -crf 18 -preset veryslow -movflags +faststart hero-scrub.mp4
 # 폰용 (가볍게)
-ffmpeg -i "$SRC" -an -vf scale=1000:-2 -c:v libx264 -profile:v main -pix_fmt yuv420p \
-  -crf 30 -preset slow -movflags +faststart hero-loop.mp4
+ffmpeg -i "$SRC" -an -vf scale=1280:-2 -c:v libx264 -profile:v main -pix_fmt yuv420p \
+  -crf 28 -preset veryslow -movflags +faststart hero-loop.mp4
 # 포스터
-ffmpeg -i "$SRC" -frames:v 1 -vf scale=1600:-2 p.png && \
-  python3 -c "from PIL import Image; Image.open('p.png').save('hero-poster.webp','WEBP',quality=80,method=6)"
+ffmpeg -i "$SRC" -frames:v 1 p.png && \
+  python3 -c "from PIL import Image; Image.open('p.png').save('hero-poster.webp','WEBP',quality=86,method=6)"
 ```
 
 그리고 `./publish.sh "랜딩 영상"`.
