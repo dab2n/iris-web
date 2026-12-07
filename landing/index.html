@@ -128,7 +128,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .abase.b3{opacity:0;transition:opacity .5s var(--out)}
 .ashot.zoom .abase.b3{opacity:1}
 .abd{position:absolute;left:402px;top:299px;width:729.5px;height:455px}  /* 보드 자리 */
-.acan,.ahov,.azoom{left:0;top:0;width:729.5px;height:455px}
+.acan,.ahov{left:0;top:0;width:729.5px;height:455px}
 .acard{top:142.5px;height:185px;left:var(--x);width:var(--w);
   opacity:0;transform:translateX(52px);
   transition:opacity .42s var(--out),transform .58s var(--out);
@@ -136,10 +136,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .ashot.slide .acard{opacity:1;transform:none}
 .ahov{opacity:0;transition:opacity .4s var(--out)}
 .ashot.hover .ahov{opacity:1}
-/* 썸네일이 뜬 뒤 안쪽이 카메라처럼 밀려 들어온다 */
-.azoom{opacity:0;transform:scale(.82);transform-origin:16% 34%;
-  transition:opacity .4s var(--out),transform .85s var(--out) .12s}
-.ashot.zoom .azoom{opacity:1;transform:none}
+/* 안건 카드 묶음 — 확대할 때 카메라가 밀고 지나가듯 커지며 비킨다 */
+.acards{position:absolute;inset:0;transform-origin:16% 34%;
+  transition:opacity .45s var(--out),transform .9s var(--out)}
+.ashot.zoom .acards{opacity:0;transform:scale(1.5)}
+/* 확대 — 한 묶음이 통째로 밀려 들어오고(줌), 그 안에서 썸네일 제목이 먼저 뜬다.
+   제목 조각이 보드 위 제 자리에 그대로 겹쳐 있어서 둘이 어긋나지 않는다 */
+.azoomwrap{position:absolute;inset:0;transform:scale(.82);transform-origin:16% 34%;
+  transition:transform .9s var(--out)}
+.ashot.zoom .azoomwrap{transform:none}
+.azoom{left:0;top:0;width:100%;height:100%;opacity:0;
+  transition:opacity .42s var(--out) .28s}
+.apill{left:2.6045%;top:1.978%;width:39.9589%;height:10.3297%;opacity:0;
+  transition:opacity .36s var(--out)}
+.ashot.zoom .azoom,.ashot.zoom .apill{opacity:1}
 /* 1장 커서 — 피그마에서 지우고 여기서 움직인다 (호버 판에 커서가 다시 들어 있다) */
 .acur{z-index:9;width:19px;left:0;top:0;opacity:0;
   transform:translate(var(--cx,503px),var(--cy,273px));
@@ -170,6 +180,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
    픽셀 배율을 쓰면 반올림 때문에 영상 속 카드보다 0.5px 작아진다 */
 .hlive img{position:absolute;max-width:none;
   left:-16.2832%;top:-11.9325%;width:132.5664%;height:123.8651%}   /* 원본 749×955 안의 패널 565×771 을 360×492 자리에 (여백 92는 서서히 투명) */
+/* 실시간 받아쓰는 중 — 피그마 패널에 박혀 있던 말풍선 자리(565×771 안 241,509 93×42)를
+   그대로 덮고 점만 살려 둔다. % 로 걸어서 화면이 작아져도 같이 줄어든다 */
+.hlive .hdots{position:absolute;z-index:2;left:42.65%;top:66.02%;width:16.46%;height:5.45%;
+  border-radius:999px;border:.5px solid rgba(255,255,255,.6);
+  background:radial-gradient(76% 63% at 50% 114%,#c5d1e8 3.4%,#dfe5f5 23.8%,#fff 100%);
+  box-shadow:0 0 6% rgba(40,39,51,.12);
+  display:flex;align-items:center;justify-content:center;gap:7.5%;
+  opacity:0;transition:opacity .22s linear}
+.hlive.flow .hdots{opacity:1}
+.hlive .hdots i{flex:none;width:5.4%;aspect-ratio:1;border-radius:50%;background:rgba(68,68,68,.94);
+  animation:hdot 1.4s ease-in-out infinite}
+.hlive .hdots i:nth-child(2){animation-delay:.18s}
+.hlive .hdots i:nth-child(3){animation-delay:.36s}
+@keyframes hdot{0%,60%,100%{transform:none}30%{transform:translateY(-26%)}}
 .hlive #hflow{opacity:0;transition:opacity .22s linear}
 .hlive.flow #hflow{opacity:1}   /* 원본 645×851 안의 패널 565×771 을 360×492 자리에 맞춘 값 */
 /* 커서가 '녹음 종료' 로 가서 누른다 */
@@ -561,6 +585,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
       <div class="hlive" id="hlive">
         <img src="shots/panel-wave.webp?v=2" alt="">
         <img src="shots/panel-flow.webp?v=2" id="hflow" alt="">
+        <div class="hdots" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
       <img class="hcur" id="hcur" src="shots/cursor.png?v=2" alt="">
       <div class="hpress" id="hpress"></div>
@@ -572,12 +597,17 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
         <img class="acur" src="shots/cursor.png?v=2" alt="">
         <div class="abd">
           <img class="acan" src="shots/ap-canvas.webp?v=1" alt="">
-          <img class="acard" style="--i:0;--x:42.5px;--w:201px" src="shots/ap-card1.webp?v=1" alt="">
-          <img class="acard" style="--i:1;--x:258.5px;--w:201px" src="shots/ap-card2.webp?v=1" alt="">
-          <img class="acard" style="--i:2;--x:475px;--w:200.5px" src="shots/ap-card3.webp?v=1" alt="">
-          <img class="acard" style="--i:3;--x:691px;--w:38.5px" src="shots/ap-card4.webp?v=1" alt="">
-          <img class="ahov" src="shots/ap-hover.webp?v=1" alt="">
-          <img class="azoom" src="shots/ap-board3.webp?v=1" alt="">
+          <div class="acards">
+            <img class="acard" style="--i:0;--x:42.5px;--w:201px" src="shots/ap-card1.webp?v=1" alt="">
+            <img class="acard" style="--i:1;--x:258.5px;--w:201px" src="shots/ap-card2.webp?v=1" alt="">
+            <img class="acard" style="--i:2;--x:475px;--w:200.5px" src="shots/ap-card3.webp?v=1" alt="">
+            <img class="acard" style="--i:3;--x:691px;--w:38.5px" src="shots/ap-card4.webp?v=1" alt="">
+            <img class="ahov" src="shots/ap-hover.webp?v=1" alt="">
+          </div>
+          <div class="azoomwrap">
+            <img class="azoom" src="shots/ap-board3.webp?v=1" alt="">
+            <img class="apill" src="shots/ap-z-pill.webp?v=1" alt="">
+          </div>
         </div>
       </div>
     </div>
@@ -616,7 +646,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   <div class="cubewrap" id="cubewrap">
     <div class="cubebox">
       <video class="cubevid" id="cubevid" playsinline muted preload="auto"
-             poster="shots/cube-poster.webp?v=1"
+             poster="shots/cube-poster.webp?v=2"
              aria-label="의견이 맞선 자리를 나란히 보여 주는 Iris 화면"></video>
       <div class="cubedots" id="cubedots" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
@@ -627,7 +657,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
 <section id="plugin">
   <div class="in">
     <span class="eyebrow rv" data-en="Plugins">플러그인</span>
-    <h2 class="words" data-en="Send the notes where<br>your team already looks">정리된 회의록은<br>팀이 보는 곳으로</h2>
+    <h2 class="words" data-en="Switch the tool,<br>keep the thread">환경이 바뀌어도,<br>맥락은 이어지게</h2>
     <p class="lede rv" data-en="A row in Notion, a summary in Discord, a board in FigJam. Nobody retypes anything.">노션에 행으로, 디스코드에 요약으로, 피그잼에 흐름도로. 옮겨 적는 사람이 없습니다.</p>
     <div class="plug3">
 
@@ -1032,7 +1062,7 @@ addEventListener('scroll', () => {
   const sec = document.getElementById('cubewrap'), cv = document.getElementById('cubevid'),
         dots = [...document.getElementById('cubedots').children];
   if (!sec || !cv) return;
-  cv.src = 'shots/cube-scrub.mp4?v=1';
+  cv.src = 'shots/cube-scrub.mp4?v=2';
   let dur = 0, q = false;
   cv.addEventListener('loadedmetadata', () => { dur = cv.duration || 0; run(); });
   cv.play().then(() => cv.pause()).catch(() => {});   /* 사파리는 한 번 재생해야 첫 컷을 그린다 */
