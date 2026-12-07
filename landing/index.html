@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://dab2n.github.io/iris-web/landing/shots/og.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/iris-ko.css">
-<link rel="preload" as="image" href="shots/hero-poster.webp?v=2" fetchpriority="high">
+<link rel="preload" as="image" href="shots/hero-poster.webp?v=3" fetchpriority="high">
 <style>
 /* ──────────────────────────────────────────────────────────────────────────
    Iris 랜딩 — 피그마 1125:899 / 1125:960 (1920 기준)을 그대로 옮기고,
@@ -91,35 +91,70 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
    첫 프레임이 피그마 1138:9689(넓은 컷), 마지막 프레임이 1125:960(노트북 줌)이다.
    스크롤 위치가 곧 재생 위치 — 내려가면 카메라가 노트북으로 밀고 들어간다.
    그래서 모든 프레임을 키프레임으로 인코딩했다(hero-scrub.mp4) */
-.hero{position:relative;height:250vh;padding:0}
-.hscene{position:sticky;top:0;height:100svh;display:flex;align-items:center;
-  padding:clamp(76px,6.6vw,127px) clamp(16px,2.65vw,50.88px) clamp(16px,1.4vw,27px)}
-.hstage{position:relative;width:100%;height:100%;border-radius:clamp(16px,1.67vw,32px);
-  overflow:hidden;background:#dfe6ee;isolation:isolate}
+.hero{position:relative;height:460vh;padding:0}
+.hscene{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:clamp(76px,6.6vw,127px) clamp(16px,2.65vw,50.88px) clamp(16px,1.4vw,27px);overflow:hidden}
+/* 피그마 1141:16257 → 1125:899: 가로로 긴 띠가 스크롤에 따라 세로로 넓어진다 */
+.hstage{position:relative;width:100%;height:var(--sh,6%);
+  border-radius:clamp(8px,calc(8px + 24px * var(--sp,0)),32px);
+  overflow:hidden;background:#dfe6ee;isolation:isolate;will-change:height}
 .hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#dfe6ee}
-/* 사진 아래쪽은 밝기가 제각각이라 흰 글씨가 묻힌다 — 제목이 떠오르는 만큼만 그늘을 깐다 */
-.scrim{position:absolute;inset:auto 0 0;height:46%;pointer-events:none;
-  background:linear-gradient(180deg,rgba(8,12,16,0),rgba(8,12,16,.46));opacity:var(--to,0)}
-
-/* 헤드라인 — 피그마 1139:9728 · SF Pro Semibold 80 / 1.45 / -1.6px / 그림자 34 blur
-   (배포 저작권 때문에 서체는 앱과 같은 IrisKo+시스템 스택을 쓴다)
-   제목과 부제는 한 통에 담아 바닥에 붙인다 — 줄 수가 늘어도 서로 밀지 않는다 */
-.hcopy{position:absolute;left:8.03%;right:6%;bottom:1.6%;
-  display:flex;flex-direction:column;gap:clamp(6px,.85vw,16px)}
-.htitle{font-size:clamp(26px,4.167vw,80px);font-weight:600;line-height:1.45;letter-spacing:-.02em;
-  color:#fff;text-shadow:0 0 34px rgba(0,0,0,.25);
-  opacity:var(--to,0);transform:translateY(var(--ty,36px));will-change:transform,opacity}
-.hsub{font-size:clamp(14px,1.14vw,22px);font-weight:500;color:rgba(255,255,255,.88);
-  text-shadow:0 0 24px rgba(0,0,0,.45);
-  opacity:var(--so,0);transform:translateY(var(--sy,24px))}
+/* 제목은 전체화면이 된 순간에만 뜬다 — 작은 설명글은 두지 않는다 */
+.htitle{position:absolute;z-index:3;left:50%;top:50%;translate:-50% -50%;width:min(92%,16em);
+  text-align:center;font-size:clamp(28px,4.9vw,86px);font-weight:700;line-height:1.3;letter-spacing:-.035em;
+  color:#fff;text-shadow:0 2px 40px rgba(5,14,24,.45);
+  opacity:var(--to,0);pointer-events:none;will-change:opacity}
+.scrim{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(125% 95% at 50% 50%,rgba(8,14,22,.5),rgba(8,14,22,.12));
+  opacity:var(--to,0)}
 
 /* 아래로 내려가라는 표시 — 스크롤하면 사라진다 */
-.hcue{position:absolute;left:50%;bottom:20px;translate:-50% 0;opacity:var(--co,1);pointer-events:none}
+.hcue{position:absolute;z-index:4;left:50%;bottom:clamp(14px,2.4vw,30px);translate:-50% 0;
+  opacity:var(--co,1);pointer-events:none}
 .hcue em{display:inline-block;padding:7px 14px;border-radius:99px;font-style:normal;
   font-size:12.5px;font-weight:600;letter-spacing:.02em;color:#fff;
   background:rgba(8,12,16,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   animation:cue 1.9s var(--out) infinite}
 @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* ── 마지막 프레임: 화면 속 Iris 패널을 눌러 UI 로 넘어간다 ───────────── */
+.hhot{position:absolute;z-index:5;border-radius:12px;cursor:pointer;
+  opacity:0;transition:opacity .35s var(--out);pointer-events:none}
+.hhot.on{opacity:1;pointer-events:auto}
+.hhot::after{content:"";position:absolute;inset:-5px;border-radius:17px;
+  box-shadow:0 0 0 2.5px rgba(49,130,246,.92),0 0 36px 6px rgba(49,130,246,.45);
+  animation:beat 1.7s var(--out) infinite}
+@keyframes beat{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.04);opacity:.5}}
+.htap{position:absolute;z-index:6;translate:-50% 0;white-space:nowrap;
+  padding:9px 16px;border-radius:99px;background:#191f28;color:#fff;
+  font-size:13.5px;font-weight:600;box-shadow:0 8px 24px rgba(5,14,24,.35);
+  opacity:0;pointer-events:none;transition:opacity .35s var(--out)}
+.htap.on{opacity:1}
+
+/* 눌렀을 때 — 패널 자리에서 자라나 무대를 채운다 */
+.hui{position:absolute;z-index:7;inset:0;display:grid;place-items:center;padding:clamp(16px,2.5vw,40px);
+  background:var(--bg);opacity:0;pointer-events:none;
+  clip-path:inset(var(--ct,40%) var(--cr,40%) var(--cb,40%) var(--cl,40%) round 12px);
+  transition:opacity .2s linear,clip-path .9s var(--out)}
+.hui.on{opacity:1;pointer-events:auto;clip-path:inset(0 0 0 0 round 0)}
+.hui .scene{width:100%;max-width:var(--col)}
+.huiback{position:absolute;z-index:1;right:clamp(12px,1.6vw,24px);top:clamp(12px,1.6vw,24px);
+  padding:8px 15px;border-radius:99px;background:var(--chip);color:var(--ink2);font-size:13px;font-weight:600}
+
+/* ══ 오른쪽 진행 바 — 지금 어디쯤인지 ══════════════════════════════════ */
+.rail{position:fixed;z-index:55;right:clamp(12px,1.7vw,28px);top:50%;translate:0 -50%;
+  display:grid;gap:15px;justify-items:end;
+  opacity:0;transition:opacity .4s var(--out);pointer-events:none}
+.rail.on{opacity:1;pointer-events:auto}
+.rail a{display:flex;align-items:center;gap:9px;color:var(--dim);font-size:12px;font-weight:600}
+.rail i{display:block;width:7px;height:7px;border-radius:50%;background:var(--chip);
+  transition:background .3s var(--out),transform .4s var(--spring)}
+.rail b{font-weight:600;opacity:0;transform:translateX(7px);
+  transition:opacity .3s var(--out),transform .3s var(--out)}
+.rail a:hover b,.rail a.now b{opacity:1;transform:none}
+.rail a.now{color:var(--navy)}
+.rail a.now i{background:var(--blue);transform:scale(1.55)}
+@media (hover:none){.rail b{display:none}}
 
 /* ══ 공통 섹션 ═══════════════════════════════════════════════════════════ */
 section{padding:clamp(76px,11vw,140px) clamp(20px,5vw,40px);position:relative;
@@ -140,88 +175,126 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:700;line-height:1.34;letter-spac
 .feat h3{font-size:18px;font-weight:600;letter-spacing:-.03em}
 .feat p{margin-top:8px;color:var(--dim);font-size:14.5px;line-height:1.65}
 
-/* ══ 되살린 Iris 화면들 ══════════════════════════════════════════════════ */
+/* ══ 본문 네 장면 — 피그마 1140:15582 / 12731 / 12733 / 13659 ═════════════
+   헤드라인은 히어로와 같은 규격(80 / 1.45 / -1.6px / 그림자 34)을 #2a2a2a 판 위에.
+   아래 화면들은 이미지가 아니라 실제 Iris UI 를 HTML 로 되살린 것이다 —
+   그래야 어느 해상도에서도 선명하고, 문구에 맞춰 움직일 수 있다 */
+.beat{text-align:center;padding-top:clamp(92px,12vw,168px);padding-bottom:clamp(92px,12vw,168px)}
+.beat h2{font-size:clamp(28px,4.6vw,62px);font-weight:700;line-height:1.3;letter-spacing:-.045em;
+  color:var(--navy);text-wrap:balance}
+.beat .lede{margin:clamp(14px,1.5vw,22px) auto 0;max-width:34em;text-align:center}
+.beat .scene{margin-top:clamp(40px,5.4vw,84px);text-align:left}
+
 /* 고정 크기로 그리고 폭에 맞춰 통째로 줄인다 — 어느 화면에서도 비율이 같다 */
 .scene{position:relative;overflow:hidden}
 .stage{position:absolute;top:0;left:0;transform-origin:0 0}
 
-/* 할 일 카드 — index.html .todo (240×224 · r24 · g0/g4 그라디언트) */
-.todo{width:240px;height:224px;display:flex;flex-direction:column;justify-content:space-between;
-  padding:20px;border-radius:24px;border:1.5px solid rgba(255,255,255,.2);text-align:left;
-  transition:transform .3s var(--spring),box-shadow .3s var(--out)}
-.todo:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(40,39,51,.13)}
-.g0{background:radial-gradient(60% 60% at 50% 40%,#87d1ff 0%,#aedeff 49%,#d6ebff 98%)}
-.g4{background:radial-gradient(77.5% 101.4% at 46.9% 31.0%,#cad9df 62%,#ece4e4 87%,#fdf3e6 100%)}
-.todo .top{display:flex;justify-content:space-between;align-items:flex-start;min-height:28px;
-  font-size:13px;line-height:1.5;color:var(--ink2)}
-.todo .tool{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;
-  box-shadow:0 1px 4px rgba(40,39,51,.12);font-size:13px}
-.todo h3{margin-top:22px;font-size:17px;font-weight:600;line-height:1.6;letter-spacing:-.35px;color:#000}
-.todo .bt{display:inline-flex;align-items:center;gap:8px;padding:6px 8px;margin:0 -8px -4px;
-  border-radius:10px;font-size:13px;color:var(--ink2)}
-
-/* 회의 줄 — index.html .dtile / .row */
-.mrow{display:flex;align-items:center;gap:14px;padding:13px 12px;border-radius:14px;
-  transition:background .2s}
-.mrow:hover{background:#f9fafb}
-.dtile{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  width:48px;height:52px;border-radius:14px;background:#f2f4f6}
-.dtile i{font-style:normal;font-size:11px;font-weight:600;line-height:1.2;color:#8b95a1}
-.dtile b{font-size:19px;font-weight:700;line-height:1.15;letter-spacing:-.4px;color:#333d4b}
-.mrow:first-child .dtile{background:#e8f3ff}
-.mrow:first-child .dtile i,.mrow:first-child .dtile b{color:#3182f6}
-.mrow .tx{min-width:0;flex:1}
-.mrow .tx b{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#191f28}
-.mrow .tx p{font-size:12.5px;color:#8b95a1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nw{flex:none;display:inline-grid;place-items:center;height:18px;padding:0 6px;border-radius:5px;
-  background:#e8f3ff;color:#3182f6;font-style:normal;font-size:10.5px;font-weight:700}
-.chev{flex:none;color:#b0b8c1}
-
-/* 플로우 맵 — map.html .node / #edges */
-.mapsc{background:#fff;border-radius:22px;border:.8px solid var(--line);overflow:hidden}
-.node{position:absolute;width:214px;padding:13px 14px 14px;border-radius:14px;background:#fff;
+/* ── 공통 노드 (map.html .node) ───────────────────────────────────────── */
+.node{background:#fff;border-radius:16px;padding:14px 16px 15px;
   filter:drop-shadow(0 2px 5px rgba(0,0,0,.12));display:flex;flex-direction:column;gap:5px}
-.node .k{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;line-height:1.6;letter-spacing:-.1px}
+.node .k{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;line-height:1.6;letter-spacing:-.1px}
 .node .k:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
-.node h4{font-size:12.5px;font-weight:600;line-height:1.42;letter-spacing:-.12px;color:#2a2a2a}
-.node p{font-size:10.5px;line-height:1.5;color:#525252}
-.node .who{width:17px;height:17px;border-radius:50%;object-fit:cover;margin-bottom:5px}
-.node.issue{width:218px;background:#161919;filter:none}
+.node h4{font-size:13.5px;font-weight:600;line-height:1.42;letter-spacing:-.13px;color:#2a2a2a}
+.node p{font-size:11.5px;line-height:1.55;color:#525252}
+.node.issue{background:#161919}
 .node.issue .k,.node.issue h4{color:#fff}
 .node.issue h4{font-weight:500;line-height:1.5}
-.node.res{width:200px;background:radial-gradient(100px 46px at 50% 40%,#87d1ff 0%,#aedeff 49%,#d6ebff 98%);
-  box-shadow:inset 0 0 12px #eaf9ff}
+.node.res{background:radial-gradient(150px 70px at 50% 40%,#87d1ff 0%,#aedeff 49%,#d6ebff 98%);
+  box-shadow:inset 0 0 12px #eaf9ff;filter:none}
 .node.res .k,.node.res h4{color:#1e6a98}
 .node.res h4{font-weight:500}
-.mapsc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.mapsc .lbl{font-size:10px;font-weight:600}
+.avi{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  color:#fff;font-size:10.5px;font-weight:700;flex:none;box-shadow:0 0 0 1.5px #fff}
+.a-l{background:#6f86d6}.a-y{background:#e0719b}.a-j{background:#59a97c}.a-k{background:#d79a4a}
 
-/* 전사문 — 카드를 누르면 그 말이 나온 자리로 */
-.scr{padding:18px;border-radius:20px;background:#fff;border:.8px solid var(--line);
-  display:grid;gap:9px}
-.tline{display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:13px;line-height:1.6;
-  color:var(--ink2);padding:7px 9px;border-radius:10px;transition:background .45s var(--out)}
-.tline em{font-style:normal;color:#b0b8c1;font-size:11.5px;font-weight:600;padding-top:2px}
-.tline.hit{background:#fff6d9}
-.vis .tline.hit{animation:hit 1.6s var(--out) .7s both}
-@keyframes hit{0%{background:#fff}55%{background:#ffeba8}100%{background:#fff6d9}}
+/* ── ① 녹음 패널 (피그마 1139:9730 · 383×510) ─────────────────────────── */
+.recwrap{position:relative;height:560px;display:grid;place-items:center;
+  background:radial-gradient(60% 70% at 50% 45%,#eaf2ff 0%,#f5f8fd 55%,#fcfcfe 100%);border-radius:28px}
+.rpanel{position:relative;width:383px;height:510px;border-radius:26px;overflow:hidden;
+  background:linear-gradient(180deg,#f7fbff,#eef5fd);box-shadow:0 18px 44px rgba(40,39,51,.14)}
+.rpanel::after{content:"";position:absolute;left:32px;top:141px;width:319px;height:310px;border-radius:24px;
+  background:radial-gradient(70% 60% at 50% 35%,rgba(177,214,255,.5),rgba(255,255,255,0));pointer-events:none}
+.rhead{display:flex;justify-content:space-between;padding:23px 23px 0;font-size:12.5px;color:#8b95a1}
+.rtop{margin-top:14px;display:grid;justify-items:center;gap:8px}
+.rtop .avis{display:flex}
+.rtop .avis>*{width:33px;height:33px;font-size:12px}
+.rtop .avis>*+*{margin-left:-8px}
+.rtop .plus{display:grid;place-items:center;border-radius:50%;background:#e4eaf2;color:#6b7684;
+  box-shadow:0 0 0 1.5px #fff;font-weight:600}
+.rtop b{font-size:19px;font-weight:700;letter-spacing:-.4px;color:#191f28}
+.rwin{position:relative;margin:18px auto 0;width:266px;height:167px;overflow:hidden;z-index:1}
+.rflow{display:flex;flex-direction:column;gap:18px}
+.rcard{position:relative;flex:none;height:74px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.72);
+  box-shadow:0 1px 3px rgba(40,39,51,.07);display:flex;flex-direction:column;gap:5px}
+.rcard i{font-style:normal;font-size:11px;font-weight:600;color:#8b95a1}
+.rcard b{font-size:13.5px;font-weight:600;letter-spacing:-.25px;color:#191f28;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcard.now{background:#fff;box-shadow:0 4px 14px rgba(40,39,51,.1)}
+.rcard.now i{color:#3182f6}
+/* 카드와 카드를 잇는 짧은 선 (피그마 mz-el) */
+.rcard+.rcard::before{content:"";position:absolute;left:50%;top:-18px;width:2.5px;height:18px;
+  border-radius:2px;background:#cdd9e8;translate:-50% 0}
+.rbub{position:relative;z-index:1;width:64px;margin:8px auto 0;padding:9px 0;border-radius:12px;
+  background:#fff;box-shadow:0 2px 8px rgba(40,39,51,.1);text-align:center}
+.rbub span{display:inline-block;width:3.6px;height:3.6px;margin:0 2px;border-radius:50%;background:#b0b8c1;
+  animation:typing 1.4s ease-in-out infinite}
+.rbub span:nth-child(2){animation-delay:.18s}.rbub span:nth-child(3){animation-delay:.36s}
+@keyframes typing{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.rfoot{position:absolute;left:19px;right:19px;bottom:17px;display:flex;align-items:center;justify-content:space-between}
+.rfoot .rb{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.75);color:#6b7684;font-size:15px}
+.rfoot em{font-style:normal;font-size:21px;font-weight:600;letter-spacing:-.4px;color:#191f28;
+  font-variant-numeric:tabular-nums}
 
-/* 녹음 중 */
-.rec{padding:16px;border-radius:20px;background:#fff;border:.8px solid var(--line)}
-.rhead{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--dim)}
-.dot{width:8px;height:8px;border-radius:50%;background:#e0443e;animation:beat 1.6s ease-in-out infinite}
-@keyframes beat{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
-.rec .ln{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f7f9fc;font-size:13px;color:var(--ink2)}
-.rec .ln b{display:block;font-size:11px;font-weight:600;color:#8b95a1;margin-bottom:3px}
+/* ── ② 안건 카드 줄 ──────────────────────────────────────────────────── */
+.board{display:grid;grid-template-columns:232px minmax(0,1fr);gap:18px;padding:18px;
+  border-radius:24px;background:#fff;border:.8px solid var(--line);box-shadow:0 10px 36px rgba(40,39,51,.07)}
+.bside{display:grid;gap:11px;align-content:start}
+.bline{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}
+.bline em{font-style:normal;font-size:11px;font-weight:600;color:#191f28;line-height:1.5}
+.bline span{display:block;height:7px;border-radius:4px;background:#eef1f6}
+.bline span+span{margin-top:5px;width:72%}
+.bline.lit span{background:#dbe7fb}
+.bgrid{position:relative;border-radius:18px;background:#f7f9fd;padding:22px 20px;overflow:hidden}
+.brow{display:flex;gap:14px}
+.ag{flex:none;width:188px;padding:15px 16px 13px;border-radius:14px;background:#fff;
+  box-shadow:0 2px 8px rgba(40,39,51,.09)}
+.ag .no{font-size:10px;font-weight:700;letter-spacing:.04em;color:#8b95a1}
+.ag h5{margin-top:7px;font-size:13.5px;font-weight:700;line-height:1.4;letter-spacing:-.25px;color:#191f28}
+.ag p{margin-top:7px;font-size:11px;line-height:1.5;color:#8b95a1}
+.ag .ft{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;
+  border-top:.8px solid #eef1f6;font-size:10.5px;color:#b0b8c1}
+.ag .ft .avi{width:19px;height:19px;font-size:9.5px}
+/* 전사문에서 카드로 묶이는 결 */
+.btie{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 
-/* 연동 */
-.logos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:clamp(30px,3.6vw,44px)}
-.logos>div{display:flex;align-items:center;gap:12px;padding:18px 20px;border-radius:18px;background:#fff;
-  border:.8px solid #e4e9f2;transition:transform .3s var(--spring),box-shadow .3s var(--out)}
-.logos>div:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(40,39,51,.09)}
-.logos img{width:26px;height:26px;flex:none}
-.logos b{display:block;font-size:15px;font-weight:600}
-.logos span{display:block;font-size:12.5px;color:var(--dim)}
+/* ── ③ 카드 확대 ─────────────────────────────────────────────────────── */
+.zoomsc{position:relative;height:430px;border-radius:24px;background:#f7f9fd;
+  border:.8px solid var(--line);overflow:hidden}
+.zsmall{position:absolute;left:50%;top:50%;width:188px;translate:-50% -50%;
+  transition:opacity .5s var(--out),transform .9s var(--out)}
+.vis .zsmall{opacity:0;transform:scale(2.6);transition-delay:.45s}
+.zbig{position:absolute;inset:26px;opacity:0;transform:scale(.82);
+  transition:opacity .6s var(--out) .55s,transform .9s var(--spring) .55s}
+.vis .zbig{opacity:1;transform:none}
+.zbig .node{position:absolute}
+.zbig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+/* ── ④ 맞섬 — 스크롤 한 칸에 왼쪽 사진이 한 장씩 넘어간다 (큐브 GIF 72컷) ── */
+.cube{padding:0;height:330svh}
+.cubesticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;
+  padding:clamp(80px,8vw,116px) clamp(20px,5vw,40px) clamp(26px,3vw,48px)}
+.cube h2{font-size:clamp(24px,3.3vw,46px)}
+.cube .lede{margin-top:clamp(10px,1vw,16px);font-size:clamp(14.5px,1.3vw,17px)}
+/* 영상 높이가 화면을 넘지 않게 폭으로 묶는다 (2000/1064 ≒ 1.88) */
+.cubebox{width:min(100%,88svh);margin:clamp(20px,2.6vw,40px) auto 0;
+  border-radius:clamp(14px,1.4vw,24px);
+  overflow:hidden;background:#dbe8f7;box-shadow:0 14px 48px rgba(40,39,51,.1)}
+.cubevid{display:block;width:100%;height:auto;aspect-ratio:2000/1064}
+.cubedots{display:flex;justify-content:center;gap:8px;margin-top:clamp(14px,1.6vw,24px)}
+.cubedots i{width:7px;height:7px;border-radius:50%;background:var(--chip);
+  transition:background .3s var(--out),transform .4s var(--spring)}
+.cubedots i.on{background:var(--blue);transform:scale(1.4)}
 
 /* ══ 마무리 · 푸터 ══════════════════════════════════════════════════════ */
 .end{background:var(--dark);color:#fff;text-align:center}
@@ -261,20 +334,21 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
 @media (max-width:899px){
   .nmenu{display:none}
   .lang>button{padding:10px 8px}
-  /* 세로 화면에서는 밀고 들어가는 연출을 접는다 — 가로 사진이 양옆으로 다 잘린다.
-     대신 두 장을 위아래로 두고 그 사이에 글을 넣는다 */
+  /* 세로 화면에서는 띠 → 전체화면 연출을 접는다 — 가로 영상이 양옆으로 다 잘린다 */
   .hero{height:auto}
   .hscene{position:static;height:auto;display:block;
     padding:clamp(84px,21vw,118px) clamp(16px,4vw,24px) clamp(40px,8vw,56px)}
-  .hstage{height:auto;overflow:visible;background:none;display:flex;flex-direction:column;gap:20px}
+  .hstage{height:auto!important;overflow:visible;background:none;
+    display:flex;flex-direction:column;gap:22px;border-radius:0}
   .hvid{position:relative;inset:auto;height:auto;aspect-ratio:16/10;
     border-radius:18px;overflow:hidden;order:1}
-  .scrim,.hcue{display:none}
-  .hcopy{position:static;order:2;gap:10px}
-  .htitle{font-size:clamp(28px,8.2vw,44px);line-height:1.34;color:var(--ink);text-shadow:none;
-    opacity:1!important;transform:none!important}
-  .hsub{font-size:15.5px;color:var(--dim);text-shadow:none;
-    opacity:1!important;transform:none!important}
+  .scrim,.hcue,.hhot,.htap,.hui{display:none}
+  .htitle{position:static;translate:none;width:auto;order:2;text-align:left;
+    font-size:clamp(28px,8.2vw,44px);line-height:1.32;color:var(--ink);text-shadow:none;
+    opacity:1!important}
+  .rail{display:none}
+  .cube{height:auto}
+  .cubesticky{position:static;height:auto;padding:clamp(72px,16vw,110px) clamp(20px,5vw,40px)}
 }
 @media (max-width:599px){
   .duo.flip .txt{order:0}
@@ -320,169 +394,213 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
 
 <!-- ══ 히어로 — 스크롤하면 노트북으로 밀고 들어간다 ═══════════════════════ -->
 <section class="hero" id="hero">
-  <div class="hscene">
+  <div class="hscene" id="hscene">
     <div class="hstage" id="hstage">
-
       <video class="hvid" id="hvid" playsinline muted preload="auto"
-             poster="shots/hero-poster.webp?v=2"
+             poster="shots/hero-poster.webp?v=3"
              aria-label="회의를 녹음하는 동안 Iris 패널이 떠 있는 노트북"></video>
-
       <div class="scrim"></div>
-
-      <div class="hcopy">
-        <p class="hsub" data-en="Record once. Keep the summary, the map, and every word behind it.">회의를 켜 두면, 요약과 흐름과 그 근거가 남습니다.</p>
-      <h1 class="htitle words" data-en="The notes that connect your team">나와 팀원을 연결하는 회의록</h1>
+      <h1 class="htitle" data-en="The notes that connect your team">나와 팀원을 연결하는 회의록</h1>
+      <div class="hhot" id="hhot" role="button" tabindex="0" aria-label="Iris 패널 열기"></div>
+      <div class="htap" id="htap" data-en="Tap the Iris panel">Iris 패널을 눌러 보세요</div>
+      <div class="hui" id="hui">
+        <button class="huiback" type="button" id="huiback" data-en="Close">닫기</button>
+        <div class="scene" data-w="1120" id="sc0">
+          <div class="stage" style="width:1120px">
+            <div class="board">
+              <div class="bside">
+                <div class="bline"><em>L</em><div><span></span><span></span></div></div>
+                <div class="bline lit"><em>Y</em><div><span></span><span></span></div></div>
+                <div class="bline"><em>J</em><div><span></span><span></span></div></div>
+                <div class="bline lit"><em>K</em><div><span></span><span></span></div></div>
+                <div class="bline"><em>L</em><div><span></span><span></span></div></div>
+                <div class="bline lit"><em>Y</em><div><span></span><span></span></div></div>
+                <div class="bline"><em>J</em><div><span></span><span></span></div></div>
+              </div>
+              <div class="bgrid">
+                <div class="brow">
+                  <div class="ag"><div class="no">AGENDA 1</div>
+                    <h5 data-en="Redefining what the product is for">제품 중심 가치의 재정의</h5>
+                    <p data-en="Weighing safe learning against raw enhancement and fun.">안전한 학습과, 강화 · 재미 사이에서 제품의 중심 가치를 논의했어요</p>
+                    <div class="ft"><i class="avi a-l">L</i><span>1:05 – 7:32</span></div></div>
+                  <div class="ag"><div class="no">AGENDA 2</div>
+                    <h5 data-en="What each step of the journey needs">사용자 여정별 필요 기능</h5>
+                    <p data-en="Which features and how much sensing each stage calls for.">여정 단계마다 필요한 기능과 센싱 범위를 논의했어요</p>
+                    <div class="ft"><i class="avi a-j">J</i><span>7:32 – 9:55</span></div></div>
+                  <div class="ag"><div class="no">AGENDA 3</div>
+                    <h5 data-en="Modes and how they are controlled">모드 체계와 제어 채널</h5>
+                    <p data-en="Dividing the job between the app, voice and foot gestures.">앱 · 음성 · 발 제스처 사이에서 제어 채널의 역할을 논의했어요</p>
+                    <div class="ft"><i class="avi a-y">Y</i><span>9:55 – 15:04</span></div></div>
+                  <div class="ag"><div class="no">AGENDA 4</div>
+                    <h5 data-en="Scenarios per sport">종목별 시나리오</h5>
+                    <p data-en="Mode placement per sport and the reasoning behind it.">종목별 모드 배치와 시나리오의 기술 근거를 논의했어요</p>
+                    <div class="ft"><i class="avi a-k">K</i><span>15:04 – 23:38</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <div class="hcue"><em data-en="Scroll ↓">스크롤 ↓</em></div>
     </div>
+    <div class="hcue"><em data-en="Scroll ↓">스크롤 ↓</em></div>
   </div>
 </section>
 
-<!-- ══ 왜 ══════════════════════════════════════════════════════════════ -->
-<section id="service">
+<nav class="rail" id="rail" aria-label="섹션">
+  <a href="#hero"><b data-en="Start">처음</b><i></i></a>
+  <a href="#service"><b data-en="Record">녹음</b><i></i></a>
+  <a href="#b2"><b data-en="Minutes">회의록</b><i></i></a>
+  <a href="#b3"><b data-en="Zoom in">확대</b><i></i></a>
+  <a href="#b4"><b data-en="Context">맥락</b><i></i></a>
+  <a href="#plugin"><b data-en="Send">연동</b><i></i></a>
+  <a href="#start"><b data-en="Start now">시작</b><i></i></a>
+</nav>
+
+<!-- ══ ① 녹음 — 실시간 주제 ═══════════════════════════════════════════ -->
+<section class="beat" id="service">
   <div class="in">
-    <span class="eyebrow rv" data-en="Why Iris">왜 필요한가</span>
-    <h2 class="words" data-en="The meeting ended.<br>All that is left is a recording.">회의는 끝났는데,<br>남는 건 녹취뿐</h2>
-    <p class="lede rv" data-en="To find out what was actually decided, you replay an hour of audio. Iris turns that hour into one page you can read — the summary, the shape of the discussion, and the line where each thing was said.">무엇이 정해졌는지 확인하려고 한 시간짜리 녹음을 다시 듣습니다. Iris는 그 한 시간을 읽을 수 있는 한 장으로 바꿉니다 — 요약, 흐름, 그리고 그 말이 나온 자리까지.</p>
-    <div class="grid3 stag">
-      <div class="feat rv"><h3 data-en="Summary">요약</h3><p data-en="What was discussed and what was decided, grouped one issue at a time.">무슨 이야기가 오갔고 무엇이 정해졌는지. 쟁점마다 한 묶음으로 정리됩니다.</p></div>
-      <div class="feat rv"><h3 data-en="Flow map">플로우 맵</h3><p data-en="From the issue through arguments and objections to the conclusion. Time runs across, depth runs down.">쟁점에서 주장 · 반론 · 결론까지 이어지는 길. 가로는 시간, 세로는 논의의 깊이.</p></div>
-      <div class="feat rv"><h3 data-en="Tied to the transcript">원문 연결</h3><p data-en="Every card is tied to a real utterance. Click it and you land where it was said.">모든 카드는 실제 발언에 묶여 있습니다. 누르면 그 말이 나온 자리로 갑니다.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ 요약 · 할 일 ═══════════════════════════════════════════════════ -->
-<section class="soft">
-  <div class="in duo">
-    <div class="txt">
-      <span class="eyebrow rv" data-en="Summary">요약</span>
-      <h2 class="words" data-en="What got decided,<br>what got deferred">정해진 것과<br>미뤄진 것</h2>
-      <p class="lede rv" data-en="When the meeting ends, the to-dos come first — who owns what, and by when. Below them, every meeting in order, so last week is one click away.">회의가 끝나면 할 일이 먼저 보입니다. 누가 무엇을 맡았는지, 언제까지인지. 그 아래로 회의가 차례로 쌓여서 지난주 회의가 한 번에 열립니다.</p>
-    </div>
-    <div class="scene" data-w="470" id="sc1">
-      <div class="stage" style="width:470px">
-        <div style="display:flex;gap:12px">
-          <div class="todo g0 pop">
-            <div class="top"><span data-en="Today · morning">오늘 · 내일 오전</span><span class="tool">✉</span></div>
-            <h3 data-en="Send the mid-review meeting request">튜터님께 오늘 · 내일 오전 중 미팅 요청 보내기</h3>
-            <span class="bt" data-en="Week 2 mid-review  →">2주차 중간 회의  →</span>
-          </div>
-          <div class="todo g4 pop">
-            <div class="top"><span data-en="Jun 17 · evening">6월 17일 밤</span><span class="tool">▶</span></div>
-            <h3 data-en="Meet online and write up what we pass to the professor">밤에 온라인으로 모여 교수님께 전달할 내용 정리하기</h3>
-            <span class="bt" data-en="Week 2 mid-review  →">2주차 중간 회의  →</span>
+    <h2 class="words" data-en="What you say together<br>shows up as live topics,">함께 나눈 이야기는<br>실시간 주제로 확인하고,</h2>
+    <p class="lede rv" data-en="Iris listens while you talk and drops a card the moment the topic turns. Nobody has to type anything during the meeting.">말하는 동안 Iris가 듣고 있다가, 주제가 바뀌는 자리마다 카드를 한 장씩 올립니다. 회의 중에 받아 적는 사람이 없어도 됩니다.</p>
+    <div class="scene" data-w="1120" id="sc1">
+      <div class="stage" style="width:1120px">
+        <div class="recwrap">
+          <div class="rpanel">
+            <div class="rhead"><span data-en="Close">닫기</span><span data-en="Stop">녹음 종료</span></div>
+            <div class="rtop">
+              <div class="avis"><i class="avi a-l">L</i><i class="avi a-y">Y</i><i class="avi a-j">J</i><i class="avi plus">+</i></div>
+              <b data-en="Week 2 mid-review">2주차 중간 회의</b>
+            </div>
+            <div class="rwin"><div class="rflow" id="rflow">
+              <div class="rcard"><i>01:18</i><b data-en="How the product should feel to use">제품의 인터랙션 방식</b></div>
+              <div class="rcard"><i>01:19</i><b data-en="Brand direction and what is left">브랜드 컨셉 방향과 남은 일정</b></div>
+              <div class="rcard"><i>01:21</i><b data-en="Splitting the work from here">앞으로의 역할 분담 논의</b></div>
+              <div class="rcard"><i>01:24</i><b data-en="What to check before next time">다음 회의 전까지 확인할 것</b></div>
+            </div></div>
+            <div class="rbub"><span></span><span></span><span></span></div>
+            <div class="rfoot"><span class="rb">≡</span><em id="rclock">01:48</em></div>
           </div>
         </div>
-        <div style="margin-top:22px;padding:8px;border-radius:18px;background:#fff;border:.8px solid #e4e9f2">
-          <div class="mrow pop"><div class="dtile"><i data-en="Sep">9월</i><b>6</b></div>
-            <div class="tx"><b><span data-en="Week 2 mid-review">2주차 중간 회의</span><i class="nw">NEW</i></b>
-            <p data-en="2026.09.06 · 1h 23m · 4 issues · decided">2026.09.06 · 1h 23m · 쟁점 4 · 논의 결정</p></div><span class="chev">›</span></div>
-          <div class="mrow pop"><div class="dtile"><i data-en="Jun">6월</i><b>15</b></div>
-            <div class="tx"><b data-en="Week 1 meeting">1주차 회의</b>
-            <p data-en="2026.06.15 · 1h 23m · 4 issues · decided">2026.06.15 · 1h 23m · 쟁점 4 · 논의 결정</p></div><span class="chev">›</span></div>
-          <div class="mrow pop"><div class="dtile"><i data-en="May">5월</i><b>30</b></div>
-            <div class="tx"><b data-en="Kickoff">킥오프</b>
-            <p data-en="2026.05.30 · 1h 54m · 3 issues · decided">2026.05.30 · 1h 54m · 쟁점 3 · 논의 결정</p></div><span class="chev">›</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ② 회의록 — 안건별로 묶임 ════════════════════════════════════════ -->
+<section class="beat soft" id="b2">
+  <div class="in">
+    <h2 class="words" data-en="and afterwards it is gathered<br>into one card per agenda item.">회의 이후 회의록은 안건별로<br>묶여 정리돼요.</h2>
+    <p class="lede rv" data-en="An hour of back and forth becomes a handful of cards. Each one says what was discussed, who was in it, and exactly when.">한 시간의 대화가 카드 몇 장이 됩니다. 무엇을 다뤘는지, 누가 있었는지, 몇 분이었는지가 카드마다 적혀 있어요.</p>
+    <div class="scene" data-w="1120" id="sc2">
+      <div class="stage" style="width:1120px">
+        <div class="board">
+          <div class="bside">
+            <div class="bline pop" style="--n:0"><em>L</em><div><span></span><span></span></div></div>
+            <div class="bline pop lit" style="--n:1"><em>Y</em><div><span></span><span></span></div></div>
+            <div class="bline pop" style="--n:2"><em>J</em><div><span></span><span></span></div></div>
+            <div class="bline pop lit" style="--n:3"><em>K</em><div><span></span><span></span></div></div>
+            <div class="bline pop" style="--n:4"><em>L</em><div><span></span><span></span></div></div>
+            <div class="bline pop lit" style="--n:5"><em>Y</em><div><span></span><span></span></div></div>
+            <div class="bline pop" style="--n:6"><em>J</em><div><span></span><span></span></div></div>
+          </div>
+          <div class="bgrid">
+            <div class="brow">
+              <div class="ag pop" style="--n:7">
+                <div class="no">AGENDA 1</div>
+                <h5 data-en="Redefining what the product is for">제품 중심 가치의 재정의</h5>
+                <p data-en="Weighing safe learning against raw enhancement and fun.">안전한 학습과, 강화 · 재미 사이에서 제품의 중심 가치를 논의했어요</p>
+                <div class="ft"><i class="avi a-l">L</i><span>1:05 – 7:32</span></div>
+              </div>
+              <div class="ag pop" style="--n:8">
+                <div class="no">AGENDA 2</div>
+                <h5 data-en="What each step of the journey needs">사용자 여정별 필요 기능</h5>
+                <p data-en="Which features and how much sensing each stage calls for.">여정 단계마다 필요한 기능과 센싱 범위를 논의했어요</p>
+                <div class="ft"><i class="avi a-j">J</i><span>7:32 – 9:55</span></div>
+              </div>
+              <div class="ag pop" style="--n:9">
+                <div class="no">AGENDA 3</div>
+                <h5 data-en="Modes and how they are controlled">모드 체계와 제어 채널</h5>
+                <p data-en="Dividing the job between the app, voice and foot gestures.">앱 · 음성 · 발 제스처 사이에서 제어 채널의 역할을 논의했어요</p>
+                <div class="ft"><i class="avi a-y">Y</i><span>9:55 – 15:04</span></div>
+              </div>
+              <div class="ag pop" style="--n:10">
+                <div class="no">AGENDA 4</div>
+                <h5 data-en="Scenarios per sport">종목별 시나리오</h5>
+                <p data-en="Mode placement per sport and the reasoning behind it.">종목별 모드 배치와 시나리오의 기술 근거를 논의했어요</p>
+                <div class="ft"><i class="avi a-k">K</i><span>15:04 – 23:38</span></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ 플로우 맵 ═══════════════════════════════════════════════════════ -->
-<section>
-  <div class="in duo flip">
-    <div class="scene mapsc" data-w="520" id="sc2">
-      <div class="stage" style="width:520px;height:416px">
-        <svg viewBox="0 0 520 416" fill="none" aria-hidden="true">
-          <path class="draw" style="--n:0" d="M126 92 V150" stroke="#c3cede" stroke-width="1.7"/>
-          <path class="draw" style="--n:1" d="M126 92 C126 120 330 118 330 150" stroke="#c3cede" stroke-width="1.7"/>
-          <path class="draw" style="--n:2" d="M232 196 H318" stroke="#f2286b" stroke-width="2.4"/>
-          <path class="draw" style="--n:3" d="M126 244 C126 286 240 286 240 312" stroke="#2f6bdd" stroke-width="2.1"/>
-          <path class="draw" style="--n:4" d="M330 244 C330 286 252 286 252 312" stroke="#2f6bdd" stroke-width="2.1"/>
-          <text class="lbl pop" style="--n:5" x="258" y="190" fill="#f2286b" text-anchor="middle">맞섬</text>
-        </svg>
-        <div class="node issue pop" style="--n:0;left:17px;top:30px">
-          <span class="k" data-en="Issue">쟁점</span>
-          <h4 data-en="How far do we take the recording panel?">기록 패널을 어디까지 띄울 것인가</h4>
-        </div>
-        <div class="node pop" style="--n:1;left:17px;top:150px">
-          <img class="who" src="../assets/av-glasses.png" alt="">
-          <span class="k" style="color:#1c7a4e" data-en="For">주장</span>
-          <h4 data-en="Keep it always on top">항상 위에 떠 있어야 한다</h4>
-          <p data-en="If it hides mid-meeting nobody reopens it.">회의 중에 가리면 아무도 다시 열지 않는다.</p>
-        </div>
-        <div class="node pop" style="--n:2;left:318px;top:150px">
-          <img class="who" src="../assets/av-red.png" alt="">
-          <span class="k" style="color:#f2286b" data-en="Against">반론</span>
-          <h4 data-en="It blocks the shared screen">공유 화면을 가린다</h4>
-          <p data-en="Presenters would have to move it every time.">발표자는 매번 치워야 한다.</p>
-        </div>
-        <div class="node res pop" style="--n:3;left:146px;top:312px">
-          <span class="k" data-en="Conclusion">결론</span>
-          <h4 data-en="Float it, but let it collapse to a bar">띄우되, 접으면 막대만 남긴다</h4>
-        </div>
-      </div>
-    </div>
-    <div class="txt">
-      <span class="eyebrow rv" data-en="Flow map">플로우 맵</span>
-      <h2 class="words" data-en="See exactly where<br>the discussion forked">말이 어디서<br>갈라졌는지 봅니다</h2>
-      <p class="lede rv" data-en="Arguments hang under the issue, objections face them across a red line, and the conclusion pulls both back together. A meeting you were not in still reads in a minute.">쟁점 아래 주장이 달리고, 맞서는 말은 붉은 선으로 마주 봅니다. 결론은 그 둘을 다시 모읍니다. 참석하지 않은 회의도 1분이면 읽힙니다.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ══ 원문 ════════════════════════════════════════════════════════════ -->
-<section class="soft">
-  <div class="in duo">
-    <div class="txt">
-      <span class="eyebrow rv" data-en="Transcript">원문</span>
-      <h2 class="words" data-en="A summary you<br>can actually trust">요약을 믿을 수<br>있어야 합니다</h2>
-      <p class="lede rv" data-en="Every card carries the line it came from. Suspect a sentence? Click it and read the words that were actually said — you can tell an invention from a quote.">카드마다 그 말이 나온 자리가 붙어 있습니다. 의심되는 문장이 있으면 눌러서 실제로 오간 말을 읽으세요. 지어낸 말인지 아닌지 직접 가릴 수 있습니다.</p>
-    </div>
-    <div class="scene" data-w="430" id="sc3">
-      <div class="stage" style="width:430px">
-        <div class="node pop" style="--n:0;position:static;width:auto;margin-bottom:14px">
-          <span class="k" style="color:#f2286b" data-en="Against">반론</span>
-          <h4 data-en="It blocks the shared screen">공유 화면을 가린다</h4>
-          <p style="margin-top:3px;color:#8b95a1;font-size:10.5px" data-en="From 00:14:02  ↓">00:14:02 의 말  ↓</p>
-        </div>
-        <div class="scr">
-          <div class="tline"><em>13:58</em><span data-en="Fine — but only if it can be folded away.">접을 수만 있으면 띄워도 괜찮을 것 같아요.</span></div>
-          <div class="tline hit"><em>14:02</em><span data-en="Honestly, during a presentation it just blocks the shared screen.">근데 발표할 때는 공유 화면을 가려요, 솔직히.</span></div>
-          <div class="tline"><em>14:09</em><span data-en="Then it collapses to a bar and only opens when a card arrives.">그럼 접으면 막대만 남기고, 카드 생길 때만 펴죠.</span></div>
+<!-- ══ ③ 카드 확대 ════════════════════════════════════════════════════ -->
+<section class="beat" id="b3">
+  <div class="in">
+    <h2 class="words" data-en="Open a card to see<br>how that part actually went">더 자세한 이야기는 카드를 확대해<br>들여다 보세요</h2>
+    <p class="lede rv" data-en="Inside a card the discussion opens out: the issue at the top, the arguments under it, and where the decision landed. Click any of them in the app and you go to the line where it was said.">카드를 열면 그 안의 논의가 펼쳐집니다. 위에 쟁점, 아래에 오간 주장, 그리고 결론이 앉은 자리. 앱에서는 아무거나 눌러 그 말이 나온 대목으로 갈 수 있어요.</p>
+    <div class="scene" data-w="1120" id="sc3">
+      <div class="stage" style="width:1120px">
+        <div class="zoomsc">
+          <div class="zsmall ag">
+            <div class="no">AGENDA 1</div>
+            <h5 data-en="Redefining what the product is for">제품 중심 가치의 재정의</h5>
+            <p data-en="Weighing safe learning against raw enhancement and fun.">안전한 학습과, 강화 · 재미 사이에서 제품의 중심 가치를 논의했어요</p>
+            <div class="ft"><i class="avi a-l">L</i><span>1:05 – 7:32</span></div>
+          </div>
+          <div class="zbig">
+            <svg viewBox="0 0 1068 378" fill="none" aria-hidden="true">
+              <path class="draw" style="--n:0" d="M178 86 V146" stroke="#c3cede" stroke-width="1.7"/>
+              <path class="draw" style="--n:1" d="M178 86 C178 116 470 112 470 146" stroke="#c3cede" stroke-width="1.7"/>
+              <path class="draw" style="--n:2" d="M485 250 C485 292 578 293 648 293" stroke="#2f6bdd" stroke-width="2.1"/>
+              <path class="draw" style="--n:3" d="M179 264 C179 334 470 344 648 300" stroke="#2f6bdd" stroke-width="2.1"/>
+            </svg>
+            <div class="node issue pop" style="--n:0;left:36px;top:24px;width:286px">
+              <span class="k" data-en="Issue">쟁점</span>
+              <h4 data-en="What the product should promise, reconsidered after the interviews">인터뷰로 다시 잡은 제품의 중심 가치</h4>
+            </div>
+            <div class="node pop" style="--n:1;left:36px;top:146px;width:286px">
+              <i class="avi a-l" style="margin-bottom:6px">L</i>
+              <span class="k" style="color:#1c7a4e" data-en="For">주장</span>
+              <h4 data-en="People said machine-assisted skill gains do not mean much">기계 도움으로 실력을 키우는 건 크게 의미가 없다는 응답이 나왔다</h4>
+            </div>
+            <div class="node pop" style="--n:2;left:342px;top:146px;width:286px">
+              <i class="avi a-l" style="margin-bottom:6px">L</i>
+              <span class="k" style="color:#c07d22" data-en="Position">입장</span>
+              <h4 data-en="Put safely learning an expert's movement at the centre">안전하게 전문가의 움직임을 익히는 경험을 중심에 두자</h4>
+            </div>
+            <div class="node res pop" style="--n:3;left:648px;top:252px;width:300px">
+              <span class="k" data-en="Decision">결론</span>
+              <h4 data-en="Safe learning is the main line; enhancement and fun stay secondary">메인은 안전한 학습으로 가고 강화 · 재미는 서브로 남긴다</h4>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ 맥 앱 ═══════════════════════════════════════════════════════════ -->
-<section>
-  <div class="in duo flip">
-    <div class="scene" data-w="400" id="sc4">
-      <div class="stage" style="width:400px">
-        <div class="rec pop">
-          <div class="rhead"><span class="dot"></span><span data-en="Recording · 01:48">기록 중 · 01:48</span>
-            <span style="margin-left:auto;font-weight:500;color:#b0b8c1" data-en="Stop">녹음 종료</span></div>
-          <div class="ln pop" style="--n:1"><b data-en="Topic">안건</b><span data-en="Where to put the recording panel">기록 패널을 어디에 둘 것인가</span></div>
-          <div class="ln pop" style="--n:2"><b data-en="New">New</b><span data-en="It blocks the shared screen">공유 화면을 가린다</span></div>
-          <div class="ln pop" style="--n:3;text-align:center;color:#b0b8c1">···</div>
-        </div>
+<!-- ══ ④ 맞섬 — 한 줄로 안 되는 맥락 ═══════════════════════════════════ -->
+<!-- ══ ④ 맞섬 — 한 줄로 안 되는 맥락 (스크롤로 한 장씩 넘어간다) ═══════ -->
+<section class="beat soft cube" id="b4">
+  <div class="cubesticky">
+    <div class="in">
+      <h2 class="words" data-en="So the context a single line<br>cannot hold is still visible.">한 줄로 정리되지 않는 맥락을<br>한 눈에 이해될 수 있도록.</h2>
+      <p class="lede rv" data-en="Two people wanted opposite things, and the notes keep both — side by side, with the line that settled it underneath.">두 사람이 반대로 말했다는 사실을 그대로 남깁니다. 나란히 놓고, 그 아래 무엇으로 정리됐는지까지.</p>
+      <div class="cubebox">
+        <video class="cubevid" id="cubevid" playsinline muted preload="auto"
+               poster="shots/cube-poster.webp?v=1"
+               aria-label="의견이 맞선 자리를 나란히 보여 주는 Iris 화면"></video>
       </div>
-    </div>
-    <div class="txt">
-      <span class="eyebrow rv" data-en="Mac app">맥 앱</span>
-      <h2 class="words" data-en="Stop taking notes<br>during the meeting">회의 중에는<br>적지 않아도 됩니다</h2>
-      <p class="lede rv" data-en="Install it on a Mac and it captures system audio too, dropping a card every time the topic turns. By the time you say goodbye, the notes are already written.">맥에 설치하면 화면 소리까지 받아 적고, 안건이 바뀌는 자리마다 카드가 쌓입니다. 인사하고 끊을 때쯤이면 정리가 이미 끝나 있습니다.</p>
+      <div class="cubedots" id="cubedots" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
   </div>
 </section>
 
 <!-- ══ 플러그인 · 연동 ═════════════════════════════════════════════════ -->
-<section class="soft" id="plugin">
+<section id="plugin">
   <div class="in">
     <span class="eyebrow rv" data-en="Plugins">플러그인</span>
     <h2 class="words" data-en="Send the notes where<br>your team already looks">정리된 회의록은<br>팀이 보는 곳으로</h2>
@@ -513,7 +631,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
 </section>
 
 <!-- ══ 마무리 ══════════════════════════════════════════════════════════ -->
-<section class="end">
+<section class="end" id="start">
   <div class="in">
     <h2 class="words" data-en="Open it now">지금 열어보세요</h2>
     <p class="rv" data-en="Sample meetings are already in there. No sign-up, no install — the link just opens.">샘플 회의록이 올라가 있습니다. 가입도 설치도 없이, 링크를 열면 바로 읽힙니다.</p>
@@ -587,11 +705,8 @@ const io = new IntersectionObserver(es => {
   for (const e of es) if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); }
 }, { rootMargin: '0px 0px -10% 0px' });
 /* 히어로 제목은 빼 둔다 — 스크롤이 띄워 줄 때 맞춰 글자가 내려앉아야 한다 */
-document.querySelectorAll('.words:not(.htitle),.rv,.scene,.feat,.logos>div,.btns,.lede,.eyebrow')
+document.querySelectorAll('.words,.rv,.scene,.feat,.logos>div,.btns,.lede,.eyebrow')
   .forEach(el => io.observe(el));
-/* 작은 화면에서는 밀고 들어가는 연출을 접으므로, 제목도 평소처럼 스크롤에 맡긴다 */
-if (getComputedStyle(document.querySelector('.hscene')).position !== 'sticky')
-  io.observe(document.querySelector('.htitle'));
 
 /* ══ 4. 되살린 화면 — 고정 크기로 그리고 폭에 맞춰 통째로 줄인다 ═══════ */
 const fit = sc => {
@@ -608,43 +723,158 @@ function fitLater(sc){ requestAnimationFrame(() => fit(sc)); }
 if (document.fonts) document.fonts.ready.then(() =>
   document.querySelectorAll('.scene').forEach(fit));       /* 서체가 늦게 와도 높이를 다시 잰다 */
 
-/* ══ 5. 히어로 — 스크롤이 카메라를 노트북 안으로 민다 ══════════════════ */
+/* ══ 4-1. 녹음 패널 — 주제가 바뀔 때마다 카드가 한 장 올라온다 ════════
+   끝에서 되감지 않는다: 맨 위 카드를 뒤로 돌려 붙여 끝없이 이어 가게 한다 */
+(() => {
+  const flow = document.getElementById('rflow'), clock = document.getElementById('rclock');
+  if (!flow) return;
+  const STEP = 92;                                  /* 카드 74 + 사이 18 */
+  const fmt = s => `${String(s / 60 | 0).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  /* 지금 말하는 주제는 'Now', 그 위 카드는 시각 — 돌려 쓰는 카드라 그때그때 써 넣는다 */
+  let at = 78;
+  const now = i => {
+    [...flow.children].forEach((c, j) => c.classList.toggle('now', j === i));
+    flow.children[i].querySelector('i').textContent = 'Now';
+    if (flow.children[i - 1]) flow.children[i - 1].querySelector('i').textContent = fmt(at);
+  };
+  now(1);
+  let sec = 108, timer = 0, tick = 0;
+  const step = () => {
+    at += 21;
+    now(2);
+    flow.style.transition = 'transform .62s cubic-bezier(.22,1,.36,1)';
+    flow.style.transform  = `translateY(-${STEP}px)`;
+    setTimeout(() => {
+      flow.style.transition = 'none';
+      flow.appendChild(flow.firstElementChild);
+      flow.style.transform  = 'none';
+      now(1);
+    }, 620);
+  };
+  /* 보일 때만 돈다 — 안 보이는 패널이 배터리를 먹을 이유가 없다 */
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !timer) {
+      timer = setInterval(() => {
+        clock.textContent = fmt(++sec);
+        if (++tick % 3 === 0) step();
+      }, 1000);
+    } else if (!e.isIntersecting && timer) { clearInterval(timer); timer = 0; }
+  }, { threshold: .25 }).observe(flow.closest('.recwrap'));
+})();
+
+/* ══ 5. 히어로 — 띠 → 전체화면 → 영상 → 눌러서 UI ════════════════════
+   구간:  0 ~ .18  가로로 긴 띠가 세로로 넓어진다 (피그마 1141:16257 → 1125:899)
+         .18 ~ .30 전체화면. 제목만 뜬다
+         .30 ~ .90 스크롤이 곧 재생 위치 — 카메라가 노트북으로 밀고 들어간다
+         .90 ~ 1   마지막 프레임. 화면 속 Iris 패널을 누르면 UI 로 넘어간다 */
 const hero = document.getElementById('hero'), stage = document.getElementById('hstage'),
       nav = document.getElementById('nav'), htitle = document.querySelector('.htitle'),
-      vid = document.getElementById('hvid');
+      vid = document.getElementById('hvid'),
+      hhot = document.getElementById('hhot'), htap = document.getElementById('htap'),
+      hui = document.getElementById('hui'), rail = document.getElementById('rail');
 
-/* 큰 화면은 스크롤로 재생머리를 끌고(모든 프레임이 키프레임이라 끊기지 않는다),
-   작은 화면은 2MB 를 받게 할 수 없으니 가벼운 판을 그냥 돌린다 */
+const BAND = 5.7, P1 = .18, P2 = .30, P3 = .90;   /* 띠 높이 53 / 926.5 = 5.7% */
+/* 큰 화면은 스크롤로 재생머리를 끌고, 작은 화면은 3MB 를 받게 할 수 없으니 가벼운 판을 돌린다 */
 const BIG = matchMedia('(min-width:900px)').matches;
-const VQ = '?v=2';   /* 영상을 다시 뽑으면 이 숫자를 올린다 — 안 올리면 캐시가 옛 영상을 10분간 물고 있는다 */
+const VQ = '?v=3';   /* 영상을 다시 뽑으면 이 숫자를 올린다 — 안 올리면 캐시가 옛 영상을 10분간 문다 */
 vid.src = (BIG ? 'shots/hero-scrub.mp4' : 'shots/hero-loop.mp4') + VQ;
 let vdur = 0;
 vid.addEventListener('loadedmetadata', () => { vdur = vid.duration || 0; tick(); });
 if (BIG) vid.play().then(() => vid.pause()).catch(() => {});   /* 사파리는 한 번 재생해야 첫 프레임을 그린다 */
 else { vid.loop = true; vid.play().catch(() => {}); }
+
 const ramp = (a, b, v) => Math.min(1, Math.max(0, (v - a) / (b - a)));
-let queued = false;
+const ease = t => 1 - Math.pow(1 - t, 3);
+
+/* 마지막 프레임 속 Iris 패널 자리 — 영상 화면 기준 비율(측정값).
+   영상은 object-fit:cover 라 잘리는 만큼을 셈해서 무대 좌표로 옮긴다 */
+const HOT = { x: .543, y: .094, w: .161, h: .393 };
+function placeHot(){
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if (!W || !H) return;
+  const k = Math.max(W / 16, H / 9), vw = 16 * k, vh = 9 * k;       /* 영상은 16:9 */
+  const ox = (W - vw) / 2, oy = (H - vh) / 2;
+  const L = ox + HOT.x * vw, T = oy + HOT.y * vh, Wd = HOT.w * vw, Ht = HOT.h * vh;
+  Object.assign(hhot.style, { left: L + 'px', top: T + 'px', width: Wd + 'px', height: Ht + 'px' });
+  Object.assign(htap.style, { left: L + Wd / 2 + 'px', top: Math.min(H - 56, T + Ht + 14) + 'px' });
+  /* UI 는 바로 그 자리에서 자라난다 */
+  const S = hui.style;
+  S.setProperty('--ct', T / H * 100 + '%');          S.setProperty('--cl', L / W * 100 + '%');
+  S.setProperty('--cb', (H - T - Ht) / H * 100 + '%'); S.setProperty('--cr', (W - L - Wd) / W * 100 + '%');
+}
+
+let queued = false, opened = false;
 function tick(){
   queued = false;
   const span = hero.offsetHeight - innerHeight;
   const p = span > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / span)) : 1;
-  const S = stage.style;
-  S.setProperty('--to', ramp(.62, .86, p));           /* 노트북에 다 들어왔을 때 제목이 뜬다 */
-  S.setProperty('--ty', (1 - ramp(.62, .90, p)) * 38 + 'px');
-  S.setProperty('--so', ramp(.72, .94, p));
-  S.setProperty('--sy', (1 - ramp(.72, .96, p)) * 26 + 'px');
-  S.setProperty('--co', 1 - ramp(0, .12, p));
+  const S = stage.style, g = ease(ramp(0, P1, p));
+  S.setProperty('--sh', BAND + (100 - BAND) * g + '%');
+  S.setProperty('--sp', g);
+  S.setProperty('--to', ramp(P1, P2, p) * (1 - ramp(P2, P2 + .09, p)));   /* 전체화면일 때만 제목 */
+  S.setProperty('--co', (1 - ramp(0, .08, p)) * (p < .97 ? 1 : 0));
   if (BIG && vdur) {                                  /* 스크롤 위치 = 재생 위치 */
-    const t = Math.min(vdur - 1e-3, p * vdur);
+    const t = Math.min(vdur - 1e-3, ramp(P2, P3, p) * vdur);
     if (Math.abs(t - vid.currentTime) > .02)
       vid.fastSeek ? vid.fastSeek(t) : (vid.currentTime = t);
   }
-  if (p > .40) htitle.classList.add('vis');        /* 제목이 떠오르는 그 순간에 글자가 내려앉는다 */
+  const ready = BIG && p >= P3 && !opened;
+  hhot.classList.toggle('on', ready);
+  htap.classList.toggle('on', ready);
+  if (!ready && opened && p < P3) close();
   nav.classList.toggle('on', scrollY > 10);
+  rail.classList.toggle('on', scrollY > innerHeight * .6);
 }
+const open  = () => { opened = true;  placeHot(); hui.classList.add('on');
+                      hhot.classList.remove('on'); htap.classList.remove('on');
+                      fitLater(document.getElementById('sc0')); };
+const close = () => { opened = false; hui.classList.remove('on'); };
+hhot.addEventListener('click', open);
+hhot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+document.getElementById('huiback').addEventListener('click', close);
+
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
-addEventListener('resize', tick);
-tick();
+addEventListener('resize', () => { placeHot(); tick(); });
+placeHot(); tick();
+
+/* ══ 5-1. 맞섬 — 섹션을 지나는 동안 큐브가 한 장씩 넘어간다 ═══════════
+   GIF 72컷을 24fps 로 균일하게 깔아 뒀다. 멈춤 구간(0 · 24 · 48컷)이
+   스크롤을 잡아먹지 않도록 원본의 긴 대기 프레임은 빼고 뽑았다 */
+(() => {
+  const sec = document.getElementById('b4'), cv = document.getElementById('cubevid'),
+        dots = [...document.getElementById('cubedots').children];
+  if (!sec || !cv) return;
+  cv.src = 'shots/cube-scrub.mp4?v=1';
+  let dur = 0, q = false;
+  cv.addEventListener('loadedmetadata', () => { dur = cv.duration || 0; run(); });
+  cv.play().then(() => cv.pause()).catch(() => {});   /* 사파리는 한 번 재생해야 첫 컷을 그린다 */
+  function run(){
+    q = false;
+    const span = sec.offsetHeight - innerHeight;
+    if (span <= 0 || !dur) return;
+    const p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / span));
+    const t = Math.min(dur - 1e-3, p * dur);
+    if (Math.abs(t - cv.currentTime) > .02) cv.fastSeek ? cv.fastSeek(t) : (cv.currentTime = t);
+    const i = Math.min(2, Math.floor(p * 3 + .18));   /* 멈춤 지점 세 군데 */
+    dots.forEach((d, j) => d.classList.toggle('on', j === i));
+  }
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(run); } }, { passive: true });
+  addEventListener('resize', run);
+  run();
+})();
+
+/* ══ 6. 오른쪽 진행 바 — 지금 보고 있는 칸에 불이 들어온다 ══════════════ */
+const dots = [...rail.querySelectorAll('a')];
+const marks = dots.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+addEventListener('scroll', () => {
+  const mid = innerHeight / 2;
+  let best = 0, bd = Infinity;
+  marks.forEach((el, i) => {
+    const r = el.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid);
+    if (r.bottom > 60 && r.top < innerHeight - 60 && d < bd) { bd = d; best = i; }
+  });
+  dots.forEach((a, i) => a.classList.toggle('now', i === best));
+}, { passive: true });
 
 /* 저장해 둔 언어로 — 처음 오는 사람은 브라우저 언어를 따른다 */
 let saved; try { saved = localStorage.getItem(LK); } catch (e) {}
