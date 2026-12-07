@@ -552,6 +552,108 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   .draw{stroke-dashoffset:0!important;transition:none!important}
   .dot,.hcue span{animation:none}
 }
+/* ══ 홈 스페이스 — 앱(docs/index.html)의 홈 화면을 그대로 옮겨 왔다.
+   클래스 이름·수치·그라데이션은 앱과 같게 두고 #space 로만 가둔다.
+   앱이 바뀌면 거기서 다시 베껴 올 것. 손으로 새로 그리지 말 것 ══════════════ */
+#space .scene{margin-top:clamp(34px,4.2vw,56px)}
+#space .spwin{width:980px;padding:30px 32px 34px;border-radius:26px;background:#fff;
+  border:.8px solid var(--line);box-shadow:0 24px 60px rgba(28,36,52,.09);
+  font-size:14px;line-height:1.5;color:#050a0a;text-align:left}
+#space .spstack{display:grid}
+#space .sppane{grid-area:1/1;opacity:0;transition:opacity .36s var(--out);pointer-events:none}
+#space .sppane.on{opacity:1;pointer-events:auto}
+/* 개인 · 팀 (앱 .space) */
+#space .space{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content;
+  padding:3px;border-radius:12px;background:#f2f4f6;margin:0 0 28px}
+#space .space button{position:relative;z-index:1;display:grid;place-items:center;min-width:60px;height:30px;padding:0 14px;
+  border:0;background:none;border-radius:9px;font:600 14px/1 inherit;letter-spacing:-.2px;color:#8b95a1;cursor:pointer;
+  transition:color .2s}
+#space .space button.on{color:#191f28}
+#space .space .thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 2);border-radius:9px;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.08),0 1px 1px rgba(0,0,0,.04);transition:transform .34s cubic-bezier(.32,.72,0,1)}
+#space .space[data-on="team"] .thumb{transform:translateX(100%)}
+/* 묶음 머리말 (앱 .sec) — 랜딩의 section 여백을 안쪽에서는 걷는다 */
+#space .spwin section{padding:0;position:static}
+#space .sec{margin-top:32px}
+#space .sec.first{margin-top:0}
+#space .sec>header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#space .sec>header h3{font-size:14px;font-weight:500;color:#757575;letter-spacing:-.14px}
+#space .sec>header h3 b{margin-left:6px;color:#3b3b3b;font-weight:600}
+#space .seeall{font-size:13px;color:#8b95a1}
+/* 할 일 카드 (앱 .todo) */
+#space .todos{display:grid;grid-auto-flow:column;grid-auto-columns:240px;gap:12px;justify-content:start}
+#space .todo{height:224px;display:flex;flex-direction:column;justify-content:space-between;padding:20px;border-radius:24px;
+  border:1.5px solid rgba(255,255,255,.2)}
+#space .todo .top{display:flex;justify-content:space-between;align-items:flex-start;min-height:28px;
+  font-size:13px;font-weight:400;line-height:1.5;color:#3b3b3b}
+#space .todo .due{display:inline-block;padding-top:2px;letter-spacing:-.1px}
+#space .todo .tool{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;
+  border:.6px solid #fff;box-shadow:0 1px 4px rgba(40,39,51,.12)}
+#space .todo h3{margin-top:22px;font-size:17px;font-weight:600;line-height:1.6;letter-spacing:-.35px;color:#000}
+#space .todo .bt{display:inline-flex;align-items:center;gap:8px;padding:6px 8px;margin:0 -8px -4px;border-radius:10px;
+  font-size:13px;font-weight:400;color:#3b3b3b}
+#space .g0{background:radial-gradient(60% 60% at 50% 40%,#87d1ff 0%,#aedeff 49%,#d6ebff 98%)}
+#space .g4{background:radial-gradient(77.5% 101.4% at 46.9% 31.0%,#cad9df 62%,#ece4e4 87%,#fdf3e6 100%)}
+/* 담당 칩 (앱 .tg) */
+#space .tg{display:flex;align-items:center;gap:6px;margin:0 0 12px}
+#space .tg button{display:inline-flex;align-items:center;height:44px;padding:0 14px 0 8px;border:0;border-radius:99px;
+  background:#f2f4f6;font:500 13px/1 inherit;color:#4e5968;cursor:default}
+#space .tg button.on{background:#fff;color:#191f28;font-weight:600;
+  box-shadow:0 1px 3px rgba(25,31,40,.08),inset 0 0 0 1px #e5e8eb}
+#space .tg button:not(.on) .stk{opacity:.5}
+#space .tg button.plain{padding:0 14px}
+#space .tg button.plus{min-width:36px;padding:0;justify-content:center;background:none;color:#8b95a1;font-size:17px}
+#space .stk{display:inline-flex;margin-right:6px}
+#space .stk .avi+.avi{margin-left:-8px}
+#space .avi{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;object-fit:cover;
+  color:#fff;font-size:11px;font-weight:600;flex:none;box-shadow:0 0 0 1.5px #f2f4f6}
+#space .tg button.on .avi{box-shadow:0 0 0 1.5px #fff}
+/* 진행 상황 칩 (앱 .pch) */
+#space .prog{display:flex;flex-wrap:wrap;gap:8px}
+#space .pch{flex:none;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:16px;
+  background:#f9fafb;box-shadow:inset 0 0 0 1px #f2f4f6;white-space:nowrap}
+#space .pav{position:relative;flex:none;display:inline-flex}
+#space .pav i{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#22c55e;
+  box-shadow:0 0 0 2px #f9fafb}
+#space .pav .avi{width:28px;height:28px;font-size:12px;box-shadow:none}
+#space .pw{display:flex;flex-direction:column;line-height:1.35;font-size:13.5px;font-weight:600;color:#191f28}
+#space .pw em{font-style:normal;font-size:11.5px;font-weight:500;color:#8b95a1}
+/* 회의 줄 (앱 .row · .dtile) */
+#space .rows{display:grid;gap:8px}
+#space .row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:#f2f5fa}
+#space .row .tx{flex:1;min-width:0}
+#space .row h3{font-size:15px;font-weight:500;letter-spacing:-.2px;color:#050a0a}
+#space .row .nw{margin-left:6px;font-style:normal;font-size:12px;font-weight:600;color:#4b87e9}
+#space .row .meta{margin-top:3px;display:flex;gap:6px;font-size:12px;color:#757575}
+#space .dtile{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:48px;height:52px;border-radius:14px;background:#f2f4f6}
+#space .dtile i{font-style:normal;font-size:11px;font-weight:600;line-height:1.2;color:#8b95a1}
+#space .dtile b{font-size:19px;font-weight:700;line-height:1.15;letter-spacing:-.4px;color:#333d4b}
+#space .rows>.row:first-child .dtile{background:#e8f3ff}
+#space .rows>.row:first-child .dtile i,#space .rows>.row:first-child .dtile b{color:#3182f6}
+#space .chev{flex:none;color:#c6ccd4}
+/* 미해결 안건 (앱 .lst · .lrow) */
+#space .lst{background:#f2f5fa;border-radius:16px;padding:4px}
+#space .lrow{position:relative;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px}
+#space .lrow+.lrow::before{content:'';position:absolute;left:14px;right:14px;top:0;height:1px;background:var(--line)}
+#space .lrow .chk{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.8px #d1d6db}
+#space .lrow b{flex:1;min-width:0;font-size:14px;font-weight:500;letter-spacing:-.2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#space .lrow time{flex:none;font-size:12px;color:#a3a3a3}
+/* 좁은 화면 — 980 을 줄여 글자를 못 읽게 하느니, 앱이 폰에서 그러듯 폭을 채우고
+   할 일·칩 줄만 옆으로 흐르게 둔다 (.scene 의 고정 배율을 걷는다) */
+@media (max-width:899px){
+  #space .scene{height:auto!important;overflow:visible}
+  #space .stage{position:static;transform:none!important}
+  #space .spwin{width:100%;padding:20px 16px 26px;border-radius:20px;
+    box-shadow:0 14px 34px rgba(28,36,52,.08)}
+  #space .todos,#space .prog,#space .tg{overflow-x:auto;scrollbar-width:none;
+    padding-bottom:2px;margin-right:-16px;padding-right:16px}
+  #space .todos::-webkit-scrollbar,#space .prog::-webkit-scrollbar,#space .tg::-webkit-scrollbar{display:none}
+  #space .prog{flex-wrap:nowrap}
+  #space .tg{flex-wrap:nowrap}
+  #space .row{padding:12px 14px;gap:12px}
+}
 </style>
 </head>
 <body>
@@ -650,6 +752,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   <a href="#hero"><b data-en="Start">처음</b><i></i></a>
   <a href="#b4"><b data-en="Context">맥락</b><i></i></a>
   <a href="#plugin"><b data-en="Send">연동</b><i></i></a>
+  <a href="#space"><b data-en="Home">홈</b><i></i></a>
   <a href="#make"><b data-en="Keep">보관</b><i></i></a>
   <a href="#start"><b data-en="Start now">시작</b><i></i></a>
 </nav>
@@ -761,6 +864,25 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
 </section>
 
 <!-- ══ 내 키 · 내 브라우저 ═════════════════════════════════════════════ -->
+<!-- ══ 홈 스페이스 — 개인 · 팀 ═══════════════════════════════════════ -->
+<section id="space">
+  <div class="in">
+    <span class="eyebrow rv" data-en="Home space">홈 스페이스</span>
+    <h2 class="words" data-en="What you carry alone,<br>what the team carries together">혼자 챙길 일과<br>팀이 함께 볼 일을 나눠서</h2>
+    <p class="lede rv" data-en="Everything the meeting decides lands on a person.<br>The personal home keeps only what is yours; the team home shows who is on what, and which questions are still open.">회의에서 정해진 것은 사람에게 붙어서 남아요.<br>개인 홈에서는 내가 맡은 것만, 팀 홈에서는 누가 무엇을 하고 있는지와 아직 답이 없는 안건까지 한눈에 봐요.</p>
+    <div class="scene rv" data-w="980" id="scspace">
+      <div class="stage spwin">
+        <nav class="space" data-on="my" aria-label="스페이스">
+          <span class="thumb"></span>
+          <button class="on" data-sp="my">개인</button>
+          <button data-sp="team" data-en="Team">팀</button>
+        </nav>
+        <div class="spstack"><div class="sppane sp-my on"><section class="sec first"><header><h3 data-en="My to-dos <b>2</b>">나의 할 일 <b>2</b></h3></header><div class="todos"><div class="todo g0"><div><div class="top"><span class="due" data-en="This morning or tomorrow">오늘·내일 오전</span><span class="tool"><img src="../assets/gmail.png" alt="" style="width:16px;height:13px;object-fit:contain"></span></div><h3 data-en="Ask the tutor for a slot this morning or tomorrow">튜터님께 오늘·내일 오전 중 미팅 요청 보내기</h3></div><div class="bt"><span data-en="Week 2 check-in">2주차 중간 회의</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h7.5M6.5 2.8 9.8 6l-3.3 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="todo g4"><div><div class="top"><span class="due" data-en="Night of 17 June">6월 17일 밤</span><span class="tool"><svg width="15" height="12" viewBox="0 0 20 16"><rect y="2" width="13" height="12" rx="2.5" fill="#00ac47"/><path d="M13 6.5l6-4v11l-6-4z" fill="#00832d"/></svg></span></div><h3 data-en="Meet online tonight and sort out what to tell the professor">밤에 온라인으로 모여 교수님께 전달할 내용 정리하기</h3></div><div class="bt"><span data-en="Week 2 check-in">2주차 중간 회의</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h7.5M6.5 2.8 9.8 6l-3.3 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div></section><section class="sec"><header><h3 data-en="Recent meetings">최근 회의</h3><span class="seeall" data-en="See all">전체 보기</span></header><div class="rows"><div class="row"><span class="dtile"><i>9월</i><b>6</b></span><div class="tx"><h3><span data-en="Week 2 check-in">2주차 중간 회의</span><em class="nw">NEW</em></h3><div class="meta"><span data-en="2026.09.06">2026.09.06</span><span data-en="1h 23m">1h 23m</span><span data-en="Share &amp; review">공유·점검</span><span data-en="Discuss &amp; decide">논의·결정</span></div></div><svg class="chev" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="row"><span class="dtile"><i>6월</i><b>15</b></span><div class="tx"><h3 data-en="Week 1 meeting">1주차 회의</h3><div class="meta"><span data-en="2026.06.15">2026.06.15</span><span data-en="1h 23m">1h 23m</span><span data-en="Share &amp; review">공유·점검</span><span data-en="Discuss &amp; decide">논의·결정</span></div></div><svg class="chev" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="row"><span class="dtile"><i>5월</i><b>30</b></span><div class="tx"><h3 data-en="Kickoff">킥오프</h3><div class="meta"><span data-en="2026.05.30">2026.05.30</span><span data-en="1h 54m">1h 54m</span><span data-en="Ideation">아이데이션</span><span data-en="Discuss &amp; decide">논의·결정</span></div></div><svg class="chev" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></section></div><div class="sppane sp-team"><section class="sec first"><header><h3 data-en="To-dos <b>2</b>">할 일 <b>2</b></h3></header><div class="tg"><button><span class="stk"><span class="avi" style="background:#ef86da">Y</span><img class="avi" src="../assets/av-lina.png" alt=""></span>Team UX</button><button><span class="stk"><img class="avi" src="../assets/av-james.png" alt=""><img class="avi" src="../assets/av-cap.png" alt=""></span><span data-en="Team ID">무적 ID</span></button><button class="on"><span class="stk"><img class="avi" src="../assets/av-lina.png" alt=""><img class="avi" src="../assets/av-james.png" alt=""></span><span data-en="Addis">에디스</span></button><button class="plain" data-en="Unassigned">담당 미정</button><button class="plus">+</button></div><div class="todos"><div class="todo g0"><div><div class="top"><span class="due" data-en="Night of 17 June">6월 17일 밤</span><span class="tool"><svg width="15" height="12" viewBox="0 0 20 16"><rect y="2" width="13" height="12" rx="2.5" fill="#00ac47"/><path d="M13 6.5l6-4v11l-6-4z" fill="#00832d"/></svg></span></div><h3 data-en="Meet online tonight and sort out what to tell the professor">밤에 온라인으로 모여 교수님께 전달할 내용 정리하기</h3></div><div class="bt"><span data-en="Week 2 check-in">2주차 중간 회의</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h7.5M6.5 2.8 9.8 6l-3.3 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="todo g4"><div><div class="top"><span class="due" data-en="Before the final share-out">최종 공유회 전까지</span><span class="tool"><svg width="11" height="14" viewBox="0 0 16 20"><path d="M2 0h8l6 6v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" fill="#f4b400"/><path d="M10 0l6 6h-4a2 2 0 0 1-2-2z" fill="#f8d56b"/><rect x="3.5" y="9" width="9" height="6" rx=".8" fill="none" stroke="#fff" stroke-width="1.5"/></svg></span></div><h3 data-en="Draft the flow of the final presentation deck">최종 발표 장표 흐름 미리 만들어 놓기</h3></div><div class="bt"><span data-en="Week 2 check-in">2주차 중간 회의</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h7.5M6.5 2.8 9.8 6l-3.3 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div></section><section class="sec"><header><h3 data-en="Who is on what">진행 상황</h3></header><div class="prog"><div class="pch"><span class="pav"><span class="avi" style="background:#ef86da">Y</span><i></i></span><span class="pw">Yebin<em data-en="Lining up the tutor meeting">튜터 미팅 조율 중</em></span></div><div class="pch"><span class="pav"><img class="avi" src="../assets/av-lina.png" alt=""><i></i></span><span class="pw">Lina<em data-en="Working on the deck flow">발표 장표 흐름 작업</em></span></div><div class="pch"><span class="pav"><img class="avi" src="../assets/av-james.png" alt=""><i></i></span><span class="pw">James<em data-en="Clay prototyping">클레이 프로토타이핑</em></span></div><div class="pch"><span class="pav"><img class="avi" src="../assets/av-cap.png" alt=""><i></i></span><span class="pw">K<em data-en="Sorting the CMF samples">CMF 샘플 정리 중</em></span></div></div></section><section class="sec"><header><h3 data-en="Open questions <b>12</b>">미해결 안건 <b>12</b></h3></header><div class="lst"><div class="lrow"><span class="chk"></span><b data-en="Whether to show both basketball scenes">농구 두 장면 노출 여부</b><time>09.06</time></div><div class="lrow"><span class="chk"></span><b data-en="How to exhibit the process">과정 전시 방식</b><time>09.06</time></div><div class="lrow"><span class="chk"></span><b data-en="How it fastens to the shoe">신발과의 결착 방식</b><time>09.06</time></div><div class="lrow"><span class="chk"></span><b data-en="Sub-colour and the floor projection">서브 컬러와 지면 투사 색</b><time>09.06</time></div></div></section></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="make">
   <div class="in">
     <span class="eyebrow rv" data-en="Your key, your browser">내 키 · 내 브라우저</span>
@@ -1132,6 +1254,26 @@ setLang(saved === 'ko' || saved === 'en' ? saved
     const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && play(e.target)),
                                         { threshold: .55 });
     cards.forEach(c => io.observe(c));
+  }
+}
+/* ── 홈 스페이스 — 개인 · 팀 (앱의 .space 와 같은 방식: 엄지를 먼저 옮긴다) ── */
+{
+  const sp = document.querySelector('#space .space'), win = document.querySelector('#space .spwin');
+  if (sp) {
+    const show = k => {
+      sp.dataset.on = k;
+      sp.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.sp === k));
+      win.querySelectorAll('.sppane').forEach(el => el.classList.toggle('on', el.classList.contains('sp-' + k)));
+    };
+    const pick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.sp); };
+    sp.addEventListener('click', pick);
+    sp.addEventListener('pointerover', pick);
+    if (!matchMedia('(hover:hover)').matches) {      /* 손가락 화면 — 보이면 팀 쪽을 한 번 */
+      let once = false;
+      new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !once) {
+        once = true; setTimeout(() => show('team'), 1400); } }), { threshold: .4 })
+        .observe(document.getElementById('space'));
+    }
   }
 }
 </script>
