@@ -152,14 +152,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .apmain{flex:1;min-height:0;display:flex;border-top:1px solid #f0f2f6}
 .apsrc{flex:none;width:242px;border-right:1px solid #f0f2f6;padding:10px 14px 0;overflow:hidden;position:relative}
 .apsrc .tab{font-size:12px;font-weight:600;color:#191f28;padding:4px 0 10px}
-.apline{display:flex;gap:8px;padding:7px 6px;border-radius:9px;margin-bottom:2px;transition:background .4s var(--out)}
-.apline em{flex:none;width:17px;height:17px;border-radius:50%;background:#d7dee9;
-  display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:600;color:#fff;margin-top:1px}
+.apline{display:flex;gap:9px;padding:9px 8px;border-radius:10px;margin-bottom:3px;transition:background .4s var(--out)}
+.pav{flex:none;width:22px;height:22px;border-radius:50%;object-fit:cover;background:#dde4ee;display:block}
+.pav.ltr{display:grid;place-items:center;font-size:9.5px;font-weight:600;color:#fff;background:#b9c6da;font-style:normal}
+.apline .pav{margin-top:1px}
 .apline .tt{min-width:0}
-.apline .tt .nm{font-size:11px;font-weight:600;display:flex;gap:6px;align-items:baseline}
-.apline .tt .nm s{text-decoration:none;font-weight:400;font-size:9.5px;color:#aeb6c2}
-.apline .tt .tx{margin-top:3px;font-size:10px;line-height:1.55;color:#5c6572;
-  max-height:6.2em;overflow:hidden}
+.apline .tt .nm{font-size:12px;font-weight:600;display:flex;gap:6px;align-items:baseline}
+.apline .tt .nm s{text-decoration:none;font-weight:400;font-size:10px;color:#aeb6c2}
+.apline .tt .tx{margin-top:4px;font-size:10.5px;line-height:1.62;color:#454e5b;
+  max-height:6.6em;overflow:hidden}
 .appwin.zoom .apline.key{background:#eef2f8}
 
 .apright{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -192,36 +193,46 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .apcard .ft{margin-top:11px;padding-top:9px;border-top:1px solid #f0f2f6;
   display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#9aa3b0}
 .apcard .av{display:flex}
-.apcard .av i{width:17px;height:17px;border-radius:50%;box-shadow:0 0 0 1.5px #fff;margin-left:-5px;
-  display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:600;color:#fff}
-.apcard .av i:first-child{margin-left:0}
-.appwin.hover .apcard[data-n="0"]{box-shadow:0 10px 26px rgba(28,36,52,.13);transform:translateY(-3px)}
+.apcard .av>*{width:19px;height:19px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px #fff;
+  margin-left:-5px;background:#dde4ee;display:block}
+.apcard .av>:first-child{margin-left:0}
+.apcard .av .ltr{display:grid;place-items:center;font-size:9px}
+.appwin.hover .apcard[data-n="0"]{box-shadow:0 12px 30px rgba(28,36,52,.16);transform:scale(1.045)}
 .appwin.zoom .apcards{opacity:0;transform:scale(1.5);pointer-events:none}
 
-/* 확대된 논의 보드 — 썸네일이 올라온다 */
-.apboard{position:absolute;inset:0;padding:14px 18px;opacity:0;transform:scale(.82);
+/* 확대된 논의 보드 — 안건마다 세로 칼럼, 맨 위 검은 안건 카드 (피그마 1153:19623) */
+.apboard{position:absolute;inset:0;opacity:0;transform:scale(.84);transform-origin:18% 30%;
   transition:opacity .45s var(--out),transform .6s var(--out)}
 .appwin.zoom .apboard{opacity:1;transform:none}
-.apboard .pick{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:8px;
-  background:#fff;box-shadow:0 1px 4px rgba(28,36,52,.1);font-size:11px;font-weight:600}
-.apboard .pick s{text-decoration:none;font-weight:500;color:#fff;background:#191f28;border-radius:5px;padding:2px 6px;font-size:9.5px}
-.apnodes{position:relative;margin-top:10px;height:calc(100% - 44px)}
-.apn{position:absolute;width:150px;background:#fff;border-radius:11px;padding:9px 11px 10px;
-  box-shadow:0 1px 4px rgba(28,36,52,.08);
-  opacity:0;transform:translateY(10px) scale(.96);
-  transition:opacity .45s var(--out),transform .5s var(--out);transition-delay:calc(var(--n) * 90ms + 160ms)}
+.apboard .pick{position:absolute;z-index:4;left:16px;top:14px;
+  display:inline-flex;align-items:center;gap:12px;height:34px;padding:0 14px 0 4px;border-radius:999px;
+  background:#fff;box-shadow:0 3px 14px rgba(28,36,52,.12);font-size:12.5px;font-weight:700;letter-spacing:-.2px}
+.apboard .pick s{text-decoration:none;font-weight:600;color:#fff;background:#3a4150;
+  border-radius:999px;padding:6px 12px;font-size:11.5px}
+.apboard .pick u{text-decoration:none;color:#9aa3b0;font-size:11px}
+.apcols{position:absolute;inset:52px 0 0 0;display:flex;gap:26px;padding:0 16px;overflow:hidden}
+.apcol{flex:none;width:188px;padding:10px 12px 0;border-radius:12px;background:rgba(222,230,243,.42)}
+.apcol:nth-child(2){background:rgba(222,230,243,.28)}
+.apcol:nth-child(3){background:rgba(222,230,243,.18)}
+.apag{background:#20262f;color:#fff;border-radius:11px;padding:9px 12px 11px;
+  opacity:0;transform:translateY(-8px);transition:opacity .4s var(--out),transform .5s var(--out);
+  transition-delay:calc(var(--c) * 110ms + 120ms)}
+.appwin.zoom .apag{opacity:1;transform:none}
+.apag .k{display:flex;align-items:center;gap:5px;font-size:9.5px;color:#aeb8c6}
+.apag h6{margin:5px 0 0;font-size:11.5px;font-weight:700;line-height:1.45;letter-spacing:-.2px}
+.apn{position:relative;margin-top:22px;background:#fff;border-radius:11px;padding:10px 12px 11px;
+  box-shadow:0 1px 4px rgba(28,36,52,.07);
+  opacity:0;transform:translateY(10px);
+  transition:opacity .42s var(--out),transform .5s var(--out);
+  transition-delay:calc((var(--c) * 3 + var(--n)) * 80ms + 240ms)}
 .appwin.zoom .apn{opacity:1;transform:none}
-.apn .who{display:flex;align-items:center;gap:5px;font-size:9.5px;color:#9aa3b0}
-.apn .who i{width:14px;height:14px;border-radius:50%;display:grid;place-items:center;
-  font-style:normal;font-size:7px;font-weight:600;color:#fff}
-.apn h6{margin:5px 0 0;font-size:11px;font-weight:700;line-height:1.42;letter-spacing:-.2px}
-.apn p{margin:4px 0 0;font-size:9px;line-height:1.5;color:#8b94a2}
-.apn.issue{width:168px;background:#20262f;color:#fff}
-.apn.issue .who{color:#aab3c0}
-.apn.issue p{color:#b9c1cc}
-.apn.res{background:#e8f0fd}
-.apwire{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s var(--out) .3s}
-.appwin.zoom .apwire{opacity:1}
+.apn::before{content:"";position:absolute;left:50%;top:-22px;width:0;height:22px;
+  border-left:1.6px dashed #b9c9e4;transform:translateX(-50%)}
+.apn .who{display:flex;align-items:center;gap:6px;font-size:10px;color:#8b94a2}
+.apn h6{margin:6px 0 0;font-size:11.5px;font-weight:700;line-height:1.45;letter-spacing:-.2px;color:#191f28}
+.apn p{margin:5px 0 0;font-size:9.5px;line-height:1.6;color:#8b94a2}
+.apn.res{background:#dbeafe}
+.apn.res .who{color:#4a6fa5}
 
 .apfoot{flex:none;height:52px;border-top:1px solid #f0f2f6;display:flex;align-items:center;
   gap:14px;padding:0 18px;position:relative}
@@ -508,6 +519,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   .hstep h2{position:static;translate:none;width:auto;opacity:1!important;transform:none!important;
     font-size:clamp(24px,6.6vw,36px);margin:0 0 clamp(22px,5vw,32px)}
   .hstep .scene{position:static;width:auto;height:auto;display:block;opacity:1!important}
+  #scapp{display:none}   /* 앱 화면은 가로가 1134 라 폰에서는 접는다 */
   .htitle{position:static;translate:none;width:auto;order:2;text-align:left;
     font-size:clamp(28px,8.2vw,44px);line-height:1.32;color:var(--ink);text-shadow:none;
     opacity:1!important}
@@ -599,12 +611,12 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
             <div class="apmain">
               <div class="apsrc">
                 <div class="tab" data-en="Transcript">원문</div>
-                <div class="apline"><em class="a-y">Y</em><div class="tt"><div class="nm">Yebin<s>10:24</s></div><div class="tx">다들 한 주 잘 보내셨죠? 오늘 회의는 예정한 대로 인터뷰 진행했던 내용 공유하고 시작해볼게요.</div></div></div>
-                <div class="apline"><em class="a-j">J</em><div class="tt"><div class="nm">James<s>10:24</s></div><div class="tx">네. 다들 어떻게 생각하세요? 저는 지난주 회의에 참여를 못했어서 다른 분들 의견을 먼저 들어보고 싶어요.</div></div></div>
-                <div class="apline"><em class="a-k">K</em><div class="tt"><div class="nm">K<s>10:25</s></div><div class="tx">음 제가 봤을 땐, 우리 처음 아이디어가 기록 향상이기도 했고 해서 임팩트 있게 그대로 유지하는 게 좋지 않을까 싶어요.</div></div></div>
-                <div class="apline key"><em class="a-l">L</em><div class="tt"><div class="nm">Lina<s>10:25</s></div><div class="tx">아 근데 인터뷰에서 나온 답변들을 보면 좀 다른 부분도 있더라고요. 대부분 기계 도움을 상당히 꺼렸어요.</div></div></div>
-                <div class="apline"><em class="a-k">K</em><div class="tt"><div class="nm">K<s>10:25</s></div><div class="tx">아 인터뷰 내용 지금 확인을 같이 해볼까요?</div></div></div>
-                <div class="apline"><em class="a-j">J</em><div class="tt"><div class="nm">James<s>10:25</s></div><div class="tx">저도 처음에는 비슷하게 생각했는데, 인터뷰에서는 기계를 써서 피지컬한 능력을 강화한다는 것에 대한…</div></div></div>
+                <div class="apline"><i class="pav ltr">Y</i><div class="tt"><div class="nm">Yebin<s>10:24</s></div><div class="tx">다들 한 주 잘 보내셨죠? 오늘 회의는 예정한 대로 인터뷰 진행했던 내용 공유하고 시작해볼게요.</div></div></div>
+                <div class="apline"><img class="pav" src="../assets/av-james.png" alt=""><div class="tt"><div class="nm">James<s>10:24</s></div><div class="tx">네. 다들 어떻게 생각하세요? 저는 지난주 회의에 참여를 못했어서 다른 분들 의견을 먼저 들어보고 싶어요.</div></div></div>
+                <div class="apline"><img class="pav" src="../assets/av-cap.png" alt=""><div class="tt"><div class="nm">K<s>10:25</s></div><div class="tx">음 제가 봤을 땐, 우리 처음 아이디어가 기록 향상이기도 했고 해서 임팩트 있게 그대로 유지하는 게 좋지 않을까 싶어요.</div></div></div>
+                <div class="apline key"><img class="pav" src="../assets/av-lina.png" alt=""><div class="tt"><div class="nm">Lina<s>10:25</s></div><div class="tx">아 근데 인터뷰에서 나온 답변들을 보면 좀 다른 부분도 있더라고요. 대부분 기계 도움을 상당히 꺼렸어요.</div></div></div>
+                <div class="apline"><img class="pav" src="../assets/av-cap.png" alt=""><div class="tt"><div class="nm">K<s>10:25</s></div><div class="tx">아 인터뷰 내용 지금 확인을 같이 해볼까요?</div></div></div>
+                <div class="apline"><img class="pav" src="../assets/av-james.png" alt=""><div class="tt"><div class="nm">James<s>10:25</s></div><div class="tx">저도 처음에는 비슷하게 생각했는데, 인터뷰에서는 기계를 써서 피지컬한 능력을 강화한다는 것에 대한…</div></div></div>
               </div>
               <div class="apright">
                 <div class="aptabs"><b data-en="Summary">요약</b><b class="on" data-en="Flow map">플로우 맵</b></div>
@@ -615,58 +627,47 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
                       <div class="no"><span>Agenda 1</span><s style="text-decoration:none">⋮</s></div>
                       <h5 data-en="Where should the project put its core value?">프로젝트의 중심 가치를 어디에 둘 것인가?</h5>
                       <p data-en="Keep safe learning as the main value and leave enhancement and fun as sub elements.">메인 가치는 안전한 학습으로, 강화 재미는 서브 요소로 남기자</p>
-                      <div class="ft"><span class="av"><i class="a-l">L</i><i class="a-y">Y</i></span><span>1:05 – 7:32</span></div>
+                      <div class="ft"><span class="av"><img src="../assets/av-lina.png" alt=""><i class="pav ltr" style="width:19px;height:19px">Y</i></span><span>1:05 – 7:32</span></div>
                     </div>
                     <div class="apcard" style="--n:1" data-n="1">
                       <div class="no"><span>Agenda 2</span><s style="text-decoration:none">⋮</s></div>
                       <h5 data-en="Product spec and intensity steps behind the scenarios">시나리오를 받치는 제품 스펙과 강도 단계</h5>
                       <p data-en="Which features and how much sensing each stage of the journey calls for.">여정 단계마다 필요한 기능과 센싱 범위를 논의했어요</p>
-                      <div class="ft"><span class="av"><i class="a-j">J</i></span><span>7:32 – 11:04</span></div>
+                      <div class="ft"><span class="av"><img src="../assets/av-james.png" alt=""></span><span>7:32 – 11:04</span></div>
                     </div>
                     <div class="apcard" style="--n:2" data-n="2">
                       <div class="no"><span>Agenda 3</span><s style="text-decoration:none">⋮</s></div>
                       <h5 data-en="What should the wearable be controlled with?">웨어러블을 무엇으로 조작할 것인가?</h5>
                       <p data-en="Fine control goes to the app; on-ground UI is limited to signals during exercise.">세부 조작은 앱으로 하고 지면 UI는 운동 중 신호로 한정한다</p>
-                      <div class="ft"><span class="av"><i class="a-l">L</i><i class="a-k">K</i></span><span>11:04 – 15:04</span></div>
+                      <div class="ft"><span class="av"><img src="../assets/av-lina.png" alt=""><img src="../assets/av-cap.png" alt=""></span><span>11:04 – 15:04</span></div>
                     </div>
                     <div class="apcard" style="--n:3" data-n="3">
                       <div class="no"><span>Agenda 4</span><s style="text-decoration:none">⋮</s></div>
                       <h5 data-en="Scenarios per sport">종목별 시나리오</h5>
                       <p data-en="Mode layout per sport and the technical ground for each scenario.">종목별 모드 배치와 시나리오의 기술 근거를 논의했어요</p>
-                      <div class="ft"><span class="av"><i class="a-y">Y</i></span><span>15:04 – 23:38</span></div>
+                      <div class="ft"><span class="av"><i class="pav ltr" style="width:19px;height:19px">Y</i></span><span>15:04 – 23:38</span></div>
                     </div>
                   </div>
                   <div class="apboard">
-                    <div class="pick"><s data-en="Agenda 1">안건 1</s><span data-en="Where should the project put its core value?">프로젝트의 중심 가치를 어디에 둘 것인가?</span><s style="background:none;color:#9aa3b0;padding:0">⌄</s></div>
-                    <div class="apnodes">
-                      <svg class="apwire" viewBox="0 0 700 300" preserveAspectRatio="none" aria-hidden="true">
-                        <g fill="none" stroke="#c3d2ea" stroke-width="1.4">
-                          <path d="M96 58C96 110 190 96 236 118"/>
-                          <path d="M96 58C96 150 330 120 392 124"/>
-                          <path d="M236 170C236 220 350 226 404 214"/>
-                          <path d="M392 176C392 214 420 220 404 214"/>
-                        </g>
-                      </svg>
-                      <div class="apn issue" style="--n:0;left:10px;top:12px">
-                        <div class="who"><span data-en="Issue">쟁점</span></div>
-                        <h6 data-en="The core value the interviews reset">인터뷰로 다시 잡은 제품의 중심 가치</h6>
-                      </div>
-                      <div class="apn" style="--n:1;left:150px;top:108px">
-                        <div class="who"><i class="a-l">L</i>Lina</div>
-                        <h6 data-en="Gaining skill with a machine's help means little">기계 도움으로 실력을 키우는 건 크게 의미가 없다</h6>
-                        <p data-en="Most of the answers said so.">그런 답이 많았다</p>
-                      </div>
-                      <div class="apn" style="--n:2;left:330px;top:66px">
-                        <div class="who"><i class="a-k">K</i>K</div>
-                        <h6 data-en="Keep the enhancement boost, move it to the side">성능 강화 부스트는 버리지 말고 서브로 남기자</h6>
-                        <p data-en="There is demand for it, so keep the scene.">강화 장면은 남겨 둘 만하다</p>
-                      </div>
-                      <div class="apn res" style="--n:3;left:330px;top:188px">
-                        <div class="who"><span data-en="Resolution">결론</span></div>
-                        <h6 data-en="Safe learning is the main line; enhancement and fun stay as sub">메인은 안전한 학습으로 가고 강화 · 재미는 서브로 남긴다</h6>
-                      </div>
-                    </div>
-                  </div>
+                <div class="pick"><s data-en="Topic 1">논의 1</s><span data-en="Where should the project put its core value?">프로젝트의 중심 가치를 어디에 둘 것인가?</span><u>⌄</u></div>
+                <div class="apcols">
+                <div class="apcol" style="--c:0">
+                  <div class="apag"><div class="k">☑ <span data-en="Agenda">안건</span></div><h6 data-en="Where should the project put its core value?">프로젝트의 중심 가치를 어디에 둘 것인가?</h6></div>
+                  <div class="apn" style="--n:0"><div class="who"><img class="pav" style="width:18px;height:18px" src="../assets/av-lina.png" alt="">Lina</div><h6 data-en="Sell the experience of learning an expert’s movement safely">안전하게 전문가의 움직임을 익히는 경험을 어필하자</h6><p data-en="Most said gaining skill by machine means little, so raw numbers matter less.">기계 도움으로 실력을 키우는 건 의미 없다는 답이 많아서 수치 향상을 깊게 보지 않아도 된다.</p></div>
+                  <div class="apn" style="--n:1"><div class="who"><img class="pav" style="width:18px;height:18px" src="../assets/av-lina.png" alt="">Lina</div><h6 data-en="Where the boost fits in the scenario">부스트가 들어갈 시나리오 자리</h6><p data-en="Only agreed to place it somewhere, without fixing where.">시나리오 어딘가에 일부러 넣겠다는 수준으로만 말하고 구체적인 위치는 정하지 않았다.</p></div>
+                  <div class="apn res" style="--n:2"><div class="who"><span data-en="Resolution">결론</span></div><h6 data-en="Safe learning leads; enhancement and fun stay as sub">메인은 안전한 학습으로 가고 강화 · 재미는 서브로 남긴다</h6></div>
+                </div>
+                <div class="apcol" style="--c:1">
+                  <div class="apag"><div class="k">☑ <span data-en="Agenda">안건</span></div><h6 data-en="Product spec and intensity steps behind the scenarios">시나리오를 받치는 제품 스펙과 강도 단계</h6></div>
+                  <div class="apn" style="--n:0"><div class="who"><img class="pav" style="width:18px;height:18px" src="../assets/av-lina.png" alt="">Lina</div><h6 data-en="Keep the enhancement boost, move it to the side">성능 강화 부스트는 버리지 말고 서브로 남기자</h6><p data-en="There is demand to show enhancement, so keep the scene.">강화를 일부러라도 보여 달라는 니즈가 있어서 강화 장면은 남겨 둘 만하다</p></div>
+                  <div class="apn" style="--n:1"><div class="who"><img class="pav" style="width:18px;height:18px" src="../assets/av-lina.png" alt="">Lina</div><h6 data-en="Add heat and vibration to warm-up and sense the fit">워밍업에 온열과 진동을 넣고 착용을 센싱하자</h6><p data-en="Loosen muscles first, and tell the user whether it sits tight.">운동 전 근육을 풀고, 착용했을 때 밀착이 잘 됐는지 알려줘야 한다고 봤다.</p></div>
+                </div>
+                <div class="apcol" style="--c:2">
+                  <div class="apag"><div class="k">☑ <span data-en="Agenda">안건</span></div><h6 data-en="What should the wearable be controlled with?">웨어러블을 무엇으로 조작할 것인가?</h6></div>
+                  <div class="apn" style="--n:0"><div class="who"><img class="pav" style="width:18px;height:18px" src="../assets/av-lina.png" alt="">Lina</div><h6 data-en="A detachable structure for washing">위생을 위한 분리 세탁 구조</h6><p data-en="Picking up the hygiene thread, a detachable build may be needed.">카톡으로 나눈 위생 이야기를 이어, 분리 구조가 디벨롭되면 필요할 것 같다고 말했다.</p></div>
+                </div>
+                </div>
+              </div>
                 </div>
               </div>
             </div>
