@@ -139,17 +139,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 /* 안건 카드 묶음 — 확대할 때 카메라가 밀고 지나가듯 커지며 비킨다 */
 .acards{position:absolute;inset:0;transform-origin:16% 34%;
   transition:opacity .45s var(--out),transform .9s var(--out)}
-.ashot.zoom .acards{opacity:0;transform:scale(1.5)}
-/* 확대 — 한 묶음이 통째로 밀려 들어오고(줌), 그 안에서 썸네일 제목이 먼저 뜬다.
-   제목 조각이 보드 위 제 자리에 그대로 겹쳐 있어서 둘이 어긋나지 않는다 */
+.ashot.thumb .acards{opacity:0;transform:scale(1.5)}
+/* ── 중간다리: 카드를 확대하면 앱처럼 썸네일 제목 한 장이 먼저 뜬다 ──────────
+   보드 자리(729.5×455)를 흰 판으로 덮고 가운데에 안건 제목. 그 다음 안쪽이
+   카메라처럼 밀려 들어오고, 제목은 앞으로 살짝 커지며 비킨다 */
+.athumb{position:absolute;inset:0;z-index:3;border-radius:10px;
+  background:linear-gradient(168deg,#fdfeff 0%,#f6f9fe 52%,#eaf1fa 100%);
+  display:grid;align-content:center;justify-items:center;text-align:center;
+  padding:0 9%;opacity:0;transform:scale(.995);
+  transition:opacity .4s var(--out),transform .75s var(--out)}
+.ashot.thumb .athumb{opacity:1;transform:none}
+.ashot.zoom  .athumb{opacity:0;transform:scale(1.09)}
+.athumb em{font-style:normal;font-size:9.5px;font-weight:500;color:#9aa1ad;letter-spacing:.2px}
+.athumb b{margin-top:13px;font-size:16px;font-weight:700;line-height:1.45;color:#0a0e14;letter-spacing:-.3px}
+.athumb i{margin-top:19px;font-style:normal;font-size:9.5px;line-height:1.6;color:#9aa1ad}
+/* 떠 있는 확대 컨트롤은 흰 판 위에 그대로 남는다 — 앱과 같은 자리 */
+.actl{left:81.6998%;top:1.978%;width:18.3002%;height:10.5495%;z-index:4;
+  opacity:0;transition:opacity .3s var(--out)}
+.ashot.thumb .actl{opacity:1}
+.ashot.zoom  .actl{opacity:0}
+/* 안쪽 보드 — 썸네일에서 이어받아 카메라처럼 밀려 들어온다 */
 .azoomwrap{position:absolute;inset:0;transform:scale(.82);transform-origin:16% 34%;
   transition:transform .9s var(--out)}
 .ashot.zoom .azoomwrap{transform:none}
 .azoom{left:0;top:0;width:100%;height:100%;opacity:0;
-  transition:opacity .42s var(--out) .28s}
-.apill{left:2.6045%;top:1.978%;width:39.9589%;height:10.3297%;opacity:0;
-  transition:opacity .36s var(--out)}
-.ashot.zoom .azoom,.ashot.zoom .apill{opacity:1}
+  transition:opacity .5s var(--out)}
+.ashot.zoom .azoom{opacity:1}
 /* 1장 커서 — 피그마에서 지우고 여기서 움직인다 (호버 판에 커서가 다시 들어 있다) */
 .acur{z-index:9;width:19px;left:0;top:0;opacity:0;
   transform:translate(var(--cx,503px),var(--cy,273px));
@@ -604,9 +619,14 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
             <img class="acard" style="--i:3;--x:691px;--w:38.5px" src="shots/ap-card4.webp?v=1" alt="">
             <img class="ahov" src="shots/ap-hover.webp?v=1" alt="">
           </div>
+          <div class="athumb">
+            <em data-en="Agenda 1">논의 1</em>
+            <b data-en="Where should the project&rsquo;s core value sit?">프로젝트의 중심 가치를 어디에 둘 것인가?</b>
+            <i data-en="We weighed skill growth against safe learning and settled the core value.">실력 향상과 안전한 학습 사이에서 중심 가치를 정했어요</i>
+          </div>
+          <img class="actl" src="shots/ap-zoomctl.webp?v=1" alt="">
           <div class="azoomwrap">
             <img class="azoom" src="shots/ap-board3.webp?v=1" alt="">
-            <img class="apill" src="shots/ap-z-pill.webp?v=1" alt="">
           </div>
         </div>
       </div>
@@ -917,7 +937,8 @@ const Q = { full: .06, title: .13, zoom: .34, live: .38, cur0: .42, press: .53,
             shrink: .60, hold8: .67,
             slide: .72,   /* 9장 — 플로우 맵 누른 뒤 안건 카드가 오른쪽에서 들어온다 */
             hover: .82,   /* 커서가 AGENDA 1 위로 */
-            zoomin: .90 };/* 10장 — 화면 확대 · 썸네일 등장 */
+            thumb: .885,  /* 10장 — 확대하면 썸네일 제목 한 장이 먼저 */
+            zoomin: .945 };/* 그 다음 안쪽이 카메라처럼 밀려 들어온다 */
 const BAND = 5.7;                                  /* 띠 높이 53 / 926.5 */
 const BIG = matchMedia('(min-width:900px)').matches;
 let navH = 0;                                   /* 매 프레임 재는 대신 한 번만 */
@@ -1019,7 +1040,7 @@ function tick(){
     pressed = false; hpress.classList.remove('go'); hlive.classList.remove('flow');
   }
   /* 8 → 9 → 10 장 (피그마 '연결' 1153:19750). 사진은 9장부터 비킨다 */
-  const n = p < Q.shrink + .02 ? -1 : p < Q.slide ? 0 : p < Q.zoomin ? 1 : 2;
+  const n = p < Q.shrink + .02 ? -1 : p < Q.slide ? 0 : p < Q.thumb ? 1 : 2;
   if (n !== shown) {
     shown = n;
     steps.forEach((el, i) => el.classList.toggle('on', i === n));
@@ -1030,6 +1051,7 @@ function tick(){
   /* 앱 화면 세 박자 — 피그마 세 프레임을 그대로 겹쳐 놓고 켠다 */
   ashot.classList.toggle('slide', p >= Q.slide);
   ashot.classList.toggle('hover', p >= Q.hover);
+  ashot.classList.toggle('thumb', p >= Q.thumb);
   ashot.classList.toggle('zoom',  p >= Q.zoomin);
   /* 화면이 차오르는 만큼 상단 바가 서서히 위로 밀려 올라간다 — 모서리 R 과 같은 박자 */
   const fill = ease(ramp(Q.title, Q.zoom, p)) * (1 - ease(ramp(Q.shrink, Q.hold8, p)));
