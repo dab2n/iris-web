@@ -46,11 +46,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 
 /* ══ 상단 바 — 피그마 1125:905 ═══════════════════════════════════════════
    padding 16/176/18 · 로고와 메뉴 사이 48 · 메뉴 항목마다 안쪽 24 · 20px SemiBold */
-.nav{position:fixed;top:0;left:0;right:0;z-index:60;opacity:var(--navo,1);
-  transition:opacity .35s var(--out);
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;
+  opacity:var(--navo,1);transform:translateY(var(--navup,0px));
   display:flex;align-items:center;justify-content:space-between;
   padding:16px var(--pad) 18px;
-  background:rgba(252,252,254,0);transition:background .3s var(--out),box-shadow .3s var(--out)}
+  background:rgba(252,252,254,0);
+  transition:background .3s var(--out),box-shadow .3s var(--out)}
 .nav.on{background:rgba(252,252,254,.86);-webkit-backdrop-filter:saturate(180%) blur(16px);
   backdrop-filter:saturate(180%) blur(16px)}
 .nleft{display:flex;align-items:center;gap:clamp(16px,2.5vw,48px)}
@@ -163,9 +164,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 
 /* ── 클로즈업이 끝나면 영상 속 패널 자리에 진짜 UI 가 올라앉는다 ───────── */
-.hlive{position:absolute;z-index:5;top:0;left:0;width:360px;height:492px;
-  transform-origin:0 0;opacity:var(--lo,0);pointer-events:none;will-change:transform,opacity}
-.hlive img{position:absolute;left:-58.6px;top:-58.6px;width:477.3px;max-width:none;height:608.5px}   /* 원본 749×955 안의 패널 565×771 을 360×492 자리에 (여백 92는 서서히 투명) */
+.hlive{position:absolute;z-index:5;top:0;left:0;opacity:var(--lo,0);
+  pointer-events:none;will-change:transform,opacity}
+/* 원본 749×955 안의 패널은 (92,92)~(657,863). 그 패널이 .hlive 네모와 똑같이 놓이도록 % 로 건다 —
+   픽셀 배율을 쓰면 반올림 때문에 영상 속 카드보다 0.5px 작아진다 */
+.hlive img{position:absolute;max-width:none;
+  left:-16.2832%;top:-11.9325%;width:132.5664%;height:123.8651%}   /* 원본 749×955 안의 패널 565×771 을 360×492 자리에 (여백 92는 서서히 투명) */
 .hlive #hflow{opacity:0;transition:opacity .22s linear}
 .hlive.flow #hflow{opacity:1}   /* 원본 645×851 안의 패널 565×771 을 360×492 자리에 맞춘 값 */
 /* 커서가 '녹음 종료' 로 가서 누른다 */
@@ -886,6 +890,9 @@ const Q = { full: .06, title: .13, zoom: .34, live: .38, cur0: .42, press: .53,
             zoomin: .90 };/* 10장 — 화면 확대 · 썸네일 등장 */
 const BAND = 5.7;                                  /* 띠 높이 53 / 926.5 */
 const BIG = matchMedia('(min-width:900px)').matches;
+let navH = 0;                                   /* 매 프레임 재는 대신 한 번만 */
+const navMeasure = () => { navH = nav.offsetHeight; };
+addEventListener('resize', navMeasure); navMeasure();
 const VQ = '?v=3';   /* 영상을 다시 뽑으면 이 숫자를 올린다 — 안 올리면 캐시가 옛 영상을 10분간 문다 */
 vid.src = (BIG ? 'shots/hero-scrub.mp4' : 'shots/hero-loop.mp4') + VQ;
 let vdur = 0;
@@ -918,7 +925,8 @@ function geo(p){
 
 /* 마지막 프레임 속 Iris 패널 자리 — 영상 화면 기준 비율(실측).
    영상은 object-fit:cover 라 잘리는 만큼을 셈해서 무대 좌표로 옮긴다 */
-const HOT = { x: .5422, y: .1014, w: .1578, h: .3833 };   /* 1280×720 마지막 프레임 실측: x694..896 y73..349 */
+/* 영상 마지막 프레임(2560×1440)에서 실측한 카드 자리 — x1388.5 y146 w404.5 h554 */
+const HOT = { x: .54238, y: .101389, w: .158008, h: .384722 };   /* 1280×720 마지막 프레임 실측: x694..896 y73..349 */
 let box = null;
 function place(){
   const W = stage.clientWidth, H = stage.clientHeight;
@@ -927,7 +935,8 @@ function place(){
   const L = (W - vw) / 2 + HOT.x * vw, T = (H - vh) / 2 + HOT.y * vh,
         Wd = HOT.w * vw, Ht = HOT.h * vh;
   box = { L, T, W: Wd, H: Ht };
-  hlive.style.transform = `translate(${L}px,${T}px) scale(${Wd / 360})`;
+  hlive.style.transform = `translate(${L}px,${T}px)`;
+  hlive.style.width = Wd + 'px'; hlive.style.height = Ht + 'px';
   hcur.style.width = Wd * .0673 + 'px';          /* 디자인 원본의 커서 크기(38/565 패널폭) */
 }
 
@@ -964,6 +973,7 @@ function tick(){
     if (Math.abs(t - vid.currentTime) > .02)
       vid.fastSeek ? vid.fastSeek(t) : (vid.currentTime = t);
   }
+  nav.classList.toggle('on', scrollY > 10);   /* 폰에서도 상단 바 배경은 돈다 */
   if (!BIG) return;
   place();
   /* 줌이 끝나면 영상 위에 원본 패널을 덮는다 — 영상에 박힌 커서도 이때 가려진다 */
@@ -991,12 +1001,12 @@ function tick(){
   ashot.classList.toggle('slide', p >= Q.slide);
   ashot.classList.toggle('hover', p >= Q.hover);
   ashot.classList.toggle('zoom',  p >= Q.zoomin);
-  nav.classList.toggle('on', scrollY > 10);
-  /* 화면을 꽉 채우는 동안은 상단 바를 비운다 — 안 그러면 패널 머리를 덮는다 */
-  const deep = p > Q.title + .06 && p < Q.shrink + .02;
-  nav.style.setProperty('--navo', deep ? 0 : 1);
-  nav.style.pointerEvents = deep ? 'none' : '';
-  rail.classList.toggle('on', scrollY > innerHeight * .6 && !deep);
+  /* 화면이 차오르는 만큼 상단 바가 서서히 위로 밀려 올라간다 — 모서리 R 과 같은 박자 */
+  const fill = ease(ramp(Q.title, Q.zoom, p)) * (1 - ease(ramp(Q.shrink, Q.hold8, p)));
+  nav.style.setProperty('--navo', 1 - fill);
+  nav.style.setProperty('--navup', (-navH * fill).toFixed(1) + 'px');
+  nav.style.pointerEvents = fill > .5 ? 'none' : '';
+  rail.classList.toggle('on', scrollY > innerHeight * .6 && fill < .5);
 }
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
 addEventListener('resize', tick);
