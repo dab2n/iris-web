@@ -309,7 +309,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .phd{display:flex;align-items:center;gap:9px;margin-top:clamp(15px,1.6vw,20px)}
 .phd img{width:21px;height:21px;display:block}
 .phd b{font-size:clamp(16px,1.5vw,18.5px);font-weight:700;letter-spacing:-.03em}
-.pcard p{margin:7px 0 0;color:var(--dim);font-size:clamp(14px,1.35vw,15.5px);line-height:1.62}
+.pcard p{margin:7px 0 0;text-wrap:balance;color:var(--dim);font-size:clamp(14px,1.35vw,15.5px);line-height:1.62}
 
 /* 칸 안의 작은 화면 — 고정 폭 300 으로 그리고 통째로 줄인다 */
 .pm{position:absolute;left:50%;top:50%;width:300px;height:225px;margin:-112.5px 0 0 -150px;
@@ -380,7 +380,7 @@ section{padding:clamp(76px,11vw,140px) clamp(20px,5vw,40px);position:relative;
 .eyebrow{display:inline-block;margin-bottom:14px;padding:6px 13px;border-radius:99px;
   background:var(--chip);color:#45618f;font-size:13px;font-weight:600;letter-spacing:0}
 h2{font-size:clamp(28px,4.4vw,48px);font-weight:700;line-height:1.34;letter-spacing:-.045em;text-wrap:balance}
-.lede{margin-top:16px;max-width:38em;color:var(--dim);font-size:clamp(15.5px,1.6vw,18.5px);line-height:1.68}
+.lede{margin-top:16px;max-width:38em;text-wrap:pretty;color:var(--dim);font-size:clamp(15.5px,1.6vw,18.5px);line-height:1.68}
 .duo{display:grid;gap:clamp(32px,4.5vw,64px);align-items:center;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
 .duo.flip .txt{order:2}
 .grid3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));margin-top:clamp(32px,4vw,52px)}
@@ -468,7 +468,6 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:700;line-height:1.34;letter-spac
 .cube{padding:clamp(92px,12vw,150px) 0 0;height:auto}
 .cube .in{display:block;text-align:center;padding:0 clamp(20px,5vw,40px)}
 .cube h2{font-size:clamp(26px,3.9vw,56px);line-height:1.34}
-.cube .lede{margin:clamp(12px,1.3vw,20px) auto 0;max-width:36em}
 .cubewrap{position:relative;height:330svh;margin-top:clamp(40px,5vw,80px)}
 .cubebox{position:sticky;top:0;height:100svh;width:100vw;margin-left:calc(50% - 50vw);
   overflow:hidden;background:var(--bg);display:grid;place-items:center}
@@ -661,7 +660,6 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
 <section class="beat soft cube" id="b4">
   <div class="in">
     <h2 class="words" data-en="So the context a single line<br>cannot hold is still visible.">한 줄로 정리되지 않는 맥락을<br>한 눈에 이해될 수 있도록.</h2>
-    <p class="lede rv" data-en="Two people wanted opposite things, and the notes keep both — side by side, with the line that settled it underneath.">두 사람이 반대로 말했다는 사실을 그대로 남깁니다. 나란히 놓고, 그 아래 무엇으로 정리됐는지까지.</p>
   </div>
   <div class="cubewrap" id="cubewrap">
     <div class="cubebox">
@@ -678,7 +676,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   <div class="in">
     <span class="eyebrow rv" data-en="Plugins">플러그인</span>
     <h2 class="words" data-en="Switch the tool,<br>keep the thread">환경이 바뀌어도,<br>맥락은 이어지게</h2>
-    <p class="lede rv" data-en="A row in Notion, a summary in Discord, a board in FigJam. Nobody retypes anything.">노션에 행으로, 디스코드에 요약으로, 피그잼에 흐름도로. 옮겨 적는 사람이 없습니다.</p>
+    <p class="lede rv" data-en="Iris extends into the work tools your team already uses.<br>Carry what you need from the notes into another workspace and keep going &mdash; ideation, reporting, whatever comes next.">Iris는 다양한 업무 서비스와 연동되는 플러그인 확장을 제안해요.<br>회의록에서 필요한 내용을 외부 작업 공간으로 옮겨 아이데이션과 보고 등 후속 작업으로 이어갈 수 있어요.</p>
     <div class="plug3">
 
       <article class="pcard rv" data-k="notion" style="--tint:#f4f1ec">
@@ -699,7 +697,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
                style="--x0:188px;--y0:52px;--x1:142px;--y1:146px">
         </div>
         <div class="phd"><img src="../assets/brand/notion.svg" alt="" onerror="this.remove()"><b>Notion</b></div>
-        <p data-en="One row per meeting — title, date and a link straight to the transcript.">회의마다 한 행으로 쌓입니다. 제목·날짜와 원문 링크까지 같이 들어가서, 옮겨 적을 일이 없습니다.</p>
+        <p data-en="Keep the whole project schedule tidy and in one place.">프로젝트 전반의 스케줄을 깔끔하게 정리하고 관리할 수 있어요.</p>
       </article>
 
       <article class="pcard rv" data-k="discord" style="--tint:#e9eaf6">
@@ -729,7 +727,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
                style="--x0:190px;--y0:150px;--x1:120px;--y1:92px">
         </div>
         <div class="phd"><img src="../assets/brand/discord.svg" alt="" onerror="this.remove()"><b>Discord</b></div>
-        <p data-en="The summary lands in the channel the moment the meeting ends.">회의가 끝나면 요약이 채널에 바로 올라옵니다. 못 들어온 사람도 스크롤 한 번이면 따라잡습니다.</p>
+        <p data-en="Keep the meeting private, and share only what each person needs to know.">회의의 보안은 지키고, 필요한 정보만 담당자에게 공유해 보세요.</p>
       </article>
 
       <article class="pcard rv" data-k="figjam" style="--tint:#eef1f7">
@@ -755,7 +753,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
                style="--x0:60px;--y0:176px;--x1:168px;--y1:118px">
         </div>
         <div class="phd"><img src="../assets/brand/figjam.svg" alt="" onerror="this.remove()"><b>FigJam</b></div>
-        <p data-en="The flow map arrives as a real board you can keep moving around.">플로우 맵이 보드 그대로 옮겨갑니다. 캡처가 아니라 진짜 카드라, 거기서 이어서 논의하면 됩니다.</p>
+        <p data-en="Move the flow map onto an ideation board as it is. Real cards, not a screenshot, so the discussion carries on.">플로우 맵을 아이데이션 보드에 그대로 옮길 수 있어요. 캡처가 아닌 카드로, 논의를 이어가기 쉬워요.</p>
       </article>
 
     </div>
