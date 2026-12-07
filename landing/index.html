@@ -564,7 +564,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
 #space .sppane.on{opacity:1;pointer-events:auto}
 /* 개인 · 팀 (앱 .space) */
 #space .space{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content;
-  padding:3px;border-radius:12px;background:#f2f4f6;margin:0 0 28px}
+  padding:3px;border-radius:12px;background:#f2f4f6;margin:0 auto 28px}
 #space .space button{position:relative;z-index:1;display:grid;place-items:center;min-width:60px;height:30px;padding:0 14px;
   border:0;background:none;border-radius:9px;font:600 14px/1 inherit;letter-spacing:-.2px;color:#8b95a1;cursor:pointer;
   transition:color .2s}
@@ -654,52 +654,24 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   #space .tg{flex-wrap:nowrap}
   #space .row{padding:12px 14px;gap:12px}
 }
-/* ══ 그리드 — 가로는 시간, 세로는 깊이. 논의에 따라 칸이 움직인다 ═══════════
-   장표(Grid System)의 그림을 밝은 분위기 그대로 옮겼다. 칸 자리는 % 로만 잡아서
-   어떤 폭에서도 같은 그림이 되고, 자리가 바뀔 때 미끄러진다 */
-#grid .gwrap{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);
-  column-gap:clamp(12px,1.4vw,20px);row-gap:clamp(8px,1vw,14px);
-  margin-top:clamp(34px,4.2vw,56px);
-  padding:clamp(24px,3vw,40px) clamp(24px,3vw,40px) clamp(28px,3.4vw,46px);
-  border-radius:24px;background:linear-gradient(168deg,#fbfcff 0%,#f6f8fd 60%,#f1f4fb 100%);
+/* ══ 그리드 — 발표 장표 그리드 장(IRIS-presentation/gif7)을 그대로 옮겼다.
+   좌표·타이밍·유동 그리드 키프레임이 전부 장표 값이고, 어두운 패널 대신 밝은 카드에 얹었다.
+   세로 칸과 가로 줄이 겹쳐서 격자가 되고, 그 격자에 카드가 얹힌다.
+   손으로 새로 그리지 말 것 — 장표가 바뀌면 거기서 다시 베껴 올 것 ═════════ */
+#grid .in{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);
+  gap:clamp(26px,3.6vw,60px);align-items:center}
+#grid .gtext{align-self:center}
+#grid .gtext .lede{max-width:28em}
+#grid .gwrap{margin:0;padding:clamp(14px,1.6vw,22px);border-radius:24px;
+  background:linear-gradient(168deg,#fbfcff 0%,#f6f8fd 58%,#f1f4fb 100%);
   border:.8px solid var(--line);box-shadow:0 18px 44px rgba(28,36,52,.07)}
-#grid .gx{grid-area:1/2;display:flex;align-items:center;gap:10px}
-#grid .gy{grid-area:2/1;display:flex;flex-direction:column;align-items:center;gap:8px}
-#grid .gfield{grid-area:2/2}
-#grid .gx b,#grid .gy b{font-size:clamp(13px,1.3vw,15px);font-weight:700;color:#191f28;letter-spacing:-.2px}
-#grid .gx span,#grid .gy span{font-size:clamp(12.5px,1.25vw,14.5px);color:#4e5968;letter-spacing:-.2px}
-#grid .gx i{position:relative;flex:1;height:1px;margin-left:6px;background:#c8ccd6;
-  transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--out)}
-#grid .gx i::after{content:'';position:absolute;right:0;top:-3.5px;width:8px;height:8px;
-  border-top:1px solid #c8ccd6;border-right:1px solid #c8ccd6;transform:rotate(45deg)}
-#grid .gy i{position:relative;flex:1;width:1px;margin-top:6px;background:#c8ccd6;
-  transform:scaleY(0);transform-origin:50% 0;transition:transform .9s var(--out) .1s}
-#grid .gy i::after{content:'';position:absolute;bottom:0;left:-3.5px;width:8px;height:8px;
-  border-bottom:1px solid #c8ccd6;border-left:1px solid #c8ccd6;transform:rotate(-45deg)}
-#grid .gwrap.on .gx i{transform:scaleX(1)}
-#grid .gwrap.on .gy i{transform:scaleY(1)}
-#grid .gfield{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:1.3%;aspect-ratio:745/517}
-#grid .gcol{display:grid;grid-template-rows:18% 26.5% 24.6% 30.9%;gap:4px;
-  opacity:0;transform:translateY(10px);transition:opacity .5s var(--out),transform .6s var(--out);
-  transition-delay:calc(var(--i) * 90ms)}
-#grid .gwrap.on .gcol{opacity:1;transform:none}
-#grid .gslot{border-radius:4px;background:#f3e3e9}
-#grid .gcells{position:absolute;inset:0;pointer-events:none}
-/* 칸 — 열은 --c, 높이·위치는 % 로. 자리를 바꾸면 미끄러진다 */
-#grid .gc{position:absolute;left:calc(var(--c) * 25.325%);width:24.03%;top:var(--t);height:var(--h);
-  border-radius:10px;background:var(--g);opacity:0;
-  transition:left .85s var(--out),top .85s var(--out),height .85s var(--out)}
-#grid .gwrap.on .gc{animation:gpop .55s var(--out) forwards;animation-delay:calc(var(--i) * 110ms + 350ms)}
-@keyframes gpop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-@media (max-width:599px){
-  #grid .gwrap{grid-template-columns:minmax(0,1fr);padding:20px 16px 24px}
-  #grid .gx{grid-area:1/1} #grid .gfield{grid-area:3/1}
-  #grid .gy{grid-area:2/1;flex-direction:row;align-items:center;gap:6px}
-  #grid .gy i{flex:none;width:28px;height:1px;margin:0 0 0 4px;transform-origin:0 50%;transform:scaleX(0)}
-  #grid .gwrap.on .gy i{transform:scaleX(1)}
-  #grid .gy i::after{bottom:auto;left:auto;right:0;top:-3.5px;border:0;
-    border-top:1px solid #c8ccd6;border-right:1px solid #c8ccd6;transform:rotate(45deg)}
+#grid svg{display:block;width:100%;height:auto}
+#grid .col,#grid .row{fill:rgba(227,180,197,.3)}   /* 장표와 같은 분홍 — 겹치면 진해진다 */
+#grid .glab{font:700 40px/1 IrisKo,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;fill:#191f28}
+#grid .gsub{font:400 34px/1 IrisKo,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;fill:#4e5968}
+@media (max-width:899px){
+  #grid .in{grid-template-columns:minmax(0,1fr);gap:clamp(22px,4vw,34px)}
+  #grid .gwrap{padding:12px}
 }
 </style>
 </head>
@@ -821,16 +793,35 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   </div>
 </section>
 
-<!-- ══ 그리드 — 가로는 시간, 세로는 깊이 ════════════════════════════ -->
+<!-- ══ 그리드 — 가로는 시간, 세로는 깊이 (장표 그리드 장) ═══════════ -->
 <section id="grid">
   <div class="in">
-    <span class="eyebrow rv">Grid System</span>
-    <h2 class="words" data-en="A grid that carries<br>the flow of context">맥락의 흐름을 담는<br>그리드형 UI</h2>
-    <p class="lede rv" data-en="The horizontal axis is time; the vertical axis is how deep the discussion went.<br>The grid reshapes itself around whatever was discussed.">가로축은 시간의 흐름을, 세로축은 논의의 깊이를 나타내요.<br>그리드는 논의 내용에 따라 유연하게 변화해요.</p>
+    <div class="gtext">
+      <span class="eyebrow rv">Grid System</span>
+      <h2 class="words" data-en="A grid that carries<br>the flow of context">맥락의 흐름을 담는<br>그리드형 UI</h2>
+      <p class="lede rv" data-en="The horizontal axis is time; the vertical axis is how deep the discussion went.<br>The grid reshapes itself around whatever was discussed.">가로축은 시간의 흐름을, 세로축은 논의의 깊이를 나타내요.<br>그리드는 논의 내용에 따라 유연하게 변화해요.</p>
+    </div>
     <div class="gwrap rv" id="gwrap" aria-hidden="true">
-      <div class="gx"><b>X</b><span data-en="Time">Time</span><i></i></div>
-      <div class="gy"><b>Y</b><span data-en="Depth">Depth</span><i></i></div>
-      <div class="gfield"><div class="gcol" style="--i:0"><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s></div><div class="gcol" style="--i:1"><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s></div><div class="gcol" style="--i:2"><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s></div><div class="gcol" style="--i:3"><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s></div><div class="gcells"><b class="gc" style="--i:0;--g:#ada4b7"></b><b class="gc" style="--i:1;--g:#c5b8c6"></b><b class="gc" style="--i:2;--g:#c8bbc8"></b><b class="gc" style="--i:3;--g:#c5b8c6"></b><b class="gc" style="--i:4;--g:#c7bac7"></b><b class="gc" style="--i:5;--g:#c0bcd9"></b></div></div>
+      <svg id="gsvg" viewBox="40 104 876 608">
+        <defs>
+          <clipPath id="gcx"><rect id="gcxr" x="155.25" y="104" width="0" height="608"/></clipPath>
+          <clipPath id="gcy"><rect id="gcyr" x="40" y="216.469" width="876" height="0"/></clipPath>
+        </defs>
+        <!-- 장표 레이어 순서: 세로 1 → 가로 1~4 → 세로 2~4 → 축 → 카드 -->
+        <rect class="col"/><rect class="row"/><rect class="row"/><rect class="row"/><rect class="row"/><rect class="col"/><rect class="col"/><rect class="col"/>
+        <g clip-path="url(#gcx)"><g id="ggx" transform="translate(155.25 193.844)"><path d="M0 6.62756V7.52756H730.373V6.62756V5.72756H0V6.62756ZM731.009 7.26396C731.361 6.91249 731.361 6.34264 731.009 5.99117L725.282 0.263604C724.93 -0.0878682 724.36 -0.0878682 724.009 0.263604C723.657 0.615076 723.657 1.18492 724.009 1.5364L729.1 6.62756L724.009 11.7187C723.657 12.0702 723.657 12.6401 724.009 12.9915C724.36 13.343 724.93 13.343 725.282 12.9915L731.009 7.26396Z" fill="#c8ccd6"/></g></g>
+        <g clip-path="url(#gcy)"><g id="ggy" transform="translate(149.945 216.469) rotate(90)"><path d="M0 6.62756V7.52756H471.29V6.62756V5.72756H0V6.62756ZM471.926 7.26396C472.278 6.91249 472.278 6.34264 471.926 5.99117L466.199 0.263604C465.847 -0.0878682 465.278 -0.0878682 464.926 0.263604C464.575 0.615076 464.575 1.18492 464.926 1.5364L470.017 6.62756L464.926 11.7187C464.575 12.0702 464.575 12.6401 464.926 12.9915C465.278 13.343 465.847 13.343 466.199 12.9915L471.926 7.26396Z" fill="#c8ccd6"/></g></g>
+        <text class="glab fx" id="glx" x="149.5" y="151">X</text>
+        <text class="gsub fx" id="gltime" x="149.5" y="184">Time</text>
+        <text class="glab fx" id="gly" x="99.5" y="238">Y</text>
+        <text class="gsub fx" id="gldepth" x="49.5" y="272">Depth</text>
+        <rect class="pv" x="188.43" y="236.22" width="162.226" height="51.983" rx="8" fill="rgba(74,87,108,.4)" opacity="0"/>
+        <rect class="pv" x="188.28" y="318.89" width="162.226" height="103.797" rx="8" fill="rgba(100,113,133,.2)" opacity="0"/>
+        <rect class="pv" x="360.44" y="318.89" width="162.226" height="103.797" rx="8" fill="rgba(100,113,133,.2)" opacity="0"/>
+        <rect class="pv" x="360.44" y="435.06" width="162.226" height="103.8" rx="8" fill="rgba(100,113,133,.2)" opacity="0"/>
+        <rect class="pv" x="360.44" y="548.81" width="162.226" height="103.8" rx="8" fill="rgba(100,113,133,.2)" opacity="0"/>
+        <rect class="pv" x="704.44" y="548.81" width="162.226" height="103.8" rx="8" fill="rgba(83,122,185,.2)" opacity="0"/>
+      </svg>
     </div>
   </div>
 </section>
@@ -1326,9 +1317,8 @@ setLang(saved === 'ko' || saved === 'en' ? saved
       sp.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.sp === k));
       win.querySelectorAll('.sppane').forEach(el => el.classList.toggle('on', el.classList.contains('sp-' + k)));
     };
-    const pick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.sp); };
-    sp.addEventListener('click', pick);
-    sp.addEventListener('pointerover', pick);
+    sp.addEventListener('click', e => {     /* 가리키기만 해서는 안 바뀐다 — 눌러야 바뀐다 */
+      const b = e.target.closest('button'); if (b) show(b.dataset.sp); });
     if (!matchMedia('(hover:hover)').matches) {      /* 손가락 화면 — 보이면 팀 쪽을 한 번 */
       let once = false;
       new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !once) {
@@ -1337,27 +1327,74 @@ setLang(saved === 'ko' || saved === 'en' ? saved
     }
   }
 }
-/* ── 그리드 — 논의가 달라지면 칸도 달라진다. [열, 위%, 높이%] ─────────────── */
+/* ── 그리드 — 발표 장표(gif7)의 시간표·키프레임을 그대로. 2000x1358 대지의
+   그룹 translate(802.5,481.04) 을 걷어낸 좌표계라 숫자는 장표와 같다 ─────── */
 {
-  const w = document.getElementById('gwrap');
-  if (w) {
-    const cells = [...w.querySelectorAll('.gc')];
-    const SETS = [
-      [[0,3.7,11.8],[0,21.7,21.8],[1,21.7,21.8],[1,46,22.2],[1,70.6,21.8],[3,70.6,21.8]],
-      [[0,3.7,21.8],[0,29.5,11.8],[1,3.7,21.8],[2,29.5,33.0],[2,70.6,21.8],[3,46,22.2]],
-      [[0,3.7,11.8],[1,3.7,33.0],[1,42.0,11.8],[2,21.7,21.8],[3,46,22.2],[3,74.0,18.0]],
-    ];
-    const put = s => cells.forEach((c, i) => {
-      c.style.setProperty('--c', s[i][0]);
-      c.style.top = s[i][1] + '%'; c.style.height = s[i][2] + '%';
-    });
-    put(SETS[0]);
-    let k = 0, t = 0;
-    const step = () => put(SETS[k = (k + 1) % SETS.length]);
-    new IntersectionObserver(es => es.forEach(e => {        /* 화면 밖에서는 멈춘다 */
-      if (e.isIntersecting) { w.classList.add('on'); if (!t) t = setInterval(step, 2600); }
-      else { clearInterval(t); t = 0; }
-    }), { threshold: .3 }).observe(w);
+  const svg = document.getElementById('gsvg');
+  if (svg) {
+    const LOOP = 12500;
+    const LX = 400, AX = [600, 1700], COL0 = [600, 868, 1137, 1405], DROP = 700, LTIME = 1700;
+    const LY = 2400, AY = [2500, 3300], ROW0 = [2500, 2689, 2879, 3068], SPREAD = 700, LDEPTH = 3300, FADE_IN = 300;
+    const FLUID = 4000, FLUID_DUR = 4200;                           /* 유동 그리드 — 1.05초씩 네 번 */
+    const PV = 8400, PV_D = [175, 273, 371, 469, 567, 665], POP = 400;  /* 카드는 격자가 멎은 뒤 */
+    const OUT = 12000, OUT_DUR = 500;
+    const COL_H = 471.29, ROW_W = 677.772, AX_W = 731.4, AY_H = 472.3;
+    const fx = x => 188.28 + (x - 27) * .6884, fw = w => w * .68803,
+          fy = y => 216.47 + y * .70133,       fh = h => h * .70133;
+    const ROWK = [[[40,138],[40,90],[40,170],[40,50]], [[190,138],[142,190],[222,80],[102,160]],
+      [[340,138],[344,100],[314,180],[274,120]], [[490,138],[456,160],[506,95],[406,150]]]
+      .map((k,i) => [...k.map(([t,h]) => [fy(t), fh(h)]),
+                     [[236.22,51.983],[318.89,103.796],[435.06,103.8],[548.81,103.8]][i]]);
+    const COLK = [[[27,236],[27,200],[27,270],[27,250]], [[277,236],[241,272],[311,210],[291,226]],
+      [[527,236],[527,250],[535,236],[531,244]], [[777,236],[791,222],[785,228],[789,224]]]
+      .map((k,i) => [...k.map(([l,w]) => [fx(l), fw(w)]),
+                     [[188.28,162.374],[360.39,162.374],[532.49,162.374],[704.29,162.374]][i]]);
+    const bez = (x1,y1,x2,y2) => p => {
+      if (p <= 0 || p >= 1) return p;
+      let lo = 0, hi = 1, t = p;
+      for (let k = 0; k < 40; k++) { t = (lo+hi)/2;
+        const x = 3*(1-t)**2*t*x1 + 3*(1-t)*t*t*x2 + t**3; x < p ? lo = t : hi = t; }
+      return 3*(1-t)**2*t*y1 + 3*(1-t)*t*t*y2 + t**3;
+    };
+    const ease = bez(.22,1,.36,1), chewy = bez(.83,0,.17,1);       /* 바운스 없음 */
+    const prog = (t,a,b) => Math.min(1, Math.max(0, (t-a)/(b-a)));
+    const key = (K,p) => { if (p >= 1) return K[4];
+      const s = Math.min(3, Math.floor(p*4)), q = chewy(p*4 - s), a = K[s], b = K[s+1];
+      return [a[0] + (b[0]-a[0])*q, a[1] + (b[1]-a[1])*q]; };
+    const $$ = id => document.getElementById(id);
+    const cols = [...svg.querySelectorAll('.col')], rows = [...svg.querySelectorAll('.row')],
+          pvs  = [...svg.querySelectorAll('.pv')],  fxs  = [...svg.querySelectorAll('.fx')];
+    const attr = (e,o) => { for (const k in o) e.setAttribute(k, o[k]); };
+    let raf = 0, t0 = 0;
+    function render(now) {
+      if (!t0) t0 = now;
+      const t = (now - t0) % LOOP, out = 1 - prog(t, OUT, OUT + OUT_DUR),
+            fp = prog(t, FLUID, FLUID + FLUID_DUR);
+      cols.forEach((c,i) => { const [l,w] = key(COLK[i], fp);
+        attr(c, { x:l, width:w, y:216.47, height: COL_H * ease(prog(t, COL0[i], COL0[i]+DROP)) }); });
+      rows.forEach((r,i) => { const [tp,h] = key(ROWK[i], fp);
+        attr(r, { y:tp, height:h, x:188.28, width: ROW_W * ease(prog(t, ROW0[i], ROW0[i]+SPREAD)) }); });
+      const wx = AX_W * prog(t, ...AX), hy = AY_H * prog(t, ...AY);
+      $$('gcxr').setAttribute('width', wx);
+      $$('ggx').setAttribute('transform', `translate(${155.25 - AX_W + wx} 193.844)`);
+      $$('gcyr').setAttribute('height', hy);
+      $$('ggy').setAttribute('transform', `translate(149.945 ${216.469 - AY_H + hy}) rotate(90)`);
+      for (const [id,a] of [['glx',LX],['gltime',LTIME],['gly',LY],['gldepth',LDEPTH]])
+        $$(id).style.opacity = prog(t, a, a + FADE_IN) * out;
+      pvs.forEach((p,i) => {
+        const q = prog(t, PV + PV_D[i], PV + PV_D[i] + POP), sc = .9 + .1 * ease(q),
+              cx = +p.getAttribute('x') + p.getAttribute('width')/2,
+              cy = +p.getAttribute('y') + p.getAttribute('height')/2;
+        attr(p, { opacity: ease(q) * out,
+                  transform: q < 1 ? `translate(${cx} ${cy}) scale(${sc}) translate(${-cx} ${-cy})` : '' });
+      });
+      svg.style.opacity = out < 1 ? out : 1;
+      raf = requestAnimationFrame(render);
+    }
+    new IntersectionObserver(es => es.forEach(e => {               /* 화면 밖에서는 멈춘다 */
+      if (e.isIntersecting) { if (!raf) { t0 = 0; raf = requestAnimationFrame(render); } }
+      else { cancelAnimationFrame(raf); raf = 0; }
+    }), { threshold: .25 }).observe(svg);
   }
 }
 </script>
