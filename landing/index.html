@@ -654,6 +654,53 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   #space .tg{flex-wrap:nowrap}
   #space .row{padding:12px 14px;gap:12px}
 }
+/* ══ 그리드 — 가로는 시간, 세로는 깊이. 논의에 따라 칸이 움직인다 ═══════════
+   장표(Grid System)의 그림을 밝은 분위기 그대로 옮겼다. 칸 자리는 % 로만 잡아서
+   어떤 폭에서도 같은 그림이 되고, 자리가 바뀔 때 미끄러진다 */
+#grid .gwrap{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);
+  column-gap:clamp(12px,1.4vw,20px);row-gap:clamp(8px,1vw,14px);
+  margin-top:clamp(34px,4.2vw,56px);
+  padding:clamp(24px,3vw,40px) clamp(24px,3vw,40px) clamp(28px,3.4vw,46px);
+  border-radius:24px;background:linear-gradient(168deg,#fbfcff 0%,#f6f8fd 60%,#f1f4fb 100%);
+  border:.8px solid var(--line);box-shadow:0 18px 44px rgba(28,36,52,.07)}
+#grid .gx{grid-area:1/2;display:flex;align-items:center;gap:10px}
+#grid .gy{grid-area:2/1;display:flex;flex-direction:column;align-items:center;gap:8px}
+#grid .gfield{grid-area:2/2}
+#grid .gx b,#grid .gy b{font-size:clamp(13px,1.3vw,15px);font-weight:700;color:#191f28;letter-spacing:-.2px}
+#grid .gx span,#grid .gy span{font-size:clamp(12.5px,1.25vw,14.5px);color:#4e5968;letter-spacing:-.2px}
+#grid .gx i{position:relative;flex:1;height:1px;margin-left:6px;background:#c8ccd6;
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--out)}
+#grid .gx i::after{content:'';position:absolute;right:0;top:-3.5px;width:8px;height:8px;
+  border-top:1px solid #c8ccd6;border-right:1px solid #c8ccd6;transform:rotate(45deg)}
+#grid .gy i{position:relative;flex:1;width:1px;margin-top:6px;background:#c8ccd6;
+  transform:scaleY(0);transform-origin:50% 0;transition:transform .9s var(--out) .1s}
+#grid .gy i::after{content:'';position:absolute;bottom:0;left:-3.5px;width:8px;height:8px;
+  border-bottom:1px solid #c8ccd6;border-left:1px solid #c8ccd6;transform:rotate(-45deg)}
+#grid .gwrap.on .gx i{transform:scaleX(1)}
+#grid .gwrap.on .gy i{transform:scaleY(1)}
+#grid .gfield{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1.3%;aspect-ratio:745/517}
+#grid .gcol{display:grid;grid-template-rows:18% 26.5% 24.6% 30.9%;gap:4px;
+  opacity:0;transform:translateY(10px);transition:opacity .5s var(--out),transform .6s var(--out);
+  transition-delay:calc(var(--i) * 90ms)}
+#grid .gwrap.on .gcol{opacity:1;transform:none}
+#grid .gslot{border-radius:4px;background:#f3e3e9}
+#grid .gcells{position:absolute;inset:0;pointer-events:none}
+/* 칸 — 열은 --c, 높이·위치는 % 로. 자리를 바꾸면 미끄러진다 */
+#grid .gc{position:absolute;left:calc(var(--c) * 25.325%);width:24.03%;top:var(--t);height:var(--h);
+  border-radius:10px;background:var(--g);opacity:0;
+  transition:left .85s var(--out),top .85s var(--out),height .85s var(--out)}
+#grid .gwrap.on .gc{animation:gpop .55s var(--out) forwards;animation-delay:calc(var(--i) * 110ms + 350ms)}
+@keyframes gpop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@media (max-width:599px){
+  #grid .gwrap{grid-template-columns:minmax(0,1fr);padding:20px 16px 24px}
+  #grid .gx{grid-area:1/1} #grid .gfield{grid-area:3/1}
+  #grid .gy{grid-area:2/1;flex-direction:row;align-items:center;gap:6px}
+  #grid .gy i{flex:none;width:28px;height:1px;margin:0 0 0 4px;transform-origin:0 50%;transform:scaleX(0)}
+  #grid .gwrap.on .gy i{transform:scaleX(1)}
+  #grid .gy i::after{bottom:auto;left:auto;right:0;top:-3.5px;border:0;
+    border-top:1px solid #c8ccd6;border-right:1px solid #c8ccd6;transform:rotate(45deg)}
+}
 </style>
 </head>
 <body>
@@ -770,6 +817,20 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
              poster="shots/cube-poster.webp?v=2"
              aria-label="의견이 맞선 자리를 나란히 보여 주는 Iris 화면"></video>
       <div class="cubedots" id="cubedots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 그리드 — 가로는 시간, 세로는 깊이 ════════════════════════════ -->
+<section id="grid">
+  <div class="in">
+    <span class="eyebrow rv">Grid System</span>
+    <h2 class="words" data-en="A grid that carries<br>the flow of context">맥락의 흐름을 담는<br>그리드형 UI</h2>
+    <p class="lede rv" data-en="The horizontal axis is time; the vertical axis is how deep the discussion went.<br>The grid reshapes itself around whatever was discussed.">가로축은 시간의 흐름을, 세로축은 논의의 깊이를 나타내요.<br>그리드는 논의 내용에 따라 유연하게 변화해요.</p>
+    <div class="gwrap rv" id="gwrap" aria-hidden="true">
+      <div class="gx"><b>X</b><span data-en="Time">Time</span><i></i></div>
+      <div class="gy"><b>Y</b><span data-en="Depth">Depth</span><i></i></div>
+      <div class="gfield"><div class="gcol" style="--i:0"><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s></div><div class="gcol" style="--i:1"><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s></div><div class="gcol" style="--i:2"><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s></div><div class="gcol" style="--i:3"><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s><s class="gslot"></s></div><div class="gcells"><b class="gc" style="--i:0;--g:#ada4b7"></b><b class="gc" style="--i:1;--g:#c5b8c6"></b><b class="gc" style="--i:2;--g:#c8bbc8"></b><b class="gc" style="--i:3;--g:#c5b8c6"></b><b class="gc" style="--i:4;--g:#c7bac7"></b><b class="gc" style="--i:5;--g:#c0bcd9"></b></div></div>
     </div>
   </div>
 </section>
@@ -1274,6 +1335,29 @@ setLang(saved === 'ko' || saved === 'en' ? saved
         once = true; setTimeout(() => show('team'), 1400); } }), { threshold: .4 })
         .observe(document.getElementById('space'));
     }
+  }
+}
+/* ── 그리드 — 논의가 달라지면 칸도 달라진다. [열, 위%, 높이%] ─────────────── */
+{
+  const w = document.getElementById('gwrap');
+  if (w) {
+    const cells = [...w.querySelectorAll('.gc')];
+    const SETS = [
+      [[0,3.7,11.8],[0,21.7,21.8],[1,21.7,21.8],[1,46,22.2],[1,70.6,21.8],[3,70.6,21.8]],
+      [[0,3.7,21.8],[0,29.5,11.8],[1,3.7,21.8],[2,29.5,33.0],[2,70.6,21.8],[3,46,22.2]],
+      [[0,3.7,11.8],[1,3.7,33.0],[1,42.0,11.8],[2,21.7,21.8],[3,46,22.2],[3,74.0,18.0]],
+    ];
+    const put = s => cells.forEach((c, i) => {
+      c.style.setProperty('--c', s[i][0]);
+      c.style.top = s[i][1] + '%'; c.style.height = s[i][2] + '%';
+    });
+    put(SETS[0]);
+    let k = 0, t = 0;
+    const step = () => put(SETS[k = (k + 1) % SETS.length]);
+    new IntersectionObserver(es => es.forEach(e => {        /* 화면 밖에서는 멈춘다 */
+      if (e.isIntersecting) { w.classList.add('on'); if (!t) t = setInterval(step, 2600); }
+      else { clearInterval(t); t = 0; }
+    }), { threshold: .3 }).observe(w);
   }
 }
 </script>
