@@ -124,10 +124,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 /* ── 클로즈업이 끝나면 영상 속 패널 자리에 진짜 UI 가 올라앉는다 ───────── */
 .hlive{position:absolute;z-index:5;top:0;left:0;width:360px;height:492px;
   transform-origin:0 0;opacity:var(--lo,0);pointer-events:none;will-change:transform,opacity}
+.hlive img{position:absolute;left:-25.5px;top:-25.5px;width:411px;max-width:none;height:543px}
+.hlive #hflow{opacity:0;transition:opacity .22s linear}
+.hlive.flow #hflow{opacity:1}   /* 원본 645×851 안의 패널 565×771 을 360×492 자리에 맞춘 값 */
 /* 커서가 '녹음 종료' 로 가서 누른다 */
-.hcur{position:absolute;z-index:6;width:26px;height:26px;margin:-3px 0 0 -3px;
-  opacity:var(--uo,0);pointer-events:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.4));
-  will-change:transform,opacity}
+.hcur{position:absolute;z-index:6;height:auto;   /* 폭은 패널에 맞춰 JS 가 정한다 */
+  opacity:var(--uo,0);pointer-events:none;will-change:transform,opacity}
 .hpress{position:absolute;z-index:5;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;
   background:rgba(49,130,246,.3);opacity:0;pointer-events:none;transform:scale(.3)}
 .hpress.go{animation:press .55s var(--out) both}
@@ -210,11 +212,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .rdrip .bub i:nth-child(2){animation-delay:.18s}
 .rdrip .bub i:nth-child(3){animation-delay:.36s}
 @keyframes dot{0%,60%,100%{transform:none}30%{transform:translateY(-4px)}}
-/* 음파 보기 — live.html body.wave. 영상 마지막 프레임이 이 상태라서 그대로 이어붙인다 */
-.rwave{display:none;flex:1;align-items:center;justify-content:center;position:relative;z-index:1}
-.rwave svg{width:84%;height:52px}
-.rpanel.wave .rwin,.rpanel.wave .rdrip{display:none}
-.rpanel.wave .rwave{display:flex}
 .rft{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:0 18px 16px}
 .rview{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;
   filter:drop-shadow(0 1.4px 6.8px rgba(0,0,0,.14))}
@@ -437,37 +434,11 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
       <div class="scrim"></div>
       <h1 class="htitle words" data-en="The notes that connect your team">나와 팀원을 연결하는 회의록</h1>
       <div class="hlive" id="hlive">
-        <div class="rpanel wave" id="rpanel">
-          <div class="rglow"></div>
-          <div class="rhd"><span class="rclose" data-en="Close">닫기</span><span class="rend" id="rend" data-en="Stop">녹음 종료</span></div>
-          <div class="rwho">
-            <div class="ravs"><i class="a-l">L</i><i class="a-y">Y</i><i class="a-j">J</i><i class="padd">+</i></div>
-            <b class="rtitle" data-en="Week 2 mid-review">2주차 중간 회의</b>
-          </div>
-          <div class="rwave"><svg viewBox="0 0 300 52" aria-hidden="true">
-            <path d="M0 26h300" stroke="#c9d4e4" stroke-width="1" stroke-dasharray="1 5" stroke-linecap="round"/>
-            <g stroke="#6b89c2" stroke-width="2.6" stroke-linecap="round">
-              <path d="M96 20v12M104 15v22M112 10v32M120 17v18M128 8v36M136 14v24M144 11v30M152 18v16M160 6v40M168 13v26M176 9v34M184 16v20M192 12v28M200 19v14M208 10v32M216 15v22"/>
-            </g>
-          </svg></div>
-          <div class="rwin"><div class="rflow">
-            <div class="rcard past"><div class="t"><span>01:24</span></div><div class="n" data-en="Splitting the work from here">앞으로의 역할 분담 논의</div></div>
-            <div class="rcard now"><div class="t"><b>Now</b></div><div class="n" data-en="What to check before next time">다음 회의 전까지 확인할 것</div></div>
-          </div></div>
-          <div class="rdrip">
-            <svg class="neck" viewBox="0 0 12 8.7" fill="#fff" aria-hidden="true"><path d="M0 0h12c-3.2 0-3.2 8.7-6 8.7S3.2 0 0 0z"/></svg>
-            <div class="bub"><i></i><i></i><i></i></div>
-          </div>
-          <div class="rft">
-            <span class="rview" id="rview"><svg viewBox="0 0 21 21" aria-hidden="true"><rect x="1.41" y="4.48" width="18.14" height="1.9" rx="1" fill="#2d3b48"/><rect x="1.41" y="9.53" width="18.14" height="1.9" rx="1" fill="#2d3b48"/><rect x="6.71" y="14.57" width="7.53" height="1.9" rx="1" fill="#2d3b48"/></svg></span>
-            <div class="rclock">01:48</div>
-          </div>
-        </div>
+        <img src="shots/panel-wave.webp?v=1" alt="">
+        <img src="shots/panel-flow.webp?v=1" id="hflow" alt="">
       </div>
       <div class="hpress" id="hpress"></div>
-      <svg class="hcur" id="hcur" viewBox="0 0 26 26" aria-hidden="true">
-        <path d="M5 2.2 19.6 13.3l-6.2.5 3.4 7.2-2.9 1.4-3.4-7.3-4.5 4.2z" fill="#fff" stroke="#15202b" stroke-width="1.3" stroke-linejoin="round"/>
-      </svg>
+      <img class="hcur" id="hcur" src="shots/cursor.png?v=1" alt="">
       <div class="hui" id="hui">
         <div class="scene" data-w="1120" id="sc0">
           <div class="stage" style="width:1120px">
@@ -878,23 +849,22 @@ function place(){
         Wd = HOT.w * vw, Ht = HOT.h * vh;
   box = { L, T, W: Wd, H: Ht };
   hlive.style.transform = `translate(${L}px,${T}px) scale(${Wd / 360})`;
+  hcur.style.width = Wd * .0673 + 'px';          /* 디자인 원본의 커서 크기(19/282.5 패널폭) */
   const S = hui.style;                                /* 회의록은 바로 그 자리에서 자라난다 */
   S.setProperty('--ct', T / H * 100 + '%');            S.setProperty('--cl', L / W * 100 + '%');
   S.setProperty('--cb', (H - T - Ht) / H * 100 + '%'); S.setProperty('--cr', (W - L - Wd) / W * 100 + '%');
 }
 
 /* 커서가 지나갈 두 점 — 영상 속 커서가 서 있던 자리에서 '녹음 종료' 까지 */
-const curFrom = { x: .86, y: .62 };                    /* 패널 기준 비율 */
+const curFrom = { x: .957, y: .827 };   /* 피그마 1141:16626 에 찍힌 커서 자리 */
+const curTo   = { x: .105, y: .925 };   /* 왼쪽 아래 ≡ 버튼 */                    /* 패널 기준 비율 */
 function curAt(t){
   if (!box) return;
-  const r = document.getElementById('rview').getBoundingClientRect(),
-        pr = document.getElementById('rpanel').getBoundingClientRect();
-  const to = pr.width ? { x: (r.left + r.width / 2 - pr.left) / pr.width,
-                          y: (r.top + r.height / 2 - pr.top) / pr.height }
-                      : { x: .12, y: .93 };
+  const to = curTo;
   const e = t * t * (3 - 2 * t);          /* 가다가 천천히 멈춘다 */
-  hcur.style.transform = `translate(${box.L + (curFrom.x + (to.x - curFrom.x) * e) * box.W}px,
-                                    ${box.T + (curFrom.y + (to.y - curFrom.y) * e) * box.H}px)`;
+  const cw = box.W * .0673;                      /* 화살표 끝(0.447, 0.943)이 가리키는 자리에 닿도록 */
+  hcur.style.transform = `translate(${box.L + (curFrom.x + (to.x - curFrom.x) * e) * box.W - cw * .447}px,
+                                    ${box.T + (curFrom.y + (to.y - curFrom.y) * e) * box.H - cw * .869}px)`;
   hpress.style.left = box.L + to.x * box.W + 'px';
   hpress.style.top  = box.T + to.y * box.H + 'px';
 }
@@ -919,18 +889,17 @@ function tick(){
   }
   if (!BIG) return;
   place();
-  const lo = ramp(P3, P3 + .045, p);   /* 짧게 바꿔치운다 — 길게 겹치면 영상 속 패널이 비쳐 이중으로 보인다 */
+  /* 줌이 끝나면 영상 위에 원본 패널을 덮는다 — 영상에 박힌 커서도 이때 가려진다 */
+  const lo = ramp(P3, P3 + .045, p);
   hlive.style.setProperty('--lo', lo);
   hcur.style.setProperty('--uo', lo);
   curAt(ramp(P4, P5, p));
   /* 누르는 순간은 한 번만 — 되감으면 다시 준비된다 */
   if (p >= P5 && !pressed) {
-    pressed = true; hpress.classList.add('go');
-    document.getElementById('rpanel').classList.remove('wave');   /* 음파 → 카드 흐름 */
+    pressed = true; hpress.classList.add('go'); hlive.classList.add('flow');   /* 음파 → 카드 흐름 */
   }
   if (p < P5 - .02 && pressed) {
-    pressed = false; hpress.classList.remove('go');
-    document.getElementById('rpanel').classList.add('wave');
+    pressed = false; hpress.classList.remove('go'); hlive.classList.remove('flow');
   }
   const open = p >= P5 + .055;   /* 카드 흐름을 한 박자 보여 준 뒤 회의록으로 */
   if (open !== hui.classList.contains('on')) {
