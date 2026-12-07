@@ -46,7 +46,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 
 /* ══ 상단 바 — 피그마 1125:905 ═══════════════════════════════════════════
    padding 16/176/18 · 로고와 메뉴 사이 48 · 메뉴 항목마다 안쪽 24 · 20px SemiBold */
-.nav{position:fixed;top:0;left:0;right:0;z-index:60;
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;opacity:var(--navo,1);
+  transition:opacity .35s var(--out);
   display:flex;align-items:center;justify-content:space-between;
   padding:16px var(--pad) 18px;
   background:rgba(252,252,254,0);transition:background .3s var(--out),box-shadow .3s var(--out)}
@@ -91,21 +92,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
    첫 프레임이 피그마 1138:9689(넓은 컷), 마지막 프레임이 1125:960(노트북 줌)이다.
    스크롤 위치가 곧 재생 위치 — 내려가면 카메라가 노트북으로 밀고 들어간다.
    그래서 모든 프레임을 키프레임으로 인코딩했다(hero-scrub.mp4) */
-.hero{position:relative;height:460vh;padding:0}
+.hero{position:relative;height:560vh;padding:0}
+/* 줌인하면서 여백이 0 으로 줄어 영상이 화면을 꽉 채운다 */
 .hscene{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;
-  padding:clamp(76px,6.6vw,127px) clamp(16px,2.65vw,50.88px) clamp(16px,1.4vw,27px);overflow:hidden}
+  padding:calc(clamp(76px,6.6vw,127px) * var(--pm,1)) calc(clamp(16px,2.65vw,50.88px) * var(--pm,1))
+          calc(clamp(16px,1.4vw,27px) * var(--pm,1));overflow:hidden;transition:none}
 /* 피그마 1141:16257 → 1125:899: 가로로 긴 띠가 스크롤에 따라 세로로 넓어진다 */
 .hstage{position:relative;width:100%;height:var(--sh,6%);
-  border-radius:clamp(8px,calc(8px + 24px * var(--sp,0)),32px);
+  border-radius:calc(clamp(8px,1.67vw,32px) * var(--pm,1));
   overflow:hidden;background:#dfe6ee;isolation:isolate;will-change:height}
 .hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#dfe6ee}
-/* 제목은 전체화면이 된 순간에만 뜬다 — 작은 설명글은 두지 않는다 */
-.htitle{position:absolute;z-index:3;left:50%;top:50%;translate:-50% -50%;width:min(92%,16em);
+/* 제목은 전체화면이 된 순간에만, 아래쪽에 — 작은 설명글은 두지 않는다 */
+.htitle{position:absolute;z-index:3;left:0;right:0;bottom:clamp(44px,6.4vw,92px);
+  padding:0 clamp(20px,5vw,64px);
   text-align:center;font-size:clamp(28px,4.9vw,86px);font-weight:700;line-height:1.3;letter-spacing:-.035em;
   color:#fff;text-shadow:0 2px 40px rgba(5,14,24,.45);
   opacity:var(--to,0);pointer-events:none;will-change:opacity}
 .scrim{position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:radial-gradient(125% 95% at 50% 50%,rgba(8,14,22,.5),rgba(8,14,22,.12));
+  background:linear-gradient(180deg,rgba(8,14,22,.10) 20%,rgba(8,14,22,.58) 100%);
   opacity:var(--to,0)}
 
 /* 아래로 내려가라는 표시 — 스크롤하면 사라진다 */
@@ -117,29 +121,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
   animation:cue 1.9s var(--out) infinite}
 @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 
-/* ── 마지막 프레임: 화면 속 Iris 패널을 눌러 UI 로 넘어간다 ───────────── */
-.hhot{position:absolute;z-index:5;border-radius:12px;cursor:pointer;
-  opacity:0;transition:opacity .35s var(--out);pointer-events:none}
-.hhot.on{opacity:1;pointer-events:auto}
-.hhot::after{content:"";position:absolute;inset:-5px;border-radius:17px;
-  box-shadow:0 0 0 2.5px rgba(49,130,246,.92),0 0 36px 6px rgba(49,130,246,.45);
-  animation:beat 1.7s var(--out) infinite}
-@keyframes beat{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.04);opacity:.5}}
-.htap{position:absolute;z-index:6;translate:-50% 0;white-space:nowrap;
-  padding:9px 16px;border-radius:99px;background:#191f28;color:#fff;
-  font-size:13.5px;font-weight:600;box-shadow:0 8px 24px rgba(5,14,24,.35);
-  opacity:0;pointer-events:none;transition:opacity .35s var(--out)}
-.htap.on{opacity:1}
+/* ── 클로즈업이 끝나면 영상 속 패널 자리에 진짜 UI 가 올라앉는다 ───────── */
+.hlive{position:absolute;z-index:5;top:0;left:0;width:360px;height:492px;
+  transform-origin:0 0;opacity:var(--lo,0);pointer-events:none;will-change:transform,opacity}
+/* 커서가 '녹음 종료' 로 가서 누른다 */
+.hcur{position:absolute;z-index:6;width:26px;height:26px;margin:-3px 0 0 -3px;
+  opacity:var(--uo,0);pointer-events:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.4));
+  will-change:transform,opacity}
+.hpress{position:absolute;z-index:5;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;
+  background:rgba(49,130,246,.3);opacity:0;pointer-events:none;transform:scale(.3)}
+.hpress.go{animation:press .55s var(--out) both}
+@keyframes press{0%{opacity:.9;transform:scale(.2)}70%{opacity:.35}100%{opacity:0;transform:scale(1)}}
 
-/* 눌렀을 때 — 패널 자리에서 자라나 무대를 채운다 */
+/* 눌린 뒤 — 패널 자리에서 자라나 무대를 채운다 */
 .hui{position:absolute;z-index:7;inset:0;display:grid;place-items:center;padding:clamp(16px,2.5vw,40px);
   background:var(--bg);opacity:0;pointer-events:none;
-  clip-path:inset(var(--ct,40%) var(--cr,40%) var(--cb,40%) var(--cl,40%) round 12px);
-  transition:opacity .2s linear,clip-path .9s var(--out)}
-.hui.on{opacity:1;pointer-events:auto;clip-path:inset(0 0 0 0 round 0)}
+  clip-path:inset(var(--ct,40%) var(--cr,40%) var(--cb,40%) var(--cl,40%) round 16px);
+  transition:opacity .25s linear}
+.hui.on{opacity:1;clip-path:inset(0 0 0 0 round 0);transition:opacity .25s linear,clip-path .8s var(--out)}
 .hui .scene{width:100%;max-width:var(--col)}
-.huiback{position:absolute;z-index:1;right:clamp(12px,1.6vw,24px);top:clamp(12px,1.6vw,24px);
-  padding:8px 15px;border-radius:99px;background:var(--chip);color:var(--ink2);font-size:13px;font-weight:600}
 
 /* ══ 오른쪽 진행 바 — 지금 어디쯤인지 ══════════════════════════════════ */
 .rail{position:fixed;z-index:55;right:clamp(12px,1.7vw,28px);top:50%;translate:0 -50%;
@@ -155,6 +155,65 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .rail a.now{color:var(--navy)}
 .rail a.now i{background:var(--blue);transform:scale(1.55)}
 @media (hover:none){.rail b{display:none}}
+
+/* ══ 녹음 패널 — docs/live.html 의 실제 CSS 를 그대로 옮긴 것 ════════════
+   값을 손대지 말 것. 앱 화면과 달라 보이면 live.html 쪽을 먼저 본다 */
+.rpanel{position:relative;width:360px;height:492px;border-radius:26px;overflow:hidden;
+  display:flex;flex-direction:column;user-select:none;
+  background:linear-gradient(180deg,#fff 0%,#f7f9fd 55%,#f3f6fb 100%);
+  box-shadow:0 18px 50px rgba(40,39,51,.16);
+  font:400 15px/1.5 IrisKo,-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,system-ui,sans-serif;
+  color:#000;letter-spacing:0}
+.rglow{position:absolute;left:50%;top:58%;width:300px;height:292px;border-radius:50%;background:#d9e7f3;
+  filter:blur(32px);transform:translate(-50%,-50%);pointer-events:none}
+.rhd{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:12px 12px 0}
+.rhd span{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;font-size:13px;line-height:1.35}
+.rhd .rclose{color:#838383}
+.rhd .rend{font-weight:600}
+.rwho{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:8px}
+.ravs{display:flex;justify-content:center;min-height:30px}
+.ravs>*{width:30px;height:30px;border-radius:50%;margin-left:-8px;box-shadow:0 0 0 2px #fff;flex:none;
+  display:grid;place-items:center;color:#fff;font-size:13px;font-weight:500;background:#c8d3e3;font-style:normal}
+.ravs>:first-child{margin-left:0}
+.ravs .padd{margin-left:4px;background:#e9eef6;color:#5b6b80;font-size:15px;font-weight:400}
+.rtitle{font-size:20px;font-weight:600;letter-spacing:-.3px;line-height:1.4;text-align:center}
+.rwin{position:relative;z-index:1;flex:1;min-height:0;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:20px 0 4px;
+  -webkit-mask-image:linear-gradient(transparent 0,#000 46px);mask-image:linear-gradient(transparent 0,#000 46px)}
+.rflow{display:flex;flex-direction:column;align-items:center}
+.rcard{position:relative;flex:none;width:264px;height:70px;padding:12px 16px 13px 18px;border-radius:16px;background:#fff;
+  display:flex;flex-direction:column;gap:3px}
+.rcard+.rcard{margin-top:24px}
+.rcard+.rcard::before{content:"";position:absolute;left:50%;top:-24px;width:2.4px;height:24px;
+  background:#fff;transform:translateX(-50%)}
+.rcard .t{font-size:12px;line-height:1.4;color:#838383;display:flex;justify-content:space-between;align-items:center;min-height:20px}
+.rcard .t b{font-weight:500;color:#4b87e9;text-transform:uppercase}
+.rcard .n{font-size:15px;font-weight:500;line-height:1.45;letter-spacing:-.15px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcard.past{opacity:.6}
+.rcard.now{box-shadow:0 0 8.3px rgba(40,39,51,.12)}
+/* 새 카드는 물방울(버블) 크기에서 부풀어 나온다 — live.html @keyframes born */
+.rcard.born{animation:born .9s var(--out) both}
+.rcard.born>*{animation:fadein .5s .35s var(--out) both}
+@keyframes born{from{clip-path:inset(0 calc(50% - 30px) calc(100% - 33px) calc(50% - 30px) round 17px);transform:translateY(-17px)}
+  to{clip-path:inset(0 0 0 0 round 16px);transform:none}}
+@keyframes fadein{from{opacity:0}}
+.rdrip{position:relative;z-index:1;flex:none;display:flex;flex-direction:column;align-items:center;margin-top:-1px}
+.rdrip .neck{display:block;width:12px;height:8.7px;margin:-1px 0;position:relative;z-index:1}
+.rdrip .bub{position:relative;z-index:0;width:60px;height:33px;border-radius:17px;
+  box-shadow:0 0 8.3px rgba(40,39,51,.12);
+  background:radial-gradient(45.5px 26.6px at 50% 114%,#c5d1e8 3.4%,#dfe5f5 23.8%,#fff 100%);
+  border:1px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;gap:4.2px}
+.rdrip .bub i{flex:none;width:3.4px;height:3.4px;border-radius:50%;background:rgba(68,68,68,.94);
+  animation:dot 1.4s ease-in-out infinite}
+.rdrip .bub i:nth-child(2){animation-delay:.18s}
+.rdrip .bub i:nth-child(3){animation-delay:.36s}
+@keyframes dot{0%,60%,100%{transform:none}30%{transform:translateY(-4px)}}
+.rft{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:0 18px 16px}
+.rview{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;
+  filter:drop-shadow(0 1.4px 6.8px rgba(0,0,0,.14))}
+.rview svg{width:17px;height:17px}
+.rclock{font-size:22px;font-weight:700;letter-spacing:-.4px;line-height:1.35;color:#141a1a;font-variant-numeric:tabular-nums}
 
 /* ══ 공통 섹션 ═══════════════════════════════════════════════════════════ */
 section{padding:clamp(76px,11vw,140px) clamp(20px,5vw,40px);position:relative;
@@ -207,44 +266,9 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:700;line-height:1.34;letter-spac
   color:#fff;font-size:10.5px;font-weight:700;flex:none;box-shadow:0 0 0 1.5px #fff}
 .a-l{background:#6f86d6}.a-y{background:#e0719b}.a-j{background:#59a97c}.a-k{background:#d79a4a}
 
-/* ── ① 녹음 패널 (피그마 1139:9730 · 383×510) ─────────────────────────── */
+/* ── ① 녹음 패널 — 실제 패널(.rpanel)을 하늘빛 바탕에 올린다 ────────── */
 .recwrap{position:relative;height:560px;display:grid;place-items:center;
   background:radial-gradient(60% 70% at 50% 45%,#eaf2ff 0%,#f5f8fd 55%,#fcfcfe 100%);border-radius:28px}
-.rpanel{position:relative;width:383px;height:510px;border-radius:26px;overflow:hidden;
-  background:linear-gradient(180deg,#f7fbff,#eef5fd);box-shadow:0 18px 44px rgba(40,39,51,.14)}
-.rpanel::after{content:"";position:absolute;left:32px;top:141px;width:319px;height:310px;border-radius:24px;
-  background:radial-gradient(70% 60% at 50% 35%,rgba(177,214,255,.5),rgba(255,255,255,0));pointer-events:none}
-.rhead{display:flex;justify-content:space-between;padding:23px 23px 0;font-size:12.5px;color:#8b95a1}
-.rtop{margin-top:14px;display:grid;justify-items:center;gap:8px}
-.rtop .avis{display:flex}
-.rtop .avis>*{width:33px;height:33px;font-size:12px}
-.rtop .avis>*+*{margin-left:-8px}
-.rtop .plus{display:grid;place-items:center;border-radius:50%;background:#e4eaf2;color:#6b7684;
-  box-shadow:0 0 0 1.5px #fff;font-weight:600}
-.rtop b{font-size:19px;font-weight:700;letter-spacing:-.4px;color:#191f28}
-.rwin{position:relative;margin:18px auto 0;width:266px;height:167px;overflow:hidden;z-index:1}
-.rflow{display:flex;flex-direction:column;gap:18px}
-.rcard{position:relative;flex:none;height:74px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.72);
-  box-shadow:0 1px 3px rgba(40,39,51,.07);display:flex;flex-direction:column;gap:5px}
-.rcard i{font-style:normal;font-size:11px;font-weight:600;color:#8b95a1}
-.rcard b{font-size:13.5px;font-weight:600;letter-spacing:-.25px;color:#191f28;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rcard.now{background:#fff;box-shadow:0 4px 14px rgba(40,39,51,.1)}
-.rcard.now i{color:#3182f6}
-/* 카드와 카드를 잇는 짧은 선 (피그마 mz-el) */
-.rcard+.rcard::before{content:"";position:absolute;left:50%;top:-18px;width:2.5px;height:18px;
-  border-radius:2px;background:#cdd9e8;translate:-50% 0}
-.rbub{position:relative;z-index:1;width:64px;margin:8px auto 0;padding:9px 0;border-radius:12px;
-  background:#fff;box-shadow:0 2px 8px rgba(40,39,51,.1);text-align:center}
-.rbub span{display:inline-block;width:3.6px;height:3.6px;margin:0 2px;border-radius:50%;background:#b0b8c1;
-  animation:typing 1.4s ease-in-out infinite}
-.rbub span:nth-child(2){animation-delay:.18s}.rbub span:nth-child(3){animation-delay:.36s}
-@keyframes typing{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
-.rfoot{position:absolute;left:19px;right:19px;bottom:17px;display:flex;align-items:center;justify-content:space-between}
-.rfoot .rb{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
-  background:rgba(255,255,255,.75);color:#6b7684;font-size:15px}
-.rfoot em{font-style:normal;font-size:21px;font-weight:600;letter-spacing:-.4px;color:#191f28;
-  font-variant-numeric:tabular-nums}
 
 /* ── ② 안건 카드 줄 ──────────────────────────────────────────────────── */
 .board{display:grid;grid-template-columns:232px minmax(0,1fr);gap:18px;padding:18px;
@@ -342,7 +366,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
     display:flex;flex-direction:column;gap:22px;border-radius:0}
   .hvid{position:relative;inset:auto;height:auto;aspect-ratio:16/10;
     border-radius:18px;overflow:hidden;order:1}
-  .scrim,.hcue,.hhot,.htap,.hui{display:none}
+  .scrim,.hcue,.hlive,.hcur,.hpress,.hui{display:none}
   .htitle{position:static;translate:none;width:auto;order:2;text-align:left;
     font-size:clamp(28px,8.2vw,44px);line-height:1.32;color:var(--ink);text-shadow:none;
     opacity:1!important}
@@ -401,10 +425,33 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
              aria-label="회의를 녹음하는 동안 Iris 패널이 떠 있는 노트북"></video>
       <div class="scrim"></div>
       <h1 class="htitle" data-en="The notes that connect your team">나와 팀원을 연결하는 회의록</h1>
-      <div class="hhot" id="hhot" role="button" tabindex="0" aria-label="Iris 패널 열기"></div>
-      <div class="htap" id="htap" data-en="Tap the Iris panel">Iris 패널을 눌러 보세요</div>
+      <div class="hlive" id="hlive">
+        <div class="rpanel" id="rpanel">
+          <div class="rglow"></div>
+          <div class="rhd"><span class="rclose" data-en="Close">닫기</span><span class="rend" id="rend" data-en="Stop">녹음 종료</span></div>
+          <div class="rwho">
+            <div class="ravs"><i class="a-l">L</i><i class="a-y">Y</i><i class="a-j">J</i><i class="padd">+</i></div>
+            <b class="rtitle" data-en="Week 2 mid-review">2주차 중간 회의</b>
+          </div>
+          <div class="rwin"><div class="rflow">
+            <div class="rcard past"><div class="t"><span>01:24</span></div><div class="n" data-en="Splitting the work from here">앞으로의 역할 분담 논의</div></div>
+            <div class="rcard now"><div class="t"><b>Now</b></div><div class="n" data-en="What to check before next time">다음 회의 전까지 확인할 것</div></div>
+          </div></div>
+          <div class="rdrip">
+            <svg class="neck" viewBox="0 0 12 8.7" fill="#fff" aria-hidden="true"><path d="M0 0h12c-3.2 0-3.2 8.7-6 8.7S3.2 0 0 0z"/></svg>
+            <div class="bub"><i></i><i></i><i></i></div>
+          </div>
+          <div class="rft">
+            <span class="rview"><svg viewBox="0 0 21 21" aria-hidden="true"><rect x="1.41" y="4.48" width="18.14" height="1.9" rx="1" fill="#2d3b48"/><rect x="1.41" y="9.53" width="18.14" height="1.9" rx="1" fill="#2d3b48"/><rect x="6.71" y="14.57" width="7.53" height="1.9" rx="1" fill="#2d3b48"/></svg></span>
+            <div class="rclock">01:48</div>
+          </div>
+        </div>
+      </div>
+      <div class="hpress" id="hpress"></div>
+      <svg class="hcur" id="hcur" viewBox="0 0 26 26" aria-hidden="true">
+        <path d="M5 2.2 19.6 13.3l-6.2.5 3.4 7.2-2.9 1.4-3.4-7.3-4.5 4.2z" fill="#fff" stroke="#15202b" stroke-width="1.3" stroke-linejoin="round"/>
+      </svg>
       <div class="hui" id="hui">
-        <button class="huiback" type="button" id="huiback" data-en="Close">닫기</button>
         <div class="scene" data-w="1120" id="sc0">
           <div class="stage" style="width:1120px">
             <div class="board">
@@ -465,19 +512,21 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
       <div class="stage" style="width:1120px">
         <div class="recwrap">
           <div class="rpanel">
-            <div class="rhead"><span data-en="Close">닫기</span><span data-en="Stop">녹음 종료</span></div>
-            <div class="rtop">
-              <div class="avis"><i class="avi a-l">L</i><i class="avi a-y">Y</i><i class="avi a-j">J</i><i class="avi plus">+</i></div>
-              <b data-en="Week 2 mid-review">2주차 중간 회의</b>
+            <div class="rglow"></div>
+            <div class="rhd"><span class="rclose" data-en="Close">닫기</span><span class="rend" data-en="Stop">녹음 종료</span></div>
+            <div class="rwho">
+              <div class="ravs"><i class="a-l">L</i><i class="a-y">Y</i><i class="a-j">J</i><i class="padd">+</i></div>
+              <b class="rtitle" data-en="Week 2 mid-review">2주차 중간 회의</b>
             </div>
-            <div class="rwin"><div class="rflow" id="rflow">
-              <div class="rcard"><i>01:18</i><b data-en="How the product should feel to use">제품의 인터랙션 방식</b></div>
-              <div class="rcard"><i>01:19</i><b data-en="Brand direction and what is left">브랜드 컨셉 방향과 남은 일정</b></div>
-              <div class="rcard"><i>01:21</i><b data-en="Splitting the work from here">앞으로의 역할 분담 논의</b></div>
-              <div class="rcard"><i>01:24</i><b data-en="What to check before next time">다음 회의 전까지 확인할 것</b></div>
-            </div></div>
-            <div class="rbub"><span></span><span></span><span></span></div>
-            <div class="rfoot"><span class="rb">≡</span><em id="rclock">01:48</em></div>
+            <div class="rwin"><div class="rflow" id="rflow"></div></div>
+            <div class="rdrip">
+              <svg class="neck" viewBox="0 0 12 8.7" fill="#fff" aria-hidden="true"><path d="M0 0h12c-3.2 0-3.2 8.7-6 8.7S3.2 0 0 0z"/></svg>
+              <div class="bub"><i></i><i></i><i></i></div>
+            </div>
+            <div class="rft">
+              <span class="rview"><svg viewBox="0 0 21 21" aria-hidden="true"><rect x="1.41" y="4.48" width="18.14" height="1.9" rx="1" fill="#2d3b48"/><rect x="1.41" y="9.53" width="18.14" height="1.9" rx="1" fill="#2d3b48"/><rect x="6.71" y="14.57" width="7.53" height="1.9" rx="1" fill="#2d3b48"/></svg></span>
+              <div class="rclock" id="rclock">01:48</div>
+            </div>
           </div>
         </div>
       </div>
@@ -723,58 +772,65 @@ function fitLater(sc){ requestAnimationFrame(() => fit(sc)); }
 if (document.fonts) document.fonts.ready.then(() =>
   document.querySelectorAll('.scene').forEach(fit));       /* 서체가 늦게 와도 높이를 다시 잰다 */
 
-/* ══ 4-1. 녹음 패널 — 주제가 바뀔 때마다 카드가 한 장 올라온다 ════════
-   끝에서 되감지 않는다: 맨 위 카드를 뒤로 돌려 붙여 끝없이 이어 가게 한다 */
+/* ══ 4-1. 녹음 패널 — 주제가 바뀌면 새 카드가 아래에서 부풀어 나온다 ══
+   앱(docs/live.html)과 같은 방식이다: 지난 카드는 .past 로 흐려지고
+   새 카드를 끝에 붙이면 flex-end 가 위로 밀어 올린다. 돌리지 않는다 */
 (() => {
   const flow = document.getElementById('rflow'), clock = document.getElementById('rclock');
   if (!flow) return;
-  const STEP = 92;                                  /* 카드 74 + 사이 18 */
+  const TOPICS = [
+    ['제품의 인터랙션 방식',        'How the product should feel to use'],
+    ['브랜드 컨셉 방향과 남은 일정', 'Brand direction and what is left'],
+    ['앞으로의 역할 분담 논의',     'Splitting the work from here'],
+    ['다음 회의 전까지 확인할 것',   'What to check before next time'],
+  ];
   const fmt = s => `${String(s / 60 | 0).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-  /* 지금 말하는 주제는 'Now', 그 위 카드는 시각 — 돌려 쓰는 카드라 그때그때 써 넣는다 */
-  let at = 78;
-  const now = i => {
-    [...flow.children].forEach((c, j) => c.classList.toggle('now', j === i));
-    flow.children[i].querySelector('i').textContent = 'Now';
-    if (flow.children[i - 1]) flow.children[i - 1].querySelector('i').textContent = fmt(at);
+  let i = 0, sec = 108, timer = 0, beat = 0;
+  const card = (n, t) => {
+    const el = document.createElement('div');
+    el.className = 'rcard now born';
+    el.innerHTML = `<div class="t"><b>Now</b></div><div class="n" data-en="${TOPICS[n][1]}">${TOPICS[n][0]}</div>`;
+    if (document.documentElement.lang === 'en') el.querySelector('.n').textContent = TOPICS[n][1];
+    el.querySelector('.n').dataset.ko = TOPICS[n][0];
+    flow.appendChild(el);
+    return el;
   };
-  now(1);
-  let sec = 108, timer = 0, tick = 0;
   const step = () => {
-    at += 21;
-    now(2);
-    flow.style.transition = 'transform .62s cubic-bezier(.22,1,.36,1)';
-    flow.style.transform  = `translateY(-${STEP}px)`;
-    setTimeout(() => {
-      flow.style.transition = 'none';
-      flow.appendChild(flow.firstElementChild);
-      flow.style.transform  = 'none';
-      now(1);
-    }, 620);
+    const prev = flow.querySelector('.rcard.now');
+    if (prev) { prev.className = 'rcard past'; prev.querySelector('.t').innerHTML = `<span>${fmt(sec)}</span>`; }
+    i = (i + 1) % TOPICS.length;
+    card(i);
+    while (flow.children.length > 2) flow.firstElementChild.remove();   /* 앱과 같이 지난 카드는 하나만 */
   };
+  card(0);
   /* 보일 때만 돈다 — 안 보이는 패널이 배터리를 먹을 이유가 없다 */
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting && !timer) {
       timer = setInterval(() => {
         clock.textContent = fmt(++sec);
-        if (++tick % 3 === 0) step();
+        if (++beat % 4 === 0) step();
       }, 1000);
     } else if (!e.isIntersecting && timer) { clearInterval(timer); timer = 0; }
   }, { threshold: .25 }).observe(flow.closest('.recwrap'));
 })();
 
-/* ══ 5. 히어로 — 띠 → 전체화면 → 영상 → 눌러서 UI ════════════════════
-   구간:  0 ~ .18  가로로 긴 띠가 세로로 넓어진다 (피그마 1141:16257 → 1125:899)
-         .18 ~ .30 전체화면. 제목만 뜬다
-         .30 ~ .90 스크롤이 곧 재생 위치 — 카메라가 노트북으로 밀고 들어간다
-         .90 ~ 1   마지막 프레임. 화면 속 Iris 패널을 누르면 UI 로 넘어간다 */
+/* ══ 5. 히어로 — 띠 → 전체화면 → 줌인 → 커서가 눌러 회의록으로 ═══════
+   구간  0 ~ .14  가로로 긴 띠가 세로로 넓어진다 (피그마 1141:16257 → 1125:899)
+        .14 ~ .26 전체화면. 아래쪽에 제목만
+        .26 ~ .62 스크롤 = 재생 위치. 동시에 여백이 0 으로 줄어 화면을 꽉 채운다
+        .62 ~ .72 영상 속 패널 자리에 진짜 UI 패널이 올라앉는다
+        .72 ~ .88 커서가 '녹음 종료' 로 가서 누른다
+        .88 ~ 1   회의록이 그 자리에서 자라나 무대를 채운다
+   전부 스크롤이 몬다 — 누를 필요 없이 내려가기만 하면 끝까지 간다 */
 const hero = document.getElementById('hero'), stage = document.getElementById('hstage'),
-      nav = document.getElementById('nav'), htitle = document.querySelector('.htitle'),
-      vid = document.getElementById('hvid'),
-      hhot = document.getElementById('hhot'), htap = document.getElementById('htap'),
-      hui = document.getElementById('hui'), rail = document.getElementById('rail');
+      scene = document.getElementById('hscene'), nav = document.getElementById('nav'),
+      htitle = document.querySelector('.htitle'), vid = document.getElementById('hvid'),
+      hlive = document.getElementById('hlive'), hcur = document.getElementById('hcur'),
+      hpress = document.getElementById('hpress'), hui = document.getElementById('hui'),
+      rail = document.getElementById('rail');
 
-const BAND = 5.7, P1 = .18, P2 = .30, P3 = .90;   /* 띠 높이 53 / 926.5 = 5.7% */
-/* 큰 화면은 스크롤로 재생머리를 끌고, 작은 화면은 3MB 를 받게 할 수 없으니 가벼운 판을 돌린다 */
+const BAND = 5.7;                                  /* 띠 높이 53 / 926.5 */
+const P1 = .14, P2 = .26, P3 = .62, P4 = .72, P5 = .88;
 const BIG = matchMedia('(min-width:900px)').matches;
 const VQ = '?v=3';   /* 영상을 다시 뽑으면 이 숫자를 올린다 — 안 올리면 캐시가 옛 영상을 10분간 문다 */
 vid.src = (BIG ? 'shots/hero-scrub.mp4' : 'shots/hero-loop.mp4') + VQ;
@@ -786,56 +842,92 @@ else { vid.loop = true; vid.play().catch(() => {}); }
 const ramp = (a, b, v) => Math.min(1, Math.max(0, (v - a) / (b - a)));
 const ease = t => 1 - Math.pow(1 - t, 3);
 
-/* 마지막 프레임 속 Iris 패널 자리 — 영상 화면 기준 비율(측정값).
+/* 마지막 프레임 속 Iris 패널 자리 — 영상 화면 기준 비율(실측).
    영상은 object-fit:cover 라 잘리는 만큼을 셈해서 무대 좌표로 옮긴다 */
-const HOT = { x: .543, y: .094, w: .161, h: .393 };
-function placeHot(){
+const HOT = { x: .5422, y: .1014, w: .1578, h: .3833 };   /* 1280×720 마지막 프레임 실측: x694..896 y73..349 */
+let box = null;
+function place(){
   const W = stage.clientWidth, H = stage.clientHeight;
   if (!W || !H) return;
   const k = Math.max(W / 16, H / 9), vw = 16 * k, vh = 9 * k;       /* 영상은 16:9 */
-  const ox = (W - vw) / 2, oy = (H - vh) / 2;
-  const L = ox + HOT.x * vw, T = oy + HOT.y * vh, Wd = HOT.w * vw, Ht = HOT.h * vh;
-  Object.assign(hhot.style, { left: L + 'px', top: T + 'px', width: Wd + 'px', height: Ht + 'px' });
-  Object.assign(htap.style, { left: L + Wd / 2 + 'px', top: Math.min(H - 56, T + Ht + 14) + 'px' });
-  /* UI 는 바로 그 자리에서 자라난다 */
-  const S = hui.style;
-  S.setProperty('--ct', T / H * 100 + '%');          S.setProperty('--cl', L / W * 100 + '%');
+  const L = (W - vw) / 2 + HOT.x * vw, T = (H - vh) / 2 + HOT.y * vh,
+        Wd = HOT.w * vw, Ht = HOT.h * vh;
+  box = { L, T, W: Wd, H: Ht };
+  hlive.style.transform = `translate(${L}px,${T}px) scale(${Wd / 360})`;
+  const S = hui.style;                                /* 회의록은 바로 그 자리에서 자라난다 */
+  S.setProperty('--ct', T / H * 100 + '%');            S.setProperty('--cl', L / W * 100 + '%');
   S.setProperty('--cb', (H - T - Ht) / H * 100 + '%'); S.setProperty('--cr', (W - L - Wd) / W * 100 + '%');
 }
 
-let queued = false, opened = false;
+/* 커서가 지나갈 두 점 — 영상 속 커서가 서 있던 자리에서 '녹음 종료' 까지 */
+const curFrom = { x: .87, y: .78 };                    /* 패널 기준 비율 */
+function curAt(t){
+  if (!box) return;
+  const r = document.getElementById('rend').getBoundingClientRect(),
+        pr = document.getElementById('rpanel').getBoundingClientRect();
+  const to = pr.width ? { x: (r.left + r.width / 2 - pr.left) / pr.width,
+                          y: (r.top + r.height / 2 - pr.top) / pr.height }
+                      : { x: .86, y: .055 };
+  const e = t * t * (3 - 2 * t);          /* 가다가 천천히 멈춘다 */
+  hcur.style.transform = `translate(${box.L + (curFrom.x + (to.x - curFrom.x) * e) * box.W}px,
+                                    ${box.T + (curFrom.y + (to.y - curFrom.y) * e) * box.H}px)`;
+  hpress.style.left = box.L + to.x * box.W + 'px';
+  hpress.style.top  = box.T + to.y * box.H + 'px';
+}
+
+let queued = false, pressed = false;
 function tick(){
   queued = false;
   const span = hero.offsetHeight - innerHeight;
   const p = span > 0 ? Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / span)) : 1;
   const S = stage.style, g = ease(ramp(0, P1, p));
   S.setProperty('--sh', BAND + (100 - BAND) * g + '%');
-  S.setProperty('--sp', g);
-  S.setProperty('--to', ramp(P1, P2, p) * (1 - ramp(P2, P2 + .09, p)));   /* 전체화면일 때만 제목 */
-  S.setProperty('--co', (1 - ramp(0, .08, p)) * (p < .97 ? 1 : 0));
+  /* 줌인하는 동안 여백과 모서리가 0 으로 — 영상이 화면을 꽉 채운다 */
+  scene.style.setProperty('--pm', 1 - ease(ramp(P2, P2 + .16, p)));
+  S.setProperty('--to', ramp(P1, P2, p) * (1 - ramp(P2, P2 + .08, p)));
+  scene.style.setProperty('--co', 1 - ramp(0, .07, p));
   if (BIG && vdur) {                                  /* 스크롤 위치 = 재생 위치 */
     const t = Math.min(vdur - 1e-3, ramp(P2, P3, p) * vdur);
     if (Math.abs(t - vid.currentTime) > .02)
       vid.fastSeek ? vid.fastSeek(t) : (vid.currentTime = t);
   }
-  const ready = BIG && p >= P3 && !opened;
-  hhot.classList.toggle('on', ready);
-  htap.classList.toggle('on', ready);
-  if (!ready && opened && p < P3) close();
+  if (!BIG) return;
+  place();
+  const lo = ramp(P3, P3 + .045, p);   /* 짧게 바꿔치운다 — 길게 겹치면 영상 속 패널이 비쳐 이중으로 보인다 */
+  hlive.style.setProperty('--lo', lo);
+  hcur.style.setProperty('--uo', lo);
+  curAt(ramp(P4, P5, p));
+  /* 누르는 순간은 한 번만 — 되감으면 다시 준비된다 */
+  if (p >= P5 && !pressed) { pressed = true; hpress.classList.add('go'); }
+  if (p < P5 - .02 && pressed) { pressed = false; hpress.classList.remove('go'); }
+  const open = p >= P5 + .015;
+  if (open !== hui.classList.contains('on')) {
+    hui.classList.toggle('on', open);
+    if (open) fitLater(document.getElementById('sc0'));
+  }
   nav.classList.toggle('on', scrollY > 10);
-  rail.classList.toggle('on', scrollY > innerHeight * .6);
+  /* 화면을 꽉 채우는 동안은 상단 바를 비운다 — 안 그러면 패널 머리를 덮는다 */
+  const deep = BIG && p > P2 + .10 && hero.getBoundingClientRect().bottom > 120;
+  nav.style.setProperty('--navo', deep ? 0 : 1);
+  nav.style.pointerEvents = deep ? 'none' : '';
+  rail.classList.toggle('on', scrollY > innerHeight * .6 && !deep);
 }
-const open  = () => { opened = true;  placeHot(); hui.classList.add('on');
-                      hhot.classList.remove('on'); htap.classList.remove('on');
-                      fitLater(document.getElementById('sc0')); };
-const close = () => { opened = false; hui.classList.remove('on'); };
-hhot.addEventListener('click', open);
-hhot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-document.getElementById('huiback').addEventListener('click', close);
-
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
-addEventListener('resize', () => { placeHot(); tick(); });
-placeHot(); tick();
+addEventListener('resize', tick);
+tick();
+
+/* ══ 6. 오른쪽 진행 바 — 지금 보고 있는 칸에 불이 들어온다 ══════════════ */
+const dots = [...rail.querySelectorAll('a')];
+const marks = dots.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+addEventListener('scroll', () => {
+  const mid = innerHeight / 2;
+  let best = 0, bd = Infinity;
+  marks.forEach((el, i) => {
+    const r = el.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid);
+    if (r.bottom > 60 && r.top < innerHeight - 60 && d < bd) { bd = d; best = i; }
+  });
+  dots.forEach((a, i) => a.classList.toggle('now', i === best));
+}, { passive: true });
 
 /* ══ 5-1. 맞섬 — 섹션을 지나는 동안 큐브가 한 장씩 넘어간다 ═══════════
    GIF 72컷을 24fps 로 균일하게 깔아 뒀다. 멈춤 구간(0 · 24 · 48컷)이
@@ -862,19 +954,6 @@ placeHot(); tick();
   addEventListener('resize', run);
   run();
 })();
-
-/* ══ 6. 오른쪽 진행 바 — 지금 보고 있는 칸에 불이 들어온다 ══════════════ */
-const dots = [...rail.querySelectorAll('a')];
-const marks = dots.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-addEventListener('scroll', () => {
-  const mid = innerHeight / 2;
-  let best = 0, bd = Infinity;
-  marks.forEach((el, i) => {
-    const r = el.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid);
-    if (r.bottom > 60 && r.top < innerHeight - 60 && d < bd) { bd = d; best = i; }
-  });
-  dots.forEach((a, i) => a.classList.toggle('now', i === best));
-}, { passive: true });
 
 /* 저장해 둔 언어로 — 처음 오는 사람은 브라우저 언어를 따른다 */
 let saved; try { saved = localStorage.getItem(LK); } catch (e) {}
