@@ -226,18 +226,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 
 /* ══ 오른쪽 진행 바 — 지금 어디쯤인지 ══════════════════════════════════ */
 .rail{position:fixed;z-index:55;right:clamp(10px,1.4vw,24px);top:50%;translate:0 -50%;
-  display:grid;gap:7px;justify-items:end;
+  display:grid;gap:5px;justify-items:end;
   opacity:0;transition:opacity .4s var(--out);pointer-events:none}
-.rail.on{opacity:1;pointer-events:auto}
-.rail a{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:11.5px;font-weight:600;
-  padding:3px 0}
-.rail i{display:block;width:17px;height:3px;border-radius:2px;background:#d2d7df;
+.rail.on{opacity:.6;pointer-events:auto}
+.rail.on:hover{opacity:1}
+.rail a{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:10.5px;font-weight:600;
+  padding:2px 0}
+.rail i{display:block;width:11px;height:2px;border-radius:2px;background:#d8dce3;
   transition:width .35s var(--out),background .3s var(--out)}
 .rail b{white-space:nowrap;opacity:0;transform:translateX(7px);
   transition:opacity .25s var(--out),transform .25s var(--out)}
 .rail a:hover b{opacity:1;transform:none}        /* 글자는 가리킬 때만 */
 .rail a:hover i,.rail a.now i{background:var(--navy)}
-.rail a.now i{width:28px}
+.rail a.now i{width:18px}
 @media (hover:none){.rail b{display:none}}
 
 /* ══ 녹음 패널 — docs/live.html 의 실제 CSS 를 그대로 옮긴 것 ════════════
@@ -676,6 +677,22 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   #grid .in{grid-template-columns:minmax(0,1fr);gap:clamp(22px,4vw,34px)}
   #grid .gwrap{padding:12px}
 }
+/* ── 홈 · 플러그인 — 글과 아래 콘텐츠를 가운데로 ───────────────────────── */
+#space .in,#plugin .in{text-align:center}
+#space .lede,#plugin .lede{margin-left:auto;margin-right:auto}
+#space .scene{max-width:980px;margin-left:auto;margin-right:auto}
+#plugin .pcard{text-align:left}
+/* ── 한 장씩 선다 — 그리드·홈·플러그인은 스크롤 한 번에 지나가지 않는다.
+   mandatory 라서 모든 섹션에 기준점을 준다. 화면보다 큰 섹션(히어로·큐브)은
+   규격상 안에서 자유롭게 움직이므로 스크롤로 돌리는 장면이 갇히지 않는다 */
+html{scroll-snap-type:y mandatory}
+#hero,#b4,#grid,#space,#plugin,#make,#start{scroll-snap-align:start;scroll-snap-stop:always}
+/* 그리드·플러그인은 딱 한 화면에 담아 기준점에 정확히 선다 (홈은 내용이 많아 한 화면을
+   넘으므로, 규격대로 그 안에서는 자유롭게 움직인다 — 대신 한 번에 건너뛰지 못한다) */
+#grid,#plugin{min-height:100svh;display:flex;align-items:center;
+  padding-top:clamp(56px,6.5vw,92px);padding-bottom:clamp(56px,6.5vw,92px)}
+#grid>.in,#plugin>.in{width:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
 </style>
 </head>
 <body>
@@ -773,8 +790,8 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
 <nav class="rail" id="rail" aria-label="섹션">
   <a href="#hero"><b data-en="Start">처음</b><i></i></a>
   <a href="#b4"><b data-en="Context">맥락</b><i></i></a>
-  <a href="#plugin"><b data-en="Send">연동</b><i></i></a>
   <a href="#space"><b data-en="Home">홈</b><i></i></a>
+  <a href="#plugin"><b data-en="Send">연동</b><i></i></a>
   <a href="#make"><b data-en="Keep">보관</b><i></i></a>
   <a href="#start"><b data-en="Start now">시작</b><i></i></a>
 </nav>
@@ -825,6 +842,25 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
         <rect class="pv" x="360.44" y="548.81" width="162.226" height="103.8" rx="8" fill="rgba(100,113,133,.2)" opacity="0"/>
         <rect class="pv" x="704.44" y="548.81" width="162.226" height="103.8" rx="8" fill="rgba(83,122,185,.2)" opacity="0"/>
       </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 홈 스페이스 — 개인 · 팀 ═══════════════════════════════════════ -->
+<section id="space">
+  <div class="in">
+    <span class="eyebrow rv" data-en="Home space">홈 스페이스</span>
+    <h2 class="words" data-en="Your work and the team&rsquo;s,<br>side by side on one home">개인과 팀의 업무가 나란히<br>공존하는 홈</h2>
+    <p class="lede rv" data-en="Every task a meeting produces is filed as a card on the owner&rsquo;s list and on the relevant team&rsquo;s.<br>See what it is, when it is due and which meeting it came from at a glance &mdash; and jump straight to the tool it belongs in.">회의에서 도출된 업무는 담당자와 관련 부서의 할 일 목록에 카드로 등록돼요.<br>업무 내용과 마감 기한, 출처 회의록을 한눈에 확인하고, 숏컷을 통해 관련 업무 도구로 바로 이동할 수 있어요.</p>
+    <div class="scene rv" data-w="980" id="scspace">
+      <div class="stage spwin">
+        <nav class="space" data-on="my" aria-label="스페이스">
+          <span class="thumb"></span>
+          <button class="on" data-sp="my">개인</button>
+          <button data-sp="team" data-en="Team">팀</button>
+        </nav>
+        <div class="spstack"><div class="sppane sp-my on"><section class="sec first"><header><h3 data-en="My to-dos <b>2</b>">나의 할 일 <b>2</b></h3></header><div class="todos"><div class="todo g0"><div><div class="top"><span class="due" data-en="This morning or tomorrow">오늘·내일 오전</span><span class="tool"><img src="../assets/gmail.png" alt="" style="width:16px;height:13px;object-fit:contain"></span></div><h3 data-en="Ask the tutor for a slot this morning or tomorrow">튜터님께 오늘·내일 오전 중 미팅 요청 보내기</h3></div><div class="bt"><span data-en="Week 2 check-in">2주차 중간 회의</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h7.5M6.5 2.8 9.8 6l-3.3 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="todo g4"><div><div class="top"><span class="due" data-en="Night of 17 June">6월 17일 밤</span><span class="tool"><svg width="15" height="12" viewBox="0 0 20 16"><rect y="2" width="13" height="12" rx="2.5" fill="#00ac47"/><path d="M13 6.5l6-4v11l-6-4z" fill="#00832d"/></svg></span></div><h3 data-en="Meet online tonight and sort out what to tell the professor">밤에 온라인으로 모여 교수님께 전달할 내용 정리하기</h3></div><div class="bt"><span data-en="Week 2 check-in">2주차 중간 회의</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h7.5M6.5 2.8 9.8 6l-3.3 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div></section><section class="sec"><header><h3 data-en="Recent meetings">최근 회의</h3><span class="seeall" data-en="See all">전체 보기</span></header><div class="rows"><div class="row"><span class="dtile"><i>9월</i><b>6</b></span><div class="tx"><h3><span data-en="Week 2 check-in">2주차 중간 회의</span><em class="nw">NEW</em></h3><div class="meta"><span data-en="2026.09.06">2026.09.06</span><span data-en="1h 23m">1h 23m</span><span data-en="Share &amp; review">공유·점검</span><span data-en="Discuss &amp; decide">논의·결정</span></div></div><svg class="chev" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="row"><span class="dtile"><i>6월</i><b>15</b></span><div class="tx"><h3 data-en="Week 1 meeting">1주차 회의</h3><div class="meta"><span data-en="2026.06.15">2026.06.15</span><span data-en="1h 23m">1h 23m</span><span data-en="Share &amp; review">공유·점검</span><span data-en="Discuss &amp; decide">논의·결정</span></div></div><svg class="chev" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="row"><span class="dtile"><i>5월</i><b>30</b></span><div class="tx"><h3 data-en="Kickoff">킥오프</h3><div class="meta"><span data-en="2026.05.30">2026.05.30</span><span data-en="1h 54m">1h 54m</span><span data-en="Ideation">아이데이션</span><span data-en="Discuss &amp; decide">논의·결정</span></div></div><svg class="chev" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></section></div><div class="sppane sp-team"><section class="sec first"><header><h3 data-en="To-dos <b>2</b>">할 일 <b>2</b></h3></header><div class="tg"><button><span class="stk"><span class="avi" style="background:#ef86da">Y</span><img class="avi" src="../assets/av-lina.png" alt=""></span>Team UX</button><button><span class="stk"><img class="avi" src="../assets/av-james.png" alt=""><img class="avi" src="../assets/av-cap.png" alt=""></span><span data-en="Team ID">무적 ID</span></button><button class="on"><span class="stk"><img class="avi" src="../assets/av-lina.png" alt=""><img class="avi" src="../assets/av-james.png" alt=""></span><span data-en="Addis">에디스</span></button><button class="plain" data-en="Unassigned">담당 미정</button><button class="plus">+</button></div><div class="todos"><div class="todo g0"><div><div class="top"><span class="due" data-en="Night of 17 June">6월 17일 밤</span><span class="tool"><svg width="15" height="12" viewBox="0 0 20 16"><rect y="2" width="13" height="12" rx="2.5" fill="#00ac47"/><path d="M13 6.5l6-4v11l-6-4z" fill="#00832d"/></svg></span></div><h3 data-en="Meet online tonight and sort out what to tell the professor">밤에 온라인으로 모여 교수님께 전달할 내용 정리하기</h3></div><div class="bt"><span data-en="Week 2 check-in">2주차 중간 회의</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h7.5M6.5 2.8 9.8 6l-3.3 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="todo g4"><div><div class="top"><span class="due" data-en="Before the final share-out">최종 공유회 전까지</span><span class="tool"><svg width="11" height="14" viewBox="0 0 16 20"><path d="M2 0h8l6 6v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" fill="#f4b400"/><path d="M10 0l6 6h-4a2 2 0 0 1-2-2z" fill="#f8d56b"/><rect x="3.5" y="9" width="9" height="6" rx=".8" fill="none" stroke="#fff" stroke-width="1.5"/></svg></span></div><h3 data-en="Draft the flow of the final presentation deck">최종 발표 장표 흐름 미리 만들어 놓기</h3></div><div class="bt"><span data-en="Week 2 check-in">2주차 중간 회의</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h7.5M6.5 2.8 9.8 6l-3.3 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div></section><section class="sec"><header><h3 data-en="Who is on what">진행 상황</h3></header><div class="prog"><div class="pch"><span class="pav"><span class="avi" style="background:#ef86da">Y</span><i></i></span><span class="pw">Yebin<em data-en="Lining up the tutor meeting">튜터 미팅 조율 중</em></span></div><div class="pch"><span class="pav"><img class="avi" src="../assets/av-lina.png" alt=""><i></i></span><span class="pw">Lina<em data-en="Working on the deck flow">발표 장표 흐름 작업</em></span></div><div class="pch"><span class="pav"><img class="avi" src="../assets/av-james.png" alt=""><i></i></span><span class="pw">James<em data-en="Clay prototyping">클레이 프로토타이핑</em></span></div><div class="pch"><span class="pav"><img class="avi" src="../assets/av-cap.png" alt=""><i></i></span><span class="pw">K<em data-en="Sorting the CMF samples">CMF 샘플 정리 중</em></span></div></div></section><section class="sec"><header><h3 data-en="Open questions <b>12</b>">미해결 안건 <b>12</b></h3></header><div class="lst"><div class="lrow"><span class="chk"></span><b data-en="Whether to show both basketball scenes">농구 두 장면 노출 여부</b><time>09.06</time></div><div class="lrow"><span class="chk"></span><b data-en="How to exhibit the process">과정 전시 방식</b><time>09.06</time></div><div class="lrow"><span class="chk"></span><b data-en="How it fastens to the shoe">신발과의 결착 방식</b><time>09.06</time></div><div class="lrow"><span class="chk"></span><b data-en="Sub-colour and the floor projection">서브 컬러와 지면 투사 색</b><time>09.06</time></div></div></section></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -919,25 +955,6 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
 </section>
 
 <!-- ══ 내 키 · 내 브라우저 ═════════════════════════════════════════════ -->
-<!-- ══ 홈 스페이스 — 개인 · 팀 ═══════════════════════════════════════ -->
-<section id="space">
-  <div class="in">
-    <span class="eyebrow rv" data-en="Home space">홈 스페이스</span>
-    <h2 class="words" data-en="Your work and the team&rsquo;s,<br>side by side on one home">개인과 팀의 업무가 나란히<br>공존하는 홈</h2>
-    <p class="lede rv" data-en="Every task a meeting produces is filed as a card on the owner&rsquo;s list and on the relevant team&rsquo;s.<br>See what it is, when it is due and which meeting it came from at a glance &mdash; and jump straight to the tool it belongs in.">회의에서 도출된 업무는 담당자와 관련 부서의 할 일 목록에 카드로 등록돼요.<br>업무 내용과 마감 기한, 출처 회의록을 한눈에 확인하고, 숏컷을 통해 관련 업무 도구로 바로 이동할 수 있어요.</p>
-    <div class="scene rv" data-w="980" id="scspace">
-      <div class="stage spwin">
-        <nav class="space" data-on="my" aria-label="스페이스">
-          <span class="thumb"></span>
-          <button class="on" data-sp="my">개인</button>
-          <button data-sp="team" data-en="Team">팀</button>
-        </nav>
-        <div class="spstack"><div class="sppane sp-my on"><section class="sec first"><header><h3 data-en="My to-dos <b>2</b>">나의 할 일 <b>2</b></h3></header><div class="todos"><div class="todo g0"><div><div class="top"><span class="due" data-en="This morning or tomorrow">오늘·내일 오전</span><span class="tool"><img src="../assets/gmail.png" alt="" style="width:16px;height:13px;object-fit:contain"></span></div><h3 data-en="Ask the tutor for a slot this morning or tomorrow">튜터님께 오늘·내일 오전 중 미팅 요청 보내기</h3></div><div class="bt"><span data-en="Week 2 check-in">2주차 중간 회의</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h7.5M6.5 2.8 9.8 6l-3.3 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="todo g4"><div><div class="top"><span class="due" data-en="Night of 17 June">6월 17일 밤</span><span class="tool"><svg width="15" height="12" viewBox="0 0 20 16"><rect y="2" width="13" height="12" rx="2.5" fill="#00ac47"/><path d="M13 6.5l6-4v11l-6-4z" fill="#00832d"/></svg></span></div><h3 data-en="Meet online tonight and sort out what to tell the professor">밤에 온라인으로 모여 교수님께 전달할 내용 정리하기</h3></div><div class="bt"><span data-en="Week 2 check-in">2주차 중간 회의</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h7.5M6.5 2.8 9.8 6l-3.3 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div></section><section class="sec"><header><h3 data-en="Recent meetings">최근 회의</h3><span class="seeall" data-en="See all">전체 보기</span></header><div class="rows"><div class="row"><span class="dtile"><i>9월</i><b>6</b></span><div class="tx"><h3><span data-en="Week 2 check-in">2주차 중간 회의</span><em class="nw">NEW</em></h3><div class="meta"><span data-en="2026.09.06">2026.09.06</span><span data-en="1h 23m">1h 23m</span><span data-en="Share &amp; review">공유·점검</span><span data-en="Discuss &amp; decide">논의·결정</span></div></div><svg class="chev" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="row"><span class="dtile"><i>6월</i><b>15</b></span><div class="tx"><h3 data-en="Week 1 meeting">1주차 회의</h3><div class="meta"><span data-en="2026.06.15">2026.06.15</span><span data-en="1h 23m">1h 23m</span><span data-en="Share &amp; review">공유·점검</span><span data-en="Discuss &amp; decide">논의·결정</span></div></div><svg class="chev" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="row"><span class="dtile"><i>5월</i><b>30</b></span><div class="tx"><h3 data-en="Kickoff">킥오프</h3><div class="meta"><span data-en="2026.05.30">2026.05.30</span><span data-en="1h 54m">1h 54m</span><span data-en="Ideation">아이데이션</span><span data-en="Discuss &amp; decide">논의·결정</span></div></div><svg class="chev" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></section></div><div class="sppane sp-team"><section class="sec first"><header><h3 data-en="To-dos <b>2</b>">할 일 <b>2</b></h3></header><div class="tg"><button><span class="stk"><span class="avi" style="background:#ef86da">Y</span><img class="avi" src="../assets/av-lina.png" alt=""></span>Team UX</button><button><span class="stk"><img class="avi" src="../assets/av-james.png" alt=""><img class="avi" src="../assets/av-cap.png" alt=""></span><span data-en="Team ID">무적 ID</span></button><button class="on"><span class="stk"><img class="avi" src="../assets/av-lina.png" alt=""><img class="avi" src="../assets/av-james.png" alt=""></span><span data-en="Addis">에디스</span></button><button class="plain" data-en="Unassigned">담당 미정</button><button class="plus">+</button></div><div class="todos"><div class="todo g0"><div><div class="top"><span class="due" data-en="Night of 17 June">6월 17일 밤</span><span class="tool"><svg width="15" height="12" viewBox="0 0 20 16"><rect y="2" width="13" height="12" rx="2.5" fill="#00ac47"/><path d="M13 6.5l6-4v11l-6-4z" fill="#00832d"/></svg></span></div><h3 data-en="Meet online tonight and sort out what to tell the professor">밤에 온라인으로 모여 교수님께 전달할 내용 정리하기</h3></div><div class="bt"><span data-en="Week 2 check-in">2주차 중간 회의</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h7.5M6.5 2.8 9.8 6l-3.3 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="todo g4"><div><div class="top"><span class="due" data-en="Before the final share-out">최종 공유회 전까지</span><span class="tool"><svg width="11" height="14" viewBox="0 0 16 20"><path d="M2 0h8l6 6v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" fill="#f4b400"/><path d="M10 0l6 6h-4a2 2 0 0 1-2-2z" fill="#f8d56b"/><rect x="3.5" y="9" width="9" height="6" rx=".8" fill="none" stroke="#fff" stroke-width="1.5"/></svg></span></div><h3 data-en="Draft the flow of the final presentation deck">최종 발표 장표 흐름 미리 만들어 놓기</h3></div><div class="bt"><span data-en="Week 2 check-in">2주차 중간 회의</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h7.5M6.5 2.8 9.8 6l-3.3 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div></section><section class="sec"><header><h3 data-en="Who is on what">진행 상황</h3></header><div class="prog"><div class="pch"><span class="pav"><span class="avi" style="background:#ef86da">Y</span><i></i></span><span class="pw">Yebin<em data-en="Lining up the tutor meeting">튜터 미팅 조율 중</em></span></div><div class="pch"><span class="pav"><img class="avi" src="../assets/av-lina.png" alt=""><i></i></span><span class="pw">Lina<em data-en="Working on the deck flow">발표 장표 흐름 작업</em></span></div><div class="pch"><span class="pav"><img class="avi" src="../assets/av-james.png" alt=""><i></i></span><span class="pw">James<em data-en="Clay prototyping">클레이 프로토타이핑</em></span></div><div class="pch"><span class="pav"><img class="avi" src="../assets/av-cap.png" alt=""><i></i></span><span class="pw">K<em data-en="Sorting the CMF samples">CMF 샘플 정리 중</em></span></div></div></section><section class="sec"><header><h3 data-en="Open questions <b>12</b>">미해결 안건 <b>12</b></h3></header><div class="lst"><div class="lrow"><span class="chk"></span><b data-en="Whether to show both basketball scenes">농구 두 장면 노출 여부</b><time>09.06</time></div><div class="lrow"><span class="chk"></span><b data-en="How to exhibit the process">과정 전시 방식</b><time>09.06</time></div><div class="lrow"><span class="chk"></span><b data-en="How it fastens to the shoe">신발과의 결착 방식</b><time>09.06</time></div><div class="lrow"><span class="chk"></span><b data-en="Sub-colour and the floor projection">서브 컬러와 지면 투사 색</b><time>09.06</time></div></div></section></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="make">
   <div class="in">
     <span class="eyebrow rv" data-en="Your key, your browser">내 키 · 내 브라우저</span>
