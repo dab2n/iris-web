@@ -93,13 +93,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
    첫 프레임이 피그마 1138:9689(넓은 컷), 마지막 프레임이 1125:960(노트북 줌)이다.
    스크롤 위치가 곧 재생 위치 — 내려가면 카메라가 노트북으로 밀고 들어간다.
    그래서 모든 프레임을 키프레임으로 인코딩했다(hero-scrub.mp4) */
-.hero{position:relative;height:1000vh;padding:0}
+.hero{position:relative;height:1063vh;padding:0}
 .hscene{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bg)}
 /* 무대 네모는 JS 가 장면마다 정해 준다 — 띠·전체·꽉참·오른쪽 상자 */
 .hstage{position:absolute;left:var(--sl,0);top:var(--st,0);width:var(--sw,100%);height:var(--sh,6%);
   border-radius:var(--sr,0);overflow:hidden;background:#dfe6ee;isolation:isolate;
   opacity:var(--so,1);transition:opacity .35s var(--out);will-change:left,top,width,height}
 .hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#dfe6ee}
+.hstop{position:absolute;left:0;width:1px;height:1px;pointer-events:none;visibility:hidden;
+  scroll-snap-align:start;scroll-snap-stop:always}   /* 제목이 다 뜬 자리 — 여기서 한 번 선다 */
 .htitle{position:absolute;z-index:3;left:0;right:0;bottom:clamp(44px,6.4vw,92px);
   padding:0 clamp(20px,5vw,64px);
   text-align:center;font-size:clamp(28px,4.9vw,86px);font-weight:700;line-height:1.3;letter-spacing:-.035em;
@@ -730,6 +732,7 @@ html{scroll-snap-type:y mandatory}
      6 띠 → 3 전체 → 4 줌·음파 → 7 ≡ 눌러 카드 흐름 → 8 오른쪽으로 줄며 글
      → 9 회의록 → 10 카드 확대. 순서를 바꾸지 말 것 -->
 <section class="hero" id="hero">
+  <i class="hstop" id="hstop" aria-hidden="true"></i>
   <div class="hscene" id="hscene">
     <div class="hstage" id="hstage">
       <video class="hvid" id="hvid" playsinline muted preload="auto"
@@ -1125,17 +1128,30 @@ const hero = document.getElementById('hero'), stage = document.getElementById('h
       scapp = document.getElementById('scapp'), ashot = document.getElementById('ashot');
 
 /* 피그마 1139:9726 여덟 장이 놓인 자리. 이 숫자가 곧 장면 순서다 */
-const Q = { full: .06, title: .13, zoom: .34, live: .38, cur0: .42, press: .53,
-            shrink: .60, hold8: .67,
-            slide: .72,   /* 9장 — 플로우 맵 누른 뒤 안건 카드가 오른쪽에서 들어온다 */
-            hover: .82,   /* 커서가 AGENDA 1 위로 */
-            thumb: .885,  /* 10장 — 확대하면 썸네일 제목 한 장이 먼저 */
-            zoomin: .945 };/* 그 다음 안쪽이 카메라처럼 밀려 들어온다 */
+/* 제목이 다 뜨면 한 박(HOLD) 쉬었다가 다음으로 넘어간다. 쉬는 만큼 히어로를
+   1000 → 1063vh 로 늘렸으므로, 뒤 장면들의 스크롤 길이는 전과 같다.
+   아래 숫자는 전부 '쉬기 전' 기준 — 고칠 때도 그 눈금으로 쓰면 된다 */
+const HOLD = .07, K = 1 / (1 + HOLD);
+const q = v => v * K, qh = v => (v + HOLD) * K;
+const Q = { full: q(.06), title: q(.13), hold: qh(.13),
+            zoom: qh(.34), live: qh(.38), cur0: qh(.42), press: qh(.53),
+            shrink: qh(.60), hold8: qh(.67),
+            slide: qh(.72),   /* 9장 — 플로우 맵 누른 뒤 안건 카드가 오른쪽에서 들어온다 */
+            hover: qh(.82),   /* 커서가 AGENDA 1 위로 */
+            thumb: qh(.885),  /* 10장 — 확대하면 썸네일 제목 한 장이 먼저 */
+            zoomin: qh(.945) };/* 그 다음 안쪽이 카메라처럼 밀려 들어온다 */
 const BAND = 5.7;                                  /* 띠 높이 53 / 926.5 */
 const BIG = matchMedia('(min-width:900px)').matches;
 let navH = 0;                                   /* 매 프레임 재는 대신 한 번만 */
 const navMeasure = () => { navH = nav.offsetHeight; };
 addEventListener('resize', navMeasure); navMeasure();
+/* 제목이 다 뜨고 머무는 동안에 멈춤점을 둔다 — 한 번 서서 문장을 다 읽고 다음 스크롤 */
+const hstop = document.getElementById('hstop');
+const stopMeasure = () => {
+  const span = hero.offsetHeight - innerHeight;
+  hstop.style.top = Math.round((Q.title + (Q.hold - Q.title) * .3) * span) + 'px';
+};
+addEventListener('resize', stopMeasure);
 const VQ = '?v=3';   /* 영상을 다시 뽑으면 이 숫자를 올린다 — 안 올리면 캐시가 옛 영상을 10분간 문다 */
 vid.src = (BIG ? 'shots/hero-scrub.mp4' : 'shots/hero-loop.mp4') + VQ;
 let vdur = 0;
@@ -1208,11 +1224,11 @@ function tick(){
     S.setProperty('--sw', g.w + 'px'); S.setProperty('--sh', g.h + 'px');
     S.setProperty('--sr', g.r + 'px');
   }
-  htitle.classList.toggle('vis', p > Q.full + .012);   /* 어절이 차례로 내려앉는다 */
-  S.setProperty('--to', ramp(Q.full, Q.title, p) * (1 - ramp(Q.title, Q.title + .06, p)));
+  htitle.classList.toggle('vis', p > Q.full + .011);   /* 어절이 차례로 내려앉는다 */
+  S.setProperty('--to', ramp(Q.full, Q.title, p) * (1 - ramp(Q.hold, Q.hold + .056, p)));
   hcue.style.setProperty('--co', 1 - ramp(0, .05, p));
   if (BIG && vdur) {                                  /* 스크롤 위치 = 재생 위치 */
-    const t = Math.min(vdur - 1e-3, ramp(Q.title, Q.zoom, p) * vdur);
+    const t = Math.min(vdur - 1e-3, ramp(Q.hold, Q.zoom, p) * vdur);
     if (Math.abs(t - vid.currentTime) > .02)
       vid.fastSeek ? vid.fastSeek(t) : (vid.currentTime = t);
   }
@@ -1253,6 +1269,7 @@ function tick(){
   rail.classList.toggle('on', scrollY > innerHeight * .6 && fill < .5);
 }
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
+stopMeasure();
 addEventListener('resize', tick);
 tick();
 
