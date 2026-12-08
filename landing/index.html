@@ -712,6 +712,8 @@ html{scroll-snap-type:y mandatory}
    넘으므로, 규격대로 그 안에서는 자유롭게 움직인다 — 대신 한 번에 건너뛰지 못한다) */
 #grid,#plugin{min-height:100svh;display:flex;align-items:center;
   padding-top:clamp(56px,6.5vw,92px);padding-bottom:clamp(56px,6.5vw,92px)}
+/* 플러그인 칸 아래는 다음 장(어두운 끝 장)과 붙기 전에 숨 쉴 자리를 더 둔다 */
+#plugin{padding-top:clamp(48px,5.5vw,76px);padding-bottom:clamp(96px,11vw,170px)}
 #grid>.in,#plugin>.in{width:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
 </style>
@@ -987,7 +989,7 @@ html{scroll-snap-type:y mandatory}
          autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
   <div class="in">
     <h2 class="words" data-en="Try it now!">지금 사용해 보세요!</h2>
-    <p class="rv" data-en="Sample meetings are already in there. No sign-up, no install — the link just opens.">샘플 회의록이 올라가 있습니다. 가입도 설치도 없이, 링크를 열면 바로 읽힙니다.</p>
+    <p class="rv" data-en="No sign-up, no install &mdash; you can look through a sample meeting right away.">가입, 설치 없이 샘플 회의록을 확인해 볼 수 있습니다.</p>
     <div class="btns rv">
       <a class="btn p" href="../" data-en="See a sample meeting">샘플 회의록 둘러보기</a>
       <a class="btn s" href="../help.html" data-en="Read the guide">사용법 보기</a>
