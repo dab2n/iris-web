@@ -538,6 +538,9 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   transition:stroke-dashoffset 1s var(--out);transition-delay:calc(var(--n,0) * 120ms + 280ms)}
 .vis .draw{stroke-dashoffset:0}
 
+/* 좁은 화면용 복제본 — 넓은 화면에서는 감춘다 (만들어만 두고 쓰지 않는다) */
+@media (min-width:900px){.hstep .scene,.hstep .hpanel{display:none!important}}
+
 /* ══ 작은 화면 ══════════════════════════════════════════════════════════ */
 @media (max-width:899px){
   .nmenu{display:none}
@@ -555,8 +558,14 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   .hstep{margin-bottom:clamp(56px,13vw,88px)}
   .hstep h2{position:static;translate:none;width:auto;opacity:1!important;transform:none!important;
     font-size:clamp(24px,6.6vw,36px);margin:0 0 clamp(22px,5vw,32px)}
-  .hstep .scene{position:static;width:auto;height:auto;display:block;opacity:1!important}
-  #scapp{display:none}   /* 앱 화면은 가로가 1134 라 폰에서는 접는다 */
+  /* 장면을 겹쳐 돌릴 수 없으니, 장마다 그림 한 장씩 세워 둔다 (원본은 숨기고 복제본을 쓴다) */
+  /* static 으로 두면 안쪽 .stage 가 .hero 를 기준으로 붙어 엉뚱한 데로 날아간다 */
+  .hstep .scene{position:relative;left:0;top:0;width:auto;display:block;opacity:1!important;
+    margin-top:clamp(10px,2.5vw,18px);overflow:hidden}
+  .hstep .scene .acur,.hstep .scene .actl{display:none}
+  .hstep .hpanel{display:block;width:min(100%,420px);margin-top:clamp(18px,4.5vw,28px);
+    border-radius:16px}
+  #scapp{display:none}   /* 앱 화면 원본은 가로 1221 이라 폰에서는 접는다 */
   .htitle{position:static;translate:none;width:auto;order:2;text-align:left;
     font-size:clamp(28px,8.2vw,44px);line-height:1.32;color:var(--ink);text-shadow:none;
     opacity:1!important}
@@ -1075,17 +1084,23 @@ document.querySelectorAll('.words:not(.htitle),.rv,.scene,.feat,.pcard,.btns,.le
   .forEach(el => io.observe(el));
 
 /* ══ 4. 되살린 화면 — 고정 크기로 그리고 폭에 맞춰 통째로 줄인다 ═══════ */
+const WIDE = matchMedia('(min-width:900px)');
 const fit = sc => {
   const st = sc.firstElementChild;
   if (!sc.clientWidth) return;                    /* 아직 폭이 없다 — 재지 않는다 */
-  if (sc.closest('.hstep') || sc.id === 'scapp') {                     /* 히어로 오른쪽 상자 — 폭·높이 둘 다 안에 넣는다 */
+  /* 히어로 오른쪽 상자 — 폭·높이 둘 다 안에 넣는다. 좁은 화면엔 그 상자가 없으니
+     아래 폭 기준으로 떨어진다 (세로까지 재면 높이 0 이라 0배로 사라진다) */
+  if (WIDE.matches && (sc.closest('.hstep') || sc.id === 'scapp')) {
+    sc.style.removeProperty('height');            /* 좁은 화면에서 붙여 둔 높이를 뗀다 */
     st.style.transform = `scale(${Math.min(sc.clientWidth / +sc.dataset.w,
                                            sc.clientHeight / Math.max(st.offsetHeight, 1))})`;
     return;
   }
   const s = Math.min(1, sc.clientWidth / +sc.dataset.w);
   st.style.transform = `scale(${s})`;
-  sc.style.height = st.offsetHeight * s + 'px';   /* 눈대중 대신 실제 높이를 잰다 */
+  /* 눈대중 대신 실제 높이를 잰다. important 인 이유: 히어로 상자 규칙(85.5%!important)을
+     넘어야 좁은 화면에서 높이가 1px 로 눌리지 않는다 */
+  sc.style.setProperty('height', st.offsetHeight * s + 'px', 'important');
 };
 document.querySelectorAll('.scene').forEach(sc => {
   fit(sc); new ResizeObserver(() => fit(sc)).observe(sc);
@@ -1303,6 +1318,25 @@ function tick(){
 }
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
 stopMeasure();
+/* 좁은 화면에서는 한 상자 안에서 장면을 갈아 끼울 수 없다 — 장마다 한 장씩 세워 둔다.
+   8장은 실시간 주제 패널, 9·10장은 앱 화면을 그 박자 상태로 굳혀 복제한다.
+   BIG 과 상관없이 늘 만들어 두고 넓은 화면에서는 CSS 로 감춘다 — 창을 좁혔을 때
+   새로고침하지 않아도 바로 나오게 하려는 것 (BIG 은 띄울 때 한 번만 정해진다) */
+{
+  const seat = ['panel', 'slide', 'slide hover thumb zoom'];
+  steps.forEach((st, i) => {
+    if (seat[i] === 'panel') {
+      st.insertAdjacentHTML('beforeend',
+        '<img class="hpanel" src="shots/panel-flow.webp?v=2" alt="">');
+      return;
+    }
+    const c = scapp.cloneNode(true);
+    c.removeAttribute('id'); c.classList.add('on');
+    const sh = c.querySelector('.ashot');
+    sh.removeAttribute('id'); sh.className = 'stage ashot ' + seat[i];
+    st.append(c); fit(c); new ResizeObserver(() => fit(c)).observe(c);
+  });
+}
 /* 마지막 장 배경 영상 — 화면에 있을 때만 돈다 */
 const endbg = document.querySelector('.endbg');
 if (endbg) new IntersectionObserver(([e]) =>
