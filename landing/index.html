@@ -127,7 +127,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .abase{left:0;top:0;width:1221px;height:928px}
 .abase.b3{opacity:0;transition:opacity .5s var(--out)}
 .ashot.zoom .abase.b3{opacity:1}
-.abd{position:absolute;left:402px;top:299px;width:729.5px;height:455px}  /* 보드 자리 */
+/* 보드 자리. 목업 테두리가 소프트 프레임이라, 확대·축소하는 판이 보드 밖으로
+   새어 나가지 않게 여기서 자른다 (R 13 = 피그마 보드 모서리 24/2) */
+.abd{position:absolute;left:402px;top:299px;width:729.5px;height:455px;
+  overflow:hidden;border-radius:13px}
 .acan,.ahov{left:0;top:0;width:729.5px;height:455px}
 .acard{top:142.5px;height:185px;left:var(--x);width:var(--w);
   opacity:0;transform:translateX(52px);
