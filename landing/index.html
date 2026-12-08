@@ -1139,7 +1139,7 @@ const Q = { full: q(.06), title: q(.13), hold: qh(.13),
             slide: qh(.72),   /* 9장 — 플로우 맵 누른 뒤 안건 카드가 오른쪽에서 들어온다 */
             hover: qh(.82),   /* 커서가 AGENDA 1 위로 */
             thumb: qh(.885),  /* 10장 — 확대하면 썸네일 제목 한 장이 먼저 */
-            zoomin: qh(.945) };/* 그 다음 안쪽이 카메라처럼 밀려 들어온다 */
+            zoomin: qh(.945) };/* (안 씀) 안쪽 화면은 썸네일에 이어서 저절로 들어온다 */
 const BAND = 5.7;                                  /* 띠 높이 53 / 926.5 */
 const BIG = matchMedia('(min-width:900px)').matches;
 let navH = 0;                                   /* 매 프레임 재는 대신 한 번만 */
@@ -1212,7 +1212,7 @@ function curAt(t){
   hpress.style.top  = box.T + curTo.y * box.H + 'px';
 }
 
-let queued = false, pressed = false, shown = -1;
+let queued = false, pressed = false, shown = -1, zoomed = false, zoomT = 0;
 function tick(){
   queued = false;
   const span = hero.offsetHeight - innerHeight;
@@ -1260,7 +1260,15 @@ function tick(){
   ashot.classList.toggle('slide', p >= Q.slide);
   ashot.classList.toggle('hover', p >= Q.hover);
   ashot.classList.toggle('thumb', p >= Q.thumb);
-  ashot.classList.toggle('zoom',  p >= Q.zoomin);
+  /* 썸네일 → 안쪽 화면은 스크롤 한 번으로 이어진다. 누르는 순간(Q.press)과 같은 방식으로
+     한 번만 켜고, 되감으면 다시 준비된다 — 더 굴리지 않아도 알아서 밀려 들어온다 */
+  if (p >= Q.thumb && !zoomed) {
+    zoomed = true;
+    zoomT = setTimeout(() => ashot.classList.add('zoom'), 1000);
+  }
+  if (p < Q.thumb - .008 && zoomed) {
+    zoomed = false; clearTimeout(zoomT); ashot.classList.remove('zoom');
+  }
   /* 화면이 차오르는 만큼 상단 바가 서서히 위로 밀려 올라간다 — 모서리 R 과 같은 박자 */
   const fill = ease(ramp(Q.title, Q.zoom, p)) * (1 - ease(ramp(Q.shrink, Q.hold8, p)));
   nav.style.setProperty('--navo', 1 - fill);
