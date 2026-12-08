@@ -315,6 +315,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .phd{display:flex;align-items:center;gap:9px;margin-top:clamp(15px,1.6vw,20px)}
 .phd img{width:21px;height:21px;display:block}
 .phd b{font-size:clamp(16px,1.5vw,18.5px);font-weight:700;letter-spacing:-.03em}
+/* 이름 오른쪽 화살표 — 카드 아래쪽을 가리키면 오른쪽으로 툭툭 */
+.phd .pgo{margin-left:auto;flex:none;width:18px;height:18px;color:#b9c0cc;
+  transition:color .3s var(--out)}
+.pfoot:hover .pgo{color:var(--navy);animation:pgo 1.5s var(--out) infinite}
+@keyframes pgo{0%,56%,100%{transform:none}
+  14%{transform:translateX(5px)}28%{transform:none}
+  42%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.pfoot:hover .pgo{animation:none}}
 .pcard p{margin:7px 0 0;text-wrap:balance;color:var(--dim);font-size:clamp(14px,1.35vw,15.5px);line-height:1.62}
 
 /* 칸 안의 작은 화면 — 고정 폭 300 으로 그리고 통째로 줄인다 */
@@ -688,7 +696,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
    mandatory 라서 모든 섹션에 기준점을 준다. 화면보다 큰 섹션(히어로·큐브)은
    규격상 안에서 자유롭게 움직이므로 스크롤로 돌리는 장면이 갇히지 않는다 */
 html{scroll-snap-type:y mandatory}
-#hero,#b4,#grid,#space,#plugin,#make,#start{scroll-snap-align:start;scroll-snap-stop:always}
+#hero,#b4,#grid,#space,#plugin,#start{scroll-snap-align:start;scroll-snap-stop:always}
 /* 그리드·플러그인은 딱 한 화면에 담아 기준점에 정확히 선다 (홈은 내용이 많아 한 화면을
    넘으므로, 규격대로 그 안에서는 자유롭게 움직인다 — 대신 한 번에 건너뛰지 못한다) */
 #grid,#plugin{min-height:100svh;display:flex;align-items:center;
@@ -795,7 +803,6 @@ html{scroll-snap-type:y mandatory}
   <a href="#b4"><b data-en="Context">맥락</b><i></i></a>
   <a href="#space"><b data-en="Home">홈</b><i></i></a>
   <a href="#plugin"><b data-en="Send">연동</b><i></i></a>
-  <a href="#make"><b data-en="Keep">보관</b><i></i></a>
   <a href="#start"><b data-en="Start now">시작</b><i></i></a>
 </nav>
 
@@ -893,8 +900,10 @@ html{scroll-snap-type:y mandatory}
           <img class="pcur" src="shots/cursor.png?v=2" alt=""
                style="--x0:188px;--y0:52px;--x1:142px;--y1:146px">
         </div>
-        <div class="phd"><img src="../assets/brand/notion.svg" alt="" onerror="this.remove()"><b>Notion</b></div>
-        <p data-en="Keep the whole project schedule tidy and in one place.">프로젝트 전반의 스케줄을 깔끔하게 정리하고 관리할 수 있어요.</p>
+        <div class="pfoot">
+        <div class="phd"><img src="../assets/brand/notion.svg" alt="" onerror="this.remove()"><b>Notion</b><svg class="pgo" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.6 4.2 12.4 8l-3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p data-en="Keep the whole project schedule tidy and in one place.">프로젝트 전반의 스케줄을 깔끔하게 정리하고 관리할 수 있어요.</p>
+        </div>
       </article>
 
       <article class="pcard rv" data-k="discord" style="--tint:#e9eaf6">
@@ -923,8 +932,10 @@ html{scroll-snap-type:y mandatory}
           <img class="pcur" src="shots/cursor.png?v=2" alt=""
                style="--x0:190px;--y0:150px;--x1:120px;--y1:92px">
         </div>
-        <div class="phd"><img src="../assets/brand/discord.svg" alt="" onerror="this.remove()"><b>Discord</b></div>
-        <p data-en="Keep the meeting private, and share only what each person needs to know.">회의의 보안은 지키고, 필요한 정보만 담당자에게 공유해 보세요.</p>
+        <div class="pfoot">
+        <div class="phd"><img src="../assets/brand/discord.svg" alt="" onerror="this.remove()"><b>Discord</b><svg class="pgo" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.6 4.2 12.4 8l-3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p data-en="Keep the meeting private, and share only what each person needs to know.">회의의 보안은 지키고, 필요한 정보만 담당자에게 공유해 보세요.</p>
+        </div>
       </article>
 
       <article class="pcard rv" data-k="figjam" style="--tint:#eef1f7">
@@ -949,24 +960,12 @@ html{scroll-snap-type:y mandatory}
           <img class="pcur" src="shots/cursor.png?v=2" alt=""
                style="--x0:60px;--y0:176px;--x1:168px;--y1:118px">
         </div>
-        <div class="phd"><img src="../assets/brand/figjam.svg" alt="" onerror="this.remove()"><b>FigJam</b></div>
-        <p data-en="Move the flow map onto an ideation board as it is. Real cards, not a screenshot, so the discussion carries on.">플로우 맵을 아이데이션 보드에 그대로 옮길 수 있어요. 캡처가 아닌 카드로, 논의를 이어가기 쉬워요.</p>
+        <div class="pfoot">
+        <div class="phd"><img src="../assets/brand/figjam.svg" alt="" onerror="this.remove()"><b>FigJam</b><svg class="pgo" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.6 4.2 12.4 8l-3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <p data-en="Move the flow map onto an ideation board as it is. Real cards, not a screenshot, so the discussion carries on.">플로우 맵을 아이데이션 보드에 그대로 옮길 수 있어요. 캡처가 아닌 카드로, 논의를 이어가기 쉬워요.</p>
+        </div>
       </article>
 
-    </div>
-  </div>
-</section>
-
-<!-- ══ 내 키 · 내 브라우저 ═════════════════════════════════════════════ -->
-<section id="make">
-  <div class="in">
-    <span class="eyebrow rv" data-en="Your key, your browser">내 키 · 내 브라우저</span>
-    <h2 class="words" data-en="Nothing piles up<br>on a server">전사문은 서버에<br>쌓이지 않습니다</h2>
-    <p class="lede rv" data-en="Iris has no server holding your meetings. What you import and what you make stays in your own browser, and the AI that does the sorting runs on your own API key.">Iris에는 회의를 받아 두는 서버가 없습니다. 불러온 회의록도 만든 회의록도 각자의 브라우저에만 남고, 정리에 쓰는 AI도 본인 API 키로 부릅니다.</p>
-    <div class="grid3 stag">
-      <div class="feat rv"><h3 data-en="Your own API key">본인 API 키</h3><p data-en="Paste a key from console.anthropic.com once and build notes straight from a transcript. Billing goes to that key.">console.anthropic.com 에서 받은 키를 한 번 넣으면 전사문으로 바로 만듭니다. 비용은 그 키 계정으로.</p></div>
-      <div class="feat rv"><h3 data-en="Stored in the browser">브라우저 저장</h3><p data-en="No server receives it. To move to another device, carry the file and import it there.">받아 주는 서버가 없습니다. 기기를 옮기려면 파일을 가져가 그쪽에서 불러오면 됩니다.</p></div>
-      <div class="feat rv"><h3 data-en="Add to home screen">홈 화면에 추가</h3><p data-en="No installer. Runs like an app on iPhone, Android, Mac and Windows.">설치 파일이 없습니다. 아이폰 · 안드로이드 · 맥 · 윈도우에서 앱처럼 띄웁니다.</p></div>
     </div>
   </div>
 </section>
