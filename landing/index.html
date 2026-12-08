@@ -35,7 +35,9 @@
   --col:1120px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+/* 100vw 는 세로 스크롤바 폭까지 세므로 꽉 찬 요소(.cubebox)가 몇 px 삐져나간다.
+   clip 은 hidden 과 달리 스크롤 상자를 만들지 않아 sticky 와 스크롤 스냅을 건드리지 않는다 */
 body{background:var(--bg);color:var(--ink);word-break:keep-all;overflow-x:hidden;
   font:400 16px/1.7 IrisKo,-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;letter-spacing:-.02em}
@@ -539,7 +541,7 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
 .vis .draw{stroke-dashoffset:0}
 
 /* 좁은 화면용 복제본 — 넓은 화면에서는 감춘다 (만들어만 두고 쓰지 않는다) */
-@media (min-width:900px){.hstep .scene,.hstep .hpanel{display:none!important}}
+@media (min-width:900px){.hstep .scene,.hstep .hfig{display:none!important}}
 
 /* ══ 작은 화면 ══════════════════════════════════════════════════════════ */
 @media (max-width:899px){
@@ -563,8 +565,12 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   .hstep .scene{position:relative;left:0;top:0;width:auto;display:block;opacity:1!important;
     margin-top:clamp(10px,2.5vw,18px);overflow:hidden}
   .hstep .scene .acur,.hstep .scene .actl{display:none}
-  .hstep .hpanel{display:block;width:min(100%,420px);margin-top:clamp(18px,4.5vw,28px);
-    border-radius:16px}
+  /* 8장 — panel-flow 는 노트북 화면 조각이 같이 들어 있어 홀로 쓰면 어긋난다.
+     패널만 오려낸 hero-panel 을 히어로와 같은 하늘빛 판 위에 올린다 */
+  .hstep .hfig{margin-top:clamp(12px,3vw,20px);padding:clamp(20px,5vw,34px);border-radius:20px;
+    background:radial-gradient(70% 70% at 50% 38%,#e9f1ff 0%,#f4f8fd 55%,#fbfcfe 100%)}
+  .hstep .hfig img{display:block;width:min(100%,300px);margin:0 auto;border-radius:14px;
+    box-shadow:0 16px 40px rgba(28,36,52,.16)}
   #scapp{display:none}   /* 앱 화면 원본은 가로 1221 이라 폰에서는 접는다 */
   .htitle{position:static;translate:none;width:auto;order:2;text-align:left;
     font-size:clamp(28px,8.2vw,44px);line-height:1.32;color:var(--ink);text-shadow:none;
@@ -575,6 +581,14 @@ footer a:hover{color:var(--ink2);text-decoration:underline}
   .cubevid{height:auto;aspect-ratio:2000/1064}
   .cubedots{display:none}
   .beat .in{grid-template-columns:minmax(0,1fr);gap:clamp(24px,6vw,40px)}
+}
+/* 태블릿 폭 — 세로 패널(8장)은 글과 나란히 두면 오른쪽 빈자리가 메워진다.
+   9·10장 앱 화면은 가로가 1221 이라 반 칸에 넣으면 글씨가 뭉개진다. 폭을 다 쓴다 */
+@media (min-width:600px) and (max-width:899px){
+  .hstep:has(.hfig){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);
+    gap:clamp(20px,4vw,36px);align-items:center}
+  .hstep:has(.hfig) h2{margin:0}
+  .hstep:has(.hfig) .hfig{margin-top:0}
 }
 @media (max-width:599px){
   .duo.flip .txt{order:0}
@@ -1327,7 +1341,7 @@ stopMeasure();
   steps.forEach((st, i) => {
     if (seat[i] === 'panel') {
       st.insertAdjacentHTML('beforeend',
-        '<img class="hpanel" src="shots/panel-flow.webp?v=2" alt="">');
+        '<div class="hfig"><img src="shots/hero-panel.webp?v=2" alt=""></div>');
       return;
     }
     const c = scapp.cloneNode(true);
