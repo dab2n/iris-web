@@ -717,6 +717,17 @@ html{scroll-snap-type:y mandatory}
 #grid>.in,#plugin>.in{width:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
 </style>
+<script>
+/* 새로고침해도 처음부터 — 브라우저가 기억해 둔 스크롤 위치로 되돌리지 않는다.
+   head 에 두는 이유: 되돌리기는 본문 스크립트가 돌기 전에 일어난다.
+   #plugin 같은 앵커로 들어온 경우는 건드리지 않는다 */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (!location.hash) {
+  const toTop = () => scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  addEventListener('DOMContentLoaded', toTop);
+  addEventListener('load', toTop);
+}
+</script>
 </head>
 <body>
 
